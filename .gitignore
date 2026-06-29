@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+benchmarks/results/
+reports/*.json
+reports/*.md
+tmp/
+*.tgz
+agent-runs/
+agent-worktrees/

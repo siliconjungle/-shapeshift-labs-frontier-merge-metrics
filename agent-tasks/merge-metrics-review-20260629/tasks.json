@@ -1,0 +1,89 @@
+[
+  {
+    "id": "api-cli-review",
+    "title": "Review package API and CLI behavior",
+    "lane": "api-cli",
+    "compute": "codex.review",
+    "workKind": "review",
+    "objective": "Review src/index.ts, src/node.ts, src/cli.ts, tests, and README for API stability, package-boundary issues, CLI usability, and missing tests.",
+    "sourceRefs": [
+      "src/index.ts",
+      "src/node.ts",
+      "src/cli.ts",
+      "test/smoke.mjs",
+      "test/fuzz.mjs",
+      "test/types.ts",
+      "README.md",
+      "package.json"
+    ],
+    "targetRefs": [
+      "agent-runs/merge-metrics-review-20260629/api-cli-review.md"
+    ],
+    "allowedWrites": [
+      "agent-runs/merge-metrics-review-20260629/api-cli-review.md"
+    ],
+    "acceptance": [
+      "Write concise findings with severity and concrete file references.",
+      "Do not edit implementation files."
+    ],
+    "metadata": {
+      "prompt": "Read only the listed files. Write a concise review to agent-runs/merge-metrics-review-20260629/api-cli-review.md. Focus on public API, CLI behavior, package boundary, and missing tests. Do not edit implementation files."
+    }
+  },
+  {
+    "id": "evidence-methodology-review",
+    "title": "Review public-repo evidence methodology",
+    "lane": "evidence",
+    "compute": "codex.review",
+    "workKind": "review",
+    "objective": "Review the generated public-repo evidence reports for methodological gaps, unsupported claims, confusing metrics, and report wording that should be tightened.",
+    "sourceRefs": [
+      "evidence/public-js-ts-corpus-2026-06-29.json",
+      "evidence/public-js-ts-corpus-2026-06-29.md",
+      "evidence/public-js-ts-trends-2026-06-29.md",
+      "src/index.ts",
+      "README.md"
+    ],
+    "targetRefs": [
+      "agent-runs/merge-metrics-review-20260629/evidence-methodology-review.md"
+    ],
+    "allowedWrites": [
+      "agent-runs/merge-metrics-review-20260629/evidence-methodology-review.md"
+    ],
+    "acceptance": [
+      "Identify any claims that overstate the evidence.",
+      "Suggest narrow corrections or future metrics."
+    ],
+    "metadata": {
+      "prompt": "Read only the listed files. Write a concise evidence-methodology review to agent-runs/merge-metrics-review-20260629/evidence-methodology-review.md. Focus on whether the reports accurately explain counterfactual collision risk and limitations. Do not edit implementation files."
+    }
+  },
+  {
+    "id": "loom-swarm-integration-review",
+    "title": "Review Loom and swarm integration readiness",
+    "lane": "integration",
+    "compute": "codex.review",
+    "workKind": "review",
+    "objective": "Review whether the package surfaces can plug into Loom and Frontier Swarm as an independent feedback tool without importing runner-specific dependencies.",
+    "sourceRefs": [
+      "src/index.ts",
+      "src/node.ts",
+      "src/cli.ts",
+      "README.md",
+      "package.json"
+    ],
+    "targetRefs": [
+      "agent-runs/merge-metrics-review-20260629/loom-swarm-integration-review.md"
+    ],
+    "allowedWrites": [
+      "agent-runs/merge-metrics-review-20260629/loom-swarm-integration-review.md"
+    ],
+    "acceptance": [
+      "Report integration blockers or missing adapter contracts.",
+      "Do not edit implementation files."
+    ],
+    "metadata": {
+      "prompt": "Read only the listed files. Write a concise Loom/swarm integration review to agent-runs/merge-metrics-review-20260629/loom-swarm-integration-review.md. Focus on runtime neutrality, structural input shape, and what Loom/swarm would need to call it. Do not edit implementation files."
+    }
+  }
+]

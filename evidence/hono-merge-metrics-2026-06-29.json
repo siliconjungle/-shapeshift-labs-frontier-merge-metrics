@@ -1,0 +1,2196 @@
+{
+  "kind": "frontier.mergeMetrics.repoShapeReport",
+  "version": 1,
+  "repository": "https://github.com/honojs/hono",
+  "head": "97c6fe1f12298c715eb7b2da65b4b6e0d81682bb",
+  "generatedAt": "2026-06-29T03:27:53.844Z",
+  "commitCount": 100,
+  "changedFileCount": 106,
+  "totalFileTouches": 216,
+  "metrics": {
+    "hotspotConcentration": 0.0247,
+    "hotspotTopShare": 0.1204,
+    "directoryConcentration": 0.1528,
+    "counterfactualCollisionRate": 0.0832,
+    "centralCollisionRate": 0.0022,
+    "mergeResolutionEventRate": 0,
+    "mergeResolutionPathShare": 0,
+    "mergeResolutionCentralShare": 0,
+    "generatedChurnShare": 0.0046,
+    "globalCssShare": 0,
+    "fixtureChurnShare": 0,
+    "ownershipDispersion": 0.8472,
+    "parallelismScore": 94
+  },
+  "hotspots": [
+    {
+      "path": "package.json",
+      "touches": 26,
+      "commits": 26,
+      "additions": 41,
+      "deletions": 35,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "src/jsx/index.test.tsx",
+      "touches": 6,
+      "commits": 6,
+      "additions": 477,
+      "deletions": 5,
+      "kinds": [
+        "test"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "src/jsx/base.ts",
+      "touches": 5,
+      "commits": 5,
+      "additions": 35,
+      "deletions": 33,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "src/utils/ipaddr.ts",
+      "touches": 5,
+      "commits": 5,
+      "additions": 247,
+      "deletions": 15,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "bun.lock",
+      "touches": 4,
+      "commits": 4,
+      "additions": 156,
+      "deletions": 229,
+      "kinds": [
+        "other"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "src/adapter/aws-lambda/handler.test.ts",
+      "touches": 4,
+      "commits": 4,
+      "additions": 193,
+      "deletions": 1,
+      "kinds": [
+        "test"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "src/adapter/aws-lambda/handler.ts",
+      "touches": 4,
+      "commits": 4,
+      "additions": 29,
+      "deletions": 30,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "src/middleware/cache/index.test.ts",
+      "touches": 4,
+      "commits": 4,
+      "additions": 325,
+      "deletions": 74,
+      "kinds": [
+        "test"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "src/utils/cookie.test.ts",
+      "touches": 4,
+      "commits": 4,
+      "additions": 115,
+      "deletions": 1,
+      "kinds": [
+        "test"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "src/utils/cookie.ts",
+      "touches": 4,
+      "commits": 4,
+      "additions": 39,
+      "deletions": 9,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "src/utils/ipaddr.test.ts",
+      "touches": 4,
+      "commits": 4,
+      "additions": 55,
+      "deletions": 2,
+      "kinds": [
+        "test"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "touches": 3,
+      "commits": 3,
+      "additions": 43,
+      "deletions": 37,
+      "kinds": [
+        "other"
+      ],
+      "riskTags": []
+    }
+  ],
+  "directories": [
+    {
+      "directory": ".",
+      "touches": 33,
+      "share": 0.1528
+    },
+    {
+      "directory": "src/jsx",
+      "touches": 31,
+      "share": 0.1435
+    },
+    {
+      "directory": "src/utils",
+      "touches": 23,
+      "share": 0.1065
+    },
+    {
+      "directory": "src",
+      "touches": 13,
+      "share": 0.0602
+    },
+    {
+      "directory": ".github/workflows",
+      "touches": 9,
+      "share": 0.0417
+    },
+    {
+      "directory": "src/adapter/aws-lambda",
+      "touches": 8,
+      "share": 0.037
+    },
+    {
+      "directory": "src/helper/ssg",
+      "touches": 8,
+      "share": 0.037
+    },
+    {
+      "directory": "src/middleware/cache",
+      "touches": 7,
+      "share": 0.0324
+    },
+    {
+      "directory": "src/helper/css",
+      "touches": 6,
+      "share": 0.0278
+    },
+    {
+      "directory": "src/jsx/dom",
+      "touches": 6,
+      "share": 0.0278
+    },
+    {
+      "directory": "src/middleware/compress",
+      "touches": 6,
+      "share": 0.0278
+    },
+    {
+      "directory": "src/middleware/cors",
+      "touches": 6,
+      "share": 0.0278
+    }
+  ],
+  "cochangeEdges": [
+    {
+      "left": "src/middleware/cache/index.test.ts",
+      "right": "src/middleware/cache/index.ts",
+      "commits": 3,
+      "score": 7.5
+    },
+    {
+      "left": "src/middleware/compress/index.test.ts",
+      "right": "src/middleware/compress/index.ts",
+      "commits": 3,
+      "score": 7.5
+    },
+    {
+      "left": "src/middleware/cors/index.test.ts",
+      "right": "src/middleware/cors/index.ts",
+      "commits": 3,
+      "score": 7.5
+    },
+    {
+      "left": "src/helper/css/common.ts",
+      "right": "src/helper/css/index.ts",
+      "commits": 2,
+      "score": 5
+    },
+    {
+      "left": "src/helper/css/index.test.tsx",
+      "right": "src/helper/css/index.ts",
+      "commits": 2,
+      "score": 5
+    },
+    {
+      "left": "src/middleware/bearer-auth/index.test.ts",
+      "right": "src/middleware/bearer-auth/index.ts",
+      "commits": 2,
+      "score": 5
+    },
+    {
+      "left": "src/middleware/ip-restriction/index.test.ts",
+      "right": "src/middleware/ip-restriction/index.ts",
+      "commits": 2,
+      "score": 5
+    },
+    {
+      "left": "src/middleware/ip-restriction/index.ts",
+      "right": "src/utils/ipaddr.ts",
+      "commits": 2,
+      "score": 5
+    },
+    {
+      "left": "src/middleware/serve-static/index.test.ts",
+      "right": "src/middleware/serve-static/index.ts",
+      "commits": 2,
+      "score": 5
+    },
+    {
+      "left": "bun.lock",
+      "right": "package.json",
+      "commits": 4,
+      "score": 4
+    },
+    {
+      "left": "src/adapter/aws-lambda/handler.test.ts",
+      "right": "src/adapter/aws-lambda/handler.ts",
+      "commits": 4,
+      "score": 4
+    },
+    {
+      "left": "src/jsx/base.ts",
+      "right": "src/jsx/index.test.tsx",
+      "commits": 4,
+      "score": 4
+    },
+    {
+      "left": "src/utils/cookie.test.ts",
+      "right": "src/utils/cookie.ts",
+      "commits": 4,
+      "score": 4
+    },
+    {
+      "left": "src/utils/ipaddr.test.ts",
+      "right": "src/utils/ipaddr.ts",
+      "commits": 4,
+      "score": 4
+    },
+    {
+      "left": "src/helper/ssg/ssg.test.tsx",
+      "right": "src/helper/ssg/ssg.ts",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": "src/jsx/index.test.tsx",
+      "right": "src/jsx/utils.test.ts",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": "src/jsx/index.test.tsx",
+      "right": "src/jsx/utils.ts",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": "src/jsx/utils.test.ts",
+      "right": "src/jsx/utils.ts",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": "src/client/client.test.ts",
+      "right": "src/client/index.ts",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": "src/client/index.ts",
+      "right": "src/client/types.ts",
+      "commits": 1,
+      "score": 2.5
+    }
+  ],
+  "conflictPairs": [
+    {
+      "leftCommit": "c968177d9c11ddc7c7cca57c384497f11a6d60ae",
+      "rightCommit": "f0ed2465913f2a89ebdf65cc54d6254915fc3ff6",
+      "sharedPaths": [
+        "src/middleware/compress/index.test.ts",
+        "src/middleware/compress/index.ts"
+      ],
+      "centralPaths": [
+        "src/middleware/compress/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "e59db594fbd22dd29e398846f9fb1e0447efefda",
+      "rightCommit": "568c2ecc1dd556894fad4dfa4a7ba499db6dba9c",
+      "sharedPaths": [
+        "src/middleware/cache/index.test.ts",
+        "src/middleware/cache/index.ts"
+      ],
+      "centralPaths": [
+        "src/middleware/cache/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "58d3d3ad5656e007ed99da1b73865975952de5e9",
+      "rightCommit": "66daa2edef8965544c04fcad82c596ab2acdb5ee",
+      "sharedPaths": [
+        "src/jsx/index.test.tsx",
+        "src/jsx/jsx-runtime.test.tsx",
+        "src/jsx/utils.test.ts",
+        "src/jsx/utils.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "568c2ecc1dd556894fad4dfa4a7ba499db6dba9c",
+      "rightCommit": "faa6c46a1aa3a8b792b29e20fc93bcd6d2a4d720",
+      "sharedPaths": [
+        "src/middleware/cache/index.test.ts",
+        "src/middleware/cache/index.ts"
+      ],
+      "centralPaths": [
+        "src/middleware/cache/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "614b834551378bffff70c810b2295495bc6e4d55",
+      "rightCommit": "66daa2edef8965544c04fcad82c596ab2acdb5ee",
+      "sharedPaths": [
+        "src/jsx/base.ts",
+        "src/jsx/index.test.tsx",
+        "src/jsx/utils.test.ts",
+        "src/jsx/utils.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "d4853a8f2794ce982818783f123e388a6dedd966",
+      "rightCommit": "fab3b13639339cbd5ba1166a5b23d9ac30c5f64f",
+      "sharedPaths": [
+        "src/jsx/components.test.tsx",
+        "src/jsx/context-isolation.test.ts",
+        "src/jsx/index.test.tsx"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "58d3d3ad5656e007ed99da1b73865975952de5e9",
+      "rightCommit": "614b834551378bffff70c810b2295495bc6e4d55",
+      "sharedPaths": [
+        "src/jsx/index.test.tsx",
+        "src/jsx/utils.test.ts",
+        "src/jsx/utils.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "48fa2233bc092f650119f42df043050737cabf39",
+      "rightCommit": "a8c56a6620597084e97792f7de3ffbd257c004cc",
+      "sharedPaths": [
+        "src/middleware/ip-restriction/index.ts"
+      ],
+      "centralPaths": [
+        "src/middleware/ip-restriction/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "aa921770d09bc35970362d5a2630a878f6d982fd",
+      "rightCommit": "fa5f9bfcc25d65e08af85211cc2e5ecd0e0ea24b",
+      "sharedPaths": [
+        "src/adapter/aws-lambda/handler.test.ts",
+        "src/adapter/aws-lambda/handler.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "aa921770d09bc35970362d5a2630a878f6d982fd",
+      "rightCommit": "7ae7cbae5d0ed8a40e8b9cc353e13175b9d7e3e1",
+      "sharedPaths": [
+        "src/adapter/aws-lambda/handler.test.ts",
+        "src/adapter/aws-lambda/handler.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "d29982cc40c3babb417db625ab0671d982398646",
+      "rightCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "sharedPaths": [
+        "bun.lock",
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fa5f9bfcc25d65e08af85211cc2e5ecd0e0ea24b",
+      "rightCommit": "3892a6c2b54f974505de41013fcac88a71908e3d",
+      "sharedPaths": [
+        "src/adapter/lambda-edge/handler.test.ts",
+        "src/adapter/lambda-edge/handler.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fa5f9bfcc25d65e08af85211cc2e5ecd0e0ea24b",
+      "rightCommit": "7ae7cbae5d0ed8a40e8b9cc353e13175b9d7e3e1",
+      "sharedPaths": [
+        "src/adapter/aws-lambda/handler.test.ts",
+        "src/adapter/aws-lambda/handler.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "c78932d745cdf6284ae131a156479ac930da0262",
+      "rightCommit": "d22ff9c6fec1b256bd72a3bcf95d73f2fd798f18",
+      "sharedPaths": [
+        "src/utils/ipaddr.test.ts",
+        "src/utils/ipaddr.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "c78932d745cdf6284ae131a156479ac930da0262",
+      "rightCommit": "bcd290a64c0b392fd06d2bd1f256c5dc9835e4a4",
+      "sharedPaths": [
+        "src/utils/ipaddr.test.ts",
+        "src/utils/ipaddr.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "d22ff9c6fec1b256bd72a3bcf95d73f2fd798f18",
+      "rightCommit": "bcd290a64c0b392fd06d2bd1f256c5dc9835e4a4",
+      "sharedPaths": [
+        "src/utils/ipaddr.test.ts",
+        "src/utils/ipaddr.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "d22ff9c6fec1b256bd72a3bcf95d73f2fd798f18",
+      "rightCommit": "c831020fb1fa2e929d222f6c84e1abfe013e512b",
+      "sharedPaths": [
+        "src/utils/ipaddr.test.ts",
+        "src/utils/ipaddr.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "rightCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "sharedPaths": [
+        "bun.lock",
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "bcd290a64c0b392fd06d2bd1f256c5dc9835e4a4",
+      "rightCommit": "c831020fb1fa2e929d222f6c84e1abfe013e512b",
+      "sharedPaths": [
+        "src/utils/ipaddr.test.ts",
+        "src/utils/ipaddr.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "rightCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "sharedPaths": [
+        "bun.lock",
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "6cbb025ff87fca1a3d00d0ccca0eaf3a6385c3f1",
+      "rightCommit": "dcabbece347817ef7193439c39d28546b8ac3a85",
+      "sharedPaths": [
+        "src/hono-base.ts",
+        "src/hono.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "905aedbc20661e0e2fa378783a7ec44a5c3df43d",
+      "rightCommit": "ff7522fdccef4a55f6aa326ece705c0cd7cd8031",
+      "sharedPaths": [
+        "src/utils/cookie.test.ts",
+        "src/utils/cookie.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "eb2d0c238adbcee5933d0f8c15f1a65a88f50565",
+      "rightCommit": "bfba97ca7ea3d4541a3419f1749e5a1a3e8f1727",
+      "sharedPaths": [
+        "src/jsx/base.test.tsx",
+        "src/jsx/base.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "52aaaf9714b06303ce5caa655b1d80675be687e9",
+      "rightCommit": "1aa32fb91e7bc1366811d80ebcce61ec0d0c68cb",
+      "sharedPaths": [
+        "src/types.test.ts",
+        "src/types.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "8f027e5574e91e3c7f263a728656e3888559e51a",
+      "rightCommit": "b470278920fffcfd6d76002755d6db53db827679",
+      "sharedPaths": [
+        "src/helper/ssg/ssg.test.tsx",
+        "src/helper/ssg/ssg.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "bfba97ca7ea3d4541a3419f1749e5a1a3e8f1727",
+      "rightCommit": "614b834551378bffff70c810b2295495bc6e4d55",
+      "sharedPaths": [
+        "src/jsx/base.ts",
+        "src/jsx/index.test.tsx"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "bfba97ca7ea3d4541a3419f1749e5a1a3e8f1727",
+      "rightCommit": "66daa2edef8965544c04fcad82c596ab2acdb5ee",
+      "sharedPaths": [
+        "src/jsx/base.ts",
+        "src/jsx/index.test.tsx"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "66daa2edef8965544c04fcad82c596ab2acdb5ee",
+      "rightCommit": "75b4308496d64aed39e96fc105db233bde3d29b3",
+      "sharedPaths": [
+        "src/jsx/dom/index.test.tsx",
+        "src/jsx/dom/render.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "cc067c85592415cb1880ad3c61ed923472452ec0",
+      "rightCommit": "a586cd72e3f6122792e631ecf1817e5cabb803ec",
+      "sharedPaths": [
+        "src/utils/cookie.test.ts",
+        "src/utils/cookie.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "b470278920fffcfd6d76002755d6db53db827679",
+      "rightCommit": "be85106d45e74ec5720fd5fc848970daaf1978c8",
+      "sharedPaths": [
+        "src/helper/ssg/ssg.test.tsx",
+        "src/helper/ssg/ssg.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "97c6fe1f12298c715eb7b2da65b4b6e0d81682bb",
+      "rightCommit": "27b7992f821bc10c2f62ad0ad86bd94eea251862",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "97c6fe1f12298c715eb7b2da65b4b6e0d81682bb",
+      "rightCommit": "d29982cc40c3babb417db625ab0671d982398646",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "97c6fe1f12298c715eb7b2da65b4b6e0d81682bb",
+      "rightCommit": "c574cf16403b42a17917506bcba1916d32d3094f",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "97c6fe1f12298c715eb7b2da65b4b6e0d81682bb",
+      "rightCommit": "fce483e11466b72d27e61d44523c7e6edeb19e50",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "97c6fe1f12298c715eb7b2da65b4b6e0d81682bb",
+      "rightCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "6735fea78db8ca72e8606001f57b10ee6a96b349",
+      "rightCommit": "fab3b13639339cbd5ba1166a5b23d9ac30c5f64f",
+      "sharedPaths": [
+        "src/jsx/components.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "9f0dadf141a3242a6c3b77462c7d33c6ce0f599d",
+      "rightCommit": "c574cf16403b42a17917506bcba1916d32d3094f",
+      "sharedPaths": [
+        ".github/workflows/release.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27b7992f821bc10c2f62ad0ad86bd94eea251862",
+      "rightCommit": "d29982cc40c3babb417db625ab0671d982398646",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27b7992f821bc10c2f62ad0ad86bd94eea251862",
+      "rightCommit": "c574cf16403b42a17917506bcba1916d32d3094f",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27b7992f821bc10c2f62ad0ad86bd94eea251862",
+      "rightCommit": "fce483e11466b72d27e61d44523c7e6edeb19e50",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27b7992f821bc10c2f62ad0ad86bd94eea251862",
+      "rightCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27b7992f821bc10c2f62ad0ad86bd94eea251862",
+      "rightCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27b7992f821bc10c2f62ad0ad86bd94eea251862",
+      "rightCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d29982cc40c3babb417db625ab0671d982398646",
+      "rightCommit": "c574cf16403b42a17917506bcba1916d32d3094f",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d29982cc40c3babb417db625ab0671d982398646",
+      "rightCommit": "fce483e11466b72d27e61d44523c7e6edeb19e50",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d29982cc40c3babb417db625ab0671d982398646",
+      "rightCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d29982cc40c3babb417db625ab0671d982398646",
+      "rightCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "16215d5f509099b81b00d60a2777bc6b5ac06827",
+      "rightCommit": "9051d3e80af3373447436ee4f6b5952b634d7c69",
+      "sharedPaths": [
+        "docs/CONTRIBUTING.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c574cf16403b42a17917506bcba1916d32d3094f",
+      "rightCommit": "fce483e11466b72d27e61d44523c7e6edeb19e50",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c574cf16403b42a17917506bcba1916d32d3094f",
+      "rightCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c574cf16403b42a17917506bcba1916d32d3094f",
+      "rightCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c574cf16403b42a17917506bcba1916d32d3094f",
+      "rightCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c574cf16403b42a17917506bcba1916d32d3094f",
+      "rightCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e50df01453e71b071c3e6136b161b160b9fdf916",
+      "rightCommit": "fa5f9bfcc25d65e08af85211cc2e5ecd0e0ea24b",
+      "sharedPaths": [
+        "src/adapter/lambda-edge/handler.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e50df01453e71b071c3e6136b161b160b9fdf916",
+      "rightCommit": "3892a6c2b54f974505de41013fcac88a71908e3d",
+      "sharedPaths": [
+        "src/adapter/lambda-edge/handler.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "fce483e11466b72d27e61d44523c7e6edeb19e50",
+      "rightCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "fce483e11466b72d27e61d44523c7e6edeb19e50",
+      "rightCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "fce483e11466b72d27e61d44523c7e6edeb19e50",
+      "rightCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "fce483e11466b72d27e61d44523c7e6edeb19e50",
+      "rightCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "rightCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "rightCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "rightCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "rightCommit": "2f01b774b168911d24e4864fb66054f5de9d9a4e",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5fdde5ab5a7d7c89eba4d1ceab76f4a7c011cd3b",
+      "rightCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "rightCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "rightCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "rightCommit": "2f01b774b168911d24e4864fb66054f5de9d9a4e",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "rightCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d743bb7dc0bd454f49be75787a9bbe1f287f65fd",
+      "rightCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "rightCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "rightCommit": "2f01b774b168911d24e4864fb66054f5de9d9a4e",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "rightCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2cbeadda34892425470464f5fbfabc07439e88ae",
+      "rightCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "9051d3e80af3373447436ee4f6b5952b634d7c69",
+      "rightCommit": "0265a5453a7c272417eaa22b93d3fb319d2188ed",
+      "sharedPaths": [
+        "docs/CONTRIBUTING.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "rightCommit": "2f01b774b168911d24e4864fb66054f5de9d9a4e",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "rightCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "rightCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "rightCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "83bfb3bb4a12c1d92c163a39e907df5d662ff78d",
+      "rightCommit": "7e62bcd22fa4e8f0e83cb564bac85e32f5434dd3",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2f01b774b168911d24e4864fb66054f5de9d9a4e",
+      "rightCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2f01b774b168911d24e4864fb66054f5de9d9a4e",
+      "rightCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2f01b774b168911d24e4864fb66054f5de9d9a4e",
+      "rightCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2f01b774b168911d24e4864fb66054f5de9d9a4e",
+      "rightCommit": "7e62bcd22fa4e8f0e83cb564bac85e32f5434dd3",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2f01b774b168911d24e4864fb66054f5de9d9a4e",
+      "rightCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "rightCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "rightCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "rightCommit": "7e62bcd22fa4e8f0e83cb564bac85e32f5434dd3",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "rightCommit": "e59db594fbd22dd29e398846f9fb1e0447efefda",
+      "sharedPaths": [
+        "src/middleware/cache/index.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "rightCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf6ef7056a59acdc5cd2eacdca201147885d3e54",
+      "rightCommit": "568c2ecc1dd556894fad4dfa4a7ba499db6dba9c",
+      "sharedPaths": [
+        "src/middleware/cache/index.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "rightCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "rightCommit": "7e62bcd22fa4e8f0e83cb564bac85e32f5434dd3",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "rightCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "rightCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a83ddb882e0c0b8c336050dba087bb2e1b12488e",
+      "rightCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "rightCommit": "7e62bcd22fa4e8f0e83cb564bac85e32f5434dd3",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "rightCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "rightCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "rightCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c657a39ccc8d3194d345d9e82c8587bd25b5b6e8",
+      "rightCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "7e62bcd22fa4e8f0e83cb564bac85e32f5434dd3",
+      "rightCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "7e62bcd22fa4e8f0e83cb564bac85e32f5434dd3",
+      "rightCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "7e62bcd22fa4e8f0e83cb564bac85e32f5434dd3",
+      "rightCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "7e62bcd22fa4e8f0e83cb564bac85e32f5434dd3",
+      "rightCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "rightCommit": "16c4e3885f51376cb6cbddc80eeae0202cd86234",
+      "sharedPaths": [
+        ".github/workflows/ci.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "rightCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "rightCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "rightCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+      "rightCommit": "f774f8df49e7ec7e205f15c5076a37132c515ebf",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "rightCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "rightCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "rightCommit": "f774f8df49e7ec7e205f15c5076a37132c515ebf",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "rightCommit": "cf2d2b7edcf07adef2db7614557f4d7f9e2be7ba",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f10dee89ced5956b73c1cdc416d6bc0fd54d63b7",
+      "rightCommit": "3779927c17201dc6bfd20697f0e1ec65407da779",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a5bd9ebead279ed9d0239ecbd854f629edfc0e57",
+      "rightCommit": "18fe604c8cefc2628240651b1af219692e1918c1",
+      "sharedPaths": [
+        "src/utils/jwt/jwt.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "58d3d3ad5656e007ed99da1b73865975952de5e9",
+      "rightCommit": "bfba97ca7ea3d4541a3419f1749e5a1a3e8f1727",
+      "sharedPaths": [
+        "src/jsx/index.test.tsx"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "rightCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "rightCommit": "f774f8df49e7ec7e205f15c5076a37132c515ebf",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "rightCommit": "cf2d2b7edcf07adef2db7614557f4d7f9e2be7ba",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "rightCommit": "3779927c17201dc6bfd20697f0e1ec65407da779",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ff2b3d31df1be35f7d597a95dd3369402b6e87f2",
+      "rightCommit": "c37ba26da9709ad03b803d1972773ed864b7e60d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "rightCommit": "f774f8df49e7ec7e205f15c5076a37132c515ebf",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "rightCommit": "cf2d2b7edcf07adef2db7614557f4d7f9e2be7ba",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "rightCommit": "3779927c17201dc6bfd20697f0e1ec65407da779",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "rightCommit": "c37ba26da9709ad03b803d1972773ed864b7e60d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "90d4182aabd328e2ec6af3f25ec62ddc574ad8cb",
+      "rightCommit": "2c403c67eb3d7be15aaa9e74ec74d2dcb4b4b4d2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f774f8df49e7ec7e205f15c5076a37132c515ebf",
+      "rightCommit": "cf2d2b7edcf07adef2db7614557f4d7f9e2be7ba",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f774f8df49e7ec7e205f15c5076a37132c515ebf",
+      "rightCommit": "3779927c17201dc6bfd20697f0e1ec65407da779",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f774f8df49e7ec7e205f15c5076a37132c515ebf",
+      "rightCommit": "c37ba26da9709ad03b803d1972773ed864b7e60d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f774f8df49e7ec7e205f15c5076a37132c515ebf",
+      "rightCommit": "2c403c67eb3d7be15aaa9e74ec74d2dcb4b4b4d2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f774f8df49e7ec7e205f15c5076a37132c515ebf",
+      "rightCommit": "9f374a55b25c5c644c293bd4ed6ffce016eb3b44",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf2d2b7edcf07adef2db7614557f4d7f9e2be7ba",
+      "rightCommit": "3779927c17201dc6bfd20697f0e1ec65407da779",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf2d2b7edcf07adef2db7614557f4d7f9e2be7ba",
+      "rightCommit": "c37ba26da9709ad03b803d1972773ed864b7e60d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf2d2b7edcf07adef2db7614557f4d7f9e2be7ba",
+      "rightCommit": "2c403c67eb3d7be15aaa9e74ec74d2dcb4b4b4d2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "cf2d2b7edcf07adef2db7614557f4d7f9e2be7ba",
+      "rightCommit": "9f374a55b25c5c644c293bd4ed6ffce016eb3b44",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3779927c17201dc6bfd20697f0e1ec65407da779",
+      "rightCommit": "c37ba26da9709ad03b803d1972773ed864b7e60d",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3779927c17201dc6bfd20697f0e1ec65407da779",
+      "rightCommit": "2c403c67eb3d7be15aaa9e74ec74d2dcb4b4b4d2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3779927c17201dc6bfd20697f0e1ec65407da779",
+      "rightCommit": "9f374a55b25c5c644c293bd4ed6ffce016eb3b44",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3779927c17201dc6bfd20697f0e1ec65407da779",
+      "rightCommit": "e1ae0eb0f5a2dc1001895523016db02141972695",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c37ba26da9709ad03b803d1972773ed864b7e60d",
+      "rightCommit": "2c403c67eb3d7be15aaa9e74ec74d2dcb4b4b4d2",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c37ba26da9709ad03b803d1972773ed864b7e60d",
+      "rightCommit": "9f374a55b25c5c644c293bd4ed6ffce016eb3b44",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c37ba26da9709ad03b803d1972773ed864b7e60d",
+      "rightCommit": "e1ae0eb0f5a2dc1001895523016db02141972695",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c37ba26da9709ad03b803d1972773ed864b7e60d",
+      "rightCommit": "fe689eceb7834db653a64ecae5f8d203d9c23b9a",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2c403c67eb3d7be15aaa9e74ec74d2dcb4b4b4d2",
+      "rightCommit": "9f374a55b25c5c644c293bd4ed6ffce016eb3b44",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2c403c67eb3d7be15aaa9e74ec74d2dcb4b4b4d2",
+      "rightCommit": "e1ae0eb0f5a2dc1001895523016db02141972695",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2c403c67eb3d7be15aaa9e74ec74d2dcb4b4b4d2",
+      "rightCommit": "fe689eceb7834db653a64ecae5f8d203d9c23b9a",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "9f374a55b25c5c644c293bd4ed6ffce016eb3b44",
+      "rightCommit": "e1ae0eb0f5a2dc1001895523016db02141972695",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "9f374a55b25c5c644c293bd4ed6ffce016eb3b44",
+      "rightCommit": "fe689eceb7834db653a64ecae5f8d203d9c23b9a",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e1ae0eb0f5a2dc1001895523016db02141972695",
+      "rightCommit": "fe689eceb7834db653a64ecae5f8d203d9c23b9a",
+      "sharedPaths": [
+        "package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    }
+  ],
+  "resolutionEvents": [],
+  "interventions": [
+    {
+      "id": "split-hot-files",
+      "title": "Split hot files into owned regions",
+      "reason": "The top touched file accounts for 12.0% of file touches.",
+      "expectedEffect": "Reduce same-file counterfactual collisions and make semantic ownership narrower.",
+      "severity": "medium"
+    }
+  ],
+  "evidence": {
+    "pairWindow": 20,
+    "pairCount": 1790,
+    "conflictPairCount": 149,
+    "displayedConflictPairCount": 149,
+    "resolutionEventCount": 0,
+    "resolutionPathCount": 0,
+    "fileSnapshotCount": 50,
+    "classifierVersion": 1
+  }
+}

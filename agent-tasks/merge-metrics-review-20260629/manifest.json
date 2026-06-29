@@ -1,0 +1,62 @@
+{
+  "kind": "frontier.swarm.manifest",
+  "version": 1,
+  "id": "merge-metrics-review-20260629",
+  "title": "Frontier merge metrics package review",
+  "description": "Review the standalone merge metrics package for API shape, CLI behavior, evidence methodology, and Loom/swarm integration readiness.",
+  "defaultWorkspace": "copy",
+  "compute": [
+    {
+      "id": "codex.review",
+      "kind": "codex",
+      "model": "config-default",
+      "reasoningEffort": "high"
+    }
+  ],
+  "policy": {
+    "defaultCompute": "codex.review",
+    "defaultConcurrency": 3,
+    "requireCleanWorktree": false
+  },
+  "lanes": [
+    {
+      "id": "api-cli",
+      "title": "API And CLI",
+      "maxConcurrency": 1,
+      "allowedWrites": [
+        "agent-runs/merge-metrics-review-20260629/*.md"
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence Methodology",
+      "maxConcurrency": 1,
+      "allowedWrites": [
+        "agent-runs/merge-metrics-review-20260629/*.md"
+      ]
+    },
+    {
+      "id": "integration",
+      "title": "Loom And Swarm Integration",
+      "maxConcurrency": 1,
+      "allowedWrites": [
+        "agent-runs/merge-metrics-review-20260629/*.md"
+      ]
+    }
+  ],
+  "defaults": {
+    "allowedPaths": [
+      "src",
+      "test",
+      "benchmarks/package-bench.mjs",
+      "README.md",
+      "package.json",
+      "tsconfig.json",
+      "evidence",
+      "agent-runs/merge-metrics-review-20260629"
+    ],
+    "expectedEvidence": [
+      "last-message.md"
+    ]
+  }
+}

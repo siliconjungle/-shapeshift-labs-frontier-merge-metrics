@@ -1,0 +1,3465 @@
+{
+  "kind": "frontier.mergeMetrics.repoShapeReport",
+  "version": 1,
+  "repository": "https://github.com/withastro/astro",
+  "head": "e37dfe2a7623acd364d7e3556ecc9b31e3e45520",
+  "generatedAt": "2026-06-29T03:27:54.905Z",
+  "commitCount": 96,
+  "changedFileCount": 395,
+  "totalFileTouches": 812,
+  "metrics": {
+    "hotspotConcentration": 0.0059,
+    "hotspotTopShare": 0.0296,
+    "directoryConcentration": 0.1478,
+    "counterfactualCollisionRate": 0.1228,
+    "centralCollisionRate": 0.0082,
+    "mergeResolutionEventRate": 0.0208,
+    "mergeResolutionPathShare": 0.0253,
+    "mergeResolutionCentralShare": 0.2,
+    "generatedChurnShare": 0.0419,
+    "globalCssShare": 0,
+    "fixtureChurnShare": 0.0837,
+    "ownershipDispersion": 0.8522,
+    "parallelismScore": 93
+  },
+  "hotspots": [
+    {
+      "path": "pnpm-lock.yaml",
+      "touches": 24,
+      "commits": 24,
+      "additions": 873,
+      "deletions": 804,
+      "kinds": [
+        "generated",
+        "lockfile"
+      ],
+      "riskTags": [
+        "generated"
+      ]
+    },
+    {
+      "path": "packages/astro/package.json",
+      "touches": 14,
+      "commits": 14,
+      "additions": 24,
+      "deletions": 17,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/advanced-routing/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 11,
+      "deletions": 11,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/blog/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 12,
+      "deletions": 12,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/container-with-vitest/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 11,
+      "deletions": 11,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/framework-alpine/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 10,
+      "deletions": 10,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/framework-multiple/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 23,
+      "deletions": 23,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/framework-preact/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 11,
+      "deletions": 11,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/framework-react/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 11,
+      "deletions": 11,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/framework-solid/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 11,
+      "deletions": 11,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/framework-svelte/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 11,
+      "deletions": 11,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "examples/framework-vue/package.json",
+      "touches": 9,
+      "commits": 9,
+      "additions": 11,
+      "deletions": 11,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    }
+  ],
+  "directories": [
+    {
+      "directory": ".changeset",
+      "touches": 120,
+      "share": 0.1478
+    },
+    {
+      "directory": ".",
+      "touches": 32,
+      "share": 0.0394
+    },
+    {
+      "directory": "packages/astro",
+      "touches": 23,
+      "share": 0.0283
+    },
+    {
+      "directory": ".github/workflows",
+      "touches": 15,
+      "share": 0.0185
+    },
+    {
+      "directory": "packages/integrations/cloudflare",
+      "touches": 11,
+      "share": 0.0135
+    },
+    {
+      "directory": "packages/integrations/mdx",
+      "touches": 11,
+      "share": 0.0135
+    },
+    {
+      "directory": "examples/advanced-routing",
+      "touches": 10,
+      "share": 0.0123
+    },
+    {
+      "directory": "examples/container-with-vitest",
+      "touches": 10,
+      "share": 0.0123
+    },
+    {
+      "directory": "examples/ssr",
+      "touches": 10,
+      "share": 0.0123
+    },
+    {
+      "directory": "packages/astro/test",
+      "touches": 10,
+      "share": 0.0123
+    },
+    {
+      "directory": "packages/markdown/satteri",
+      "touches": 10,
+      "share": 0.0123
+    },
+    {
+      "directory": "examples/blog",
+      "touches": 9,
+      "share": 0.0111
+    }
+  ],
+  "cochangeEdges": [
+    {
+      "left": "packages/astro/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 13,
+      "score": 19.5
+    },
+    {
+      "left": "examples/advanced-routing/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/blog/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/container-with-vitest/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/framework-alpine/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/framework-multiple/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/framework-preact/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/framework-react/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/framework-solid/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/framework-svelte/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/framework-vue/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/hackernews/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/ssr/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/with-markdoc/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/with-mdx/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/with-nanostores/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/with-tailwindcss/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "examples/basics/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 7,
+      "score": 10.5
+    },
+    {
+      "left": "examples/component/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 7,
+      "score": 10.5
+    },
+    {
+      "left": "examples/integration/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 7,
+      "score": 10.5
+    }
+  ],
+  "conflictPairs": [
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "sharedPaths": [
+        ".changeset/pre.json",
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "packages/integrations/mdx/CHANGELOG.md",
+        "packages/integrations/mdx/package.json",
+        "packages/integrations/preact/CHANGELOG.md",
+        "packages/integrations/preact/package.json",
+        "packages/integrations/react/CHANGELOG.md",
+        "packages/integrations/react/package.json",
+        "packages/integrations/solid/CHANGELOG.md",
+        "packages/integrations/solid/package.json",
+        "packages/integrations/svelte/CHANGELOG.md",
+        "packages/integrations/svelte/package.json",
+        "packages/integrations/vue/CHANGELOG.md",
+        "packages/integrations/vue/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 41
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "sharedPaths": [
+        ".changeset/pre.json",
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "packages/create-astro/CHANGELOG.md",
+        "packages/create-astro/package.json",
+        "packages/integrations/cloudflare/CHANGELOG.md",
+        "packages/integrations/cloudflare/package.json",
+        "packages/integrations/mdx/CHANGELOG.md",
+        "packages/integrations/mdx/package.json",
+        "packages/markdown/satteri/CHANGELOG.md",
+        "packages/markdown/satteri/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 37
+    },
+    {
+      "leftCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "rightCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "sharedPaths": [
+        ".changeset/pre.json",
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "packages/integrations/mdx/CHANGELOG.md",
+        "packages/integrations/mdx/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 31
+    },
+    {
+      "leftCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "rightCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "sharedPaths": [
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "packages/markdown/satteri/CHANGELOG.md",
+        "packages/markdown/satteri/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 30
+    },
+    {
+      "leftCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "rightCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "sharedPaths": [
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "packages/markdown/satteri/CHANGELOG.md",
+        "packages/markdown/satteri/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 30
+    },
+    {
+      "leftCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "rightCommit": "0d862d5a22c9430ae52b6bc289029c7640c2a1ab",
+      "sharedPaths": [
+        ".changeset/pre.json",
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 29
+    },
+    {
+      "leftCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "rightCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "sharedPaths": [
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 28
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "sharedPaths": [
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 28
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "sharedPaths": [
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 28
+    },
+    {
+      "leftCommit": "0d862d5a22c9430ae52b6bc289029c7640c2a1ab",
+      "rightCommit": "910e121ad33c481dcfb4b313abd7d8ff370ee347",
+      "sharedPaths": [
+        "examples/advanced-routing/package.json",
+        "examples/basics/package.json",
+        "examples/blog/package.json",
+        "examples/component/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/integration/package.json",
+        "examples/minimal/package.json",
+        "examples/portfolio/package.json",
+        "examples/ssr/package.json",
+        "examples/starlog/package.json",
+        "examples/toolbar-app/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "examples/with-vitest/package.json",
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 28
+    },
+    {
+      "leftCommit": "0d862d5a22c9430ae52b6bc289029c7640c2a1ab",
+      "rightCommit": "08b84d60af591206aebf0390bca81a2da6356567",
+      "sharedPaths": [
+        ".changeset/pre.json",
+        "examples/advanced-routing/package.json",
+        "examples/blog/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/ssr/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "packages/integrations/node/CHANGELOG.md",
+        "packages/integrations/node/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 21
+    },
+    {
+      "leftCommit": "910e121ad33c481dcfb4b313abd7d8ff370ee347",
+      "rightCommit": "08b84d60af591206aebf0390bca81a2da6356567",
+      "sharedPaths": [
+        "examples/advanced-routing/package.json",
+        "examples/blog/package.json",
+        "examples/container-with-vitest/package.json",
+        "examples/framework-alpine/package.json",
+        "examples/framework-multiple/package.json",
+        "examples/framework-preact/package.json",
+        "examples/framework-react/package.json",
+        "examples/framework-solid/package.json",
+        "examples/framework-svelte/package.json",
+        "examples/framework-vue/package.json",
+        "examples/hackernews/package.json",
+        "examples/ssr/package.json",
+        "examples/with-markdoc/package.json",
+        "examples/with-mdx/package.json",
+        "examples/with-nanostores/package.json",
+        "examples/with-tailwindcss/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 18
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "sharedPaths": [
+        ".changeset/clear-planets-divide.md",
+        ".changeset/dry-olives-glow.md",
+        ".changeset/green-tools-wear.md",
+        ".changeset/heavy-sides-jam.md",
+        ".changeset/itchy-months-press.md",
+        "packages/astro/package.json",
+        "packages/integrations/cloudflare/package.json",
+        "packages/integrations/netlify/package.json",
+        "packages/integrations/vercel/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 11
+    },
+    {
+      "leftCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "rightCommit": "6650ec24e81bb9fdf2fcec3dc07154b94d41cb61",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "packages/astro/src/core/config/schemas/base.ts",
+        "packages/astro/src/types/public/config.ts",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [
+        "packages/astro/src/types/public/config.ts"
+      ],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 7
+    },
+    {
+      "leftCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "rightCommit": "4585fe57dda06226058118f90a809f9e33d4b2af",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json",
+        "packages/integrations/preact/package.json",
+        "packages/integrations/react/package.json",
+        "packages/integrations/solid/package.json",
+        "packages/integrations/svelte/package.json",
+        "packages/integrations/vue/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 6
+    },
+    {
+      "leftCommit": "4585fe57dda06226058118f90a809f9e33d4b2af",
+      "rightCommit": "08b84d60af591206aebf0390bca81a2da6356567",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json",
+        "packages/integrations/preact/package.json",
+        "packages/integrations/react/package.json",
+        "packages/integrations/solid/package.json",
+        "packages/integrations/svelte/package.json",
+        "packages/integrations/vue/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 6
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "sharedPaths": [
+        ".changeset/satteri-ctx-data-metadata.md",
+        "packages/integrations/mdx/package.json",
+        "packages/markdown/satteri/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "sharedPaths": [
+        ".changeset/bump-satteri.md",
+        "packages/integrations/mdx/package.json",
+        "packages/markdown/satteri/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "rightCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "sharedPaths": [
+        "packages/integrations/cloudflare/src/index.ts",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [
+        "packages/integrations/cloudflare/src/index.ts"
+      ],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "fb0ab02f019efd222e6976d72bcd618fd915bc1d",
+      "sharedPaths": [
+        ".changeset/whole-carpets-walk.md",
+        "packages/integrations/cloudflare/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "efdd4d17814c90b51a1e99952138e67227d58b1b",
+      "rightCommit": "fb0ab02f019efd222e6976d72bcd618fd915bc1d",
+      "sharedPaths": [
+        "packages/astro/src/core/routing/dev.ts",
+        "packages/astro/test/units/build/output-filename.test.ts",
+        "packages/astro/test/units/i18n/error-routes.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "packages/astro/test/units/build/output-filename.test.ts"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "sharedPaths": [
+        ".changeset/common-tools-return.md",
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "rightCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "packages/integrations/cloudflare/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "rightCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json",
+        "packages/markdown/satteri/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "rightCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json",
+        "packages/markdown/satteri/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "rightCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json",
+        "packages/markdown/satteri/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "f95e58eaa6a6d7ac02f84193b485471f0cd14de6",
+      "rightCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "sharedPaths": [
+        "packages/astro/src/core/config/schemas/base.ts",
+        "packages/astro/src/types/public/config.ts"
+      ],
+      "centralPaths": [
+        "packages/astro/src/types/public/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "5e340d7d81aae72215d56b8c598d350b79ad94a3",
+      "rightCommit": "4c4a91c3ef3e3316cb9faa32e37c69d69902b956",
+      "sharedPaths": [
+        "packages/astro/src/core/fetch/index.ts",
+        "packages/astro/test/units/fetch/index.test.ts"
+      ],
+      "centralPaths": [
+        "packages/astro/src/core/fetch/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "910e121ad33c481dcfb4b313abd7d8ff370ee347",
+      "rightCommit": "ef771ece349eedb6e0b3b240b020fb96df208a92",
+      "sharedPaths": [
+        ".changeset/tall-hands-tease.md",
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "0db4b57b6425af8c0174c6b478f56a097f1060ff",
+      "rightCommit": "7a7d8791503cf460e0fb5ad1e9f52b84ec19928f",
+      "sharedPaths": [
+        "packages/integrations/cloudflare/src/index.ts"
+      ],
+      "centralPaths": [
+        "packages/integrations/cloudflare/src/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a781727cdd066c80510252b1442bfa99491aad7d",
+      "rightCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "sharedPaths": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "rightCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "rightCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "rightCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "rightCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "rightCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "rightCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "rightCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "rightCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "sharedPaths": [
+        "packages/markdown/satteri/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "164df87aee81c1ca5cd38514301673a40e9975c7",
+      "rightCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "sharedPaths": [
+        "packages/astro/src/cli/dev/index.ts"
+      ],
+      "centralPaths": [
+        "packages/astro/src/cli/dev/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "rightCommit": "0fd535dc34a0ce5998a686c886edde2124ba9567",
+      "sharedPaths": [
+        "packages/astro/src/vite-plugin-config-alias/index.ts"
+      ],
+      "centralPaths": [
+        "packages/astro/src/vite-plugin-config-alias/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "rightCommit": "3cf76c035eef5954637e78015be9c20d0129599a",
+      "sharedPaths": [
+        "packages/astro/src/vite-plugin-config-alias/index.ts"
+      ],
+      "centralPaths": [
+        "packages/astro/src/vite-plugin-config-alias/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "rightCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "rightCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "rightCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "rightCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5f2b16b5df3c1fe0b713220a2c250945b0c8b1e2",
+      "rightCommit": "f95e58eaa6a6d7ac02f84193b485471f0cd14de6",
+      "sharedPaths": [
+        "packages/astro/src/types/public/config.ts"
+      ],
+      "centralPaths": [
+        "packages/astro/src/types/public/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "rightCommit": "96398e8e81632e9c8b61cb8ee23ac359ea8120c0",
+      "sharedPaths": [
+        "packages/integrations/cloudflare/src/index.ts"
+      ],
+      "centralPaths": [
+        "packages/integrations/cloudflare/src/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "rightCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7725a6192676d1b74e82989ab64e6b0f613e6396",
+      "rightCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "sharedPaths": [
+        "packages/integrations/mdx/src/satteri/index.ts"
+      ],
+      "centralPaths": [
+        "packages/integrations/mdx/src/satteri/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "rightCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "rightCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "rightCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "96398e8e81632e9c8b61cb8ee23ac359ea8120c0",
+      "rightCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "sharedPaths": [
+        "packages/integrations/cloudflare/src/index.ts"
+      ],
+      "centralPaths": [
+        "packages/integrations/cloudflare/src/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "0fd535dc34a0ce5998a686c886edde2124ba9567",
+      "rightCommit": "3cf76c035eef5954637e78015be9c20d0129599a",
+      "sharedPaths": [
+        "packages/astro/src/vite-plugin-config-alias/index.ts"
+      ],
+      "centralPaths": [
+        "packages/astro/src/vite-plugin-config-alias/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "rightCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c0f33eda8adf6f8f2588688f6205b76a96a42466",
+      "rightCommit": "637a1b6c6fe58fd271faf4ee7555787e4f4a0b9a",
+      "sharedPaths": [
+        "packages/astro/src/core/fetch/fetch-state.ts",
+        "packages/astro/src/core/i18n/handler.ts",
+        "packages/astro/src/core/routing/handler.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "rightCommit": "0d862d5a22c9430ae52b6bc289029c7640c2a1ab",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "rightCommit": "910e121ad33c481dcfb4b313abd7d8ff370ee347",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "rightCommit": "ef771ece349eedb6e0b3b240b020fb96df208a92",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "0d862d5a22c9430ae52b6bc289029c7640c2a1ab",
+      "rightCommit": "6650ec24e81bb9fdf2fcec3dc07154b94d41cb61",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "0d862d5a22c9430ae52b6bc289029c7640c2a1ab",
+      "rightCommit": "ef771ece349eedb6e0b3b240b020fb96df208a92",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6650ec24e81bb9fdf2fcec3dc07154b94d41cb61",
+      "rightCommit": "910e121ad33c481dcfb4b313abd7d8ff370ee347",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6650ec24e81bb9fdf2fcec3dc07154b94d41cb61",
+      "rightCommit": "ef771ece349eedb6e0b3b240b020fb96df208a92",
+      "sharedPaths": [
+        "packages/astro/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "910e121ad33c481dcfb4b313abd7d8ff370ee347",
+      "rightCommit": "2220d22f8c7278988560d0e4b4f378c9967e9bae",
+      "sharedPaths": [
+        ".changeset/itchy-snails-march.md",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "de0bc19a537539361e0ad473258a6a636de92b7e",
+      "rightCommit": "197e50e2e37168a9b9e8a014c13d1308b2220ca1",
+      "sharedPaths": [
+        "packages/astro/src/i18n/index.ts"
+      ],
+      "centralPaths": [
+        "packages/astro/src/i18n/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ffceaa240dd07568ad473568efe79f996f34d863",
+      "rightCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "ffceaa240dd07568ad473568efe79f996f34d863",
+      "rightCommit": "fb0ab02f019efd222e6976d72bcd618fd915bc1d",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "ffceaa240dd07568ad473568efe79f996f34d863",
+      "rightCommit": "fa6428a5aa56c24d9310453c2b3af06de8b55cbf",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "ffceaa240dd07568ad473568efe79f996f34d863",
+      "rightCommit": "a781727cdd066c80510252b1442bfa99491aad7d",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "fa6428a5aa56c24d9310453c2b3af06de8b55cbf",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "a781727cdd066c80510252b1442bfa99491aad7d",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fb0ab02f019efd222e6976d72bcd618fd915bc1d",
+      "rightCommit": "fa6428a5aa56c24d9310453c2b3af06de8b55cbf",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fb0ab02f019efd222e6976d72bcd618fd915bc1d",
+      "rightCommit": "a781727cdd066c80510252b1442bfa99491aad7d",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fb0ab02f019efd222e6976d72bcd618fd915bc1d",
+      "rightCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fb0ab02f019efd222e6976d72bcd618fd915bc1d",
+      "rightCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fa6428a5aa56c24d9310453c2b3af06de8b55cbf",
+      "rightCommit": "a781727cdd066c80510252b1442bfa99491aad7d",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fa6428a5aa56c24d9310453c2b3af06de8b55cbf",
+      "rightCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fa6428a5aa56c24d9310453c2b3af06de8b55cbf",
+      "rightCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "fa6428a5aa56c24d9310453c2b3af06de8b55cbf",
+      "rightCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "a781727cdd066c80510252b1442bfa99491aad7d",
+      "rightCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "a781727cdd066c80510252b1442bfa99491aad7d",
+      "rightCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "a781727cdd066c80510252b1442bfa99491aad7d",
+      "rightCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "rightCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "rightCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "rightCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "3b5e994738cf58c9eed0774ce779b685c31a3a5c",
+      "rightCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "sharedPaths": [
+        "packages/markdown/satteri/src/satteri-processor.ts",
+        "packages/markdown/satteri/test/markdown.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "rightCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "rightCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "rightCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "rightCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "rightCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "rightCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "4766f3716d1e8ee47902bfdf87963a215c462cbe",
+      "rightCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "rightCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "rightCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "ccceda31550668dc8422e027475a3d0729c18d33",
+      "rightCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "5f2b16b5df3c1fe0b713220a2c250945b0c8b1e2",
+      "sharedPaths": [
+        ".changeset/wacky-bugs-act.md",
+        "packages/astro/CHANGELOG.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "rightCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "9a53f77d35e76bcb0165b44cbd2b7e48d48c9f59",
+      "rightCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "rightCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "rightCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "rightCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "rightCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "rightCommit": "0d862d5a22c9430ae52b6bc289029c7640c2a1ab",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "rightCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "rightCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "rightCommit": "0d862d5a22c9430ae52b6bc289029c7640c2a1ab",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "714e8c7e1d3f8268465226e600547af71753dcc6",
+      "rightCommit": "6650ec24e81bb9fdf2fcec3dc07154b94d41cb61",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "637a1b6c6fe58fd271faf4ee7555787e4f4a0b9a",
+      "rightCommit": "4c4a91c3ef3e3316cb9faa32e37c69d69902b956",
+      "sharedPaths": [
+        "packages/astro/src/core/pages/handler.ts",
+        "packages/astro/test/units/fetch/index.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "57ead0d5938e5988e3f896f3d6f8ef4516c4923f",
+      "rightCommit": "08b84d60af591206aebf0390bca81a2da6356567",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "6c6c9744fbbb75ccb1c6ffac312bb5cdd4d6d2db",
+      "rightCommit": "04547eca5bc6b8c1b3b95398ccc49c870a68c34c",
+      "sharedPaths": [
+        "packages/astro/src/core/fetch/fetch-state.ts",
+        "packages/astro/test/units/app/prerender-allowed-domains.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "6650ec24e81bb9fdf2fcec3dc07154b94d41cb61",
+      "rightCommit": "08b84d60af591206aebf0390bca81a2da6356567",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "6650ec24e81bb9fdf2fcec3dc07154b94d41cb61",
+      "rightCommit": "2220d22f8c7278988560d0e4b4f378c9967e9bae",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "ef771ece349eedb6e0b3b240b020fb96df208a92",
+      "rightCommit": "08b84d60af591206aebf0390bca81a2da6356567",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "ef771ece349eedb6e0b3b240b020fb96df208a92",
+      "rightCommit": "2220d22f8c7278988560d0e4b4f378c9967e9bae",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "08b84d60af591206aebf0390bca81a2da6356567",
+      "rightCommit": "2220d22f8c7278988560d0e4b4f378c9967e9bae",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "bbe0e5403193b0cc2141667b65ab66aeebcff725",
+      "rightCommit": "52fc86213e6412b6f9f3b70a2616d52b5fb783a9",
+      "sharedPaths": [
+        "packages/astro/src/content/runtime.ts",
+        "packages/astro/test/units/content-layer/data-transforms.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "5fb7b30462a5f32a728504715e305c7cb2dac42d",
+      "rightCommit": "d14b530311bb2480055743995d716bf9c2ad0df4",
+      "sharedPaths": [
+        "packages/upgrade/test/verify.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "75f455ca806306fb463967b5aa89d4f96b70345e",
+      "rightCommit": "a781727cdd066c80510252b1442bfa99491aad7d",
+      "sharedPaths": [
+        "pnpm-workspace.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "75f455ca806306fb463967b5aa89d4f96b70345e",
+      "rightCommit": "74f5f24c4c3803b1409ec7ff9c775c21158ebf24",
+      "sharedPaths": [
+        "pnpm-workspace.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "24d2c9ec71ffcceb853762bb1295e1d893bdd4d6",
+      "sharedPaths": [
+        ".changeset/dirty-bananas-worry.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "8f4a3db415f227b5c742c16ad18f764e952f91bd",
+      "sharedPaths": [
+        ".changeset/fix-actions-hmr.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "0db4b57b6425af8c0174c6b478f56a097f1060ff",
+      "sharedPaths": [
+        ".changeset/sunny-carpets-rescue.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "675d11d0859478f0a31132e2ca1371b1afe5651d",
+      "sharedPaths": [
+        ".changeset/flat-aliens-lose.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "973ea495bf27699648406f8404913c0dbf6c6bc3",
+      "sharedPaths": [
+        ".changeset/gold-squids-thank.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "d64b09bd007d919c15ea3405a52ae550b55400b5",
+      "sharedPaths": [
+        ".changeset/easy-corners-laugh.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f7283e07c8c4f3ffca28e5e0621e126c7ff31eb9",
+      "rightCommit": "7a7d8791503cf460e0fb5ad1e9f52b84ec19928f",
+      "sharedPaths": [
+        ".changeset/floppy-chefs-admire.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "24d2c9ec71ffcceb853762bb1295e1d893bdd4d6",
+      "rightCommit": "efdd4d17814c90b51a1e99952138e67227d58b1b",
+      "sharedPaths": [
+        "packages/astro/src/core/routing/dev.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "24d2c9ec71ffcceb853762bb1295e1d893bdd4d6",
+      "rightCommit": "fb0ab02f019efd222e6976d72bcd618fd915bc1d",
+      "sharedPaths": [
+        "packages/astro/src/core/routing/dev.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "8f4a3db415f227b5c742c16ad18f764e952f91bd",
+      "rightCommit": "fa6428a5aa56c24d9310453c2b3af06de8b55cbf",
+      "sharedPaths": [
+        "packages/astro/src/vite-plugin-app/app.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dce1a57deabe7980a63542e34ead197bec9f2172",
+      "rightCommit": "b3f3c4eb5197d8d0dfc2e0ca053c6ed008cae7f7",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dce1a57deabe7980a63542e34ead197bec9f2172",
+      "rightCommit": "2122fd552843b959c539fc3a73ef866238639098",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dce1a57deabe7980a63542e34ead197bec9f2172",
+      "rightCommit": "d1f45ef114a7e0c71de12be8ade3961f7bb56aa4",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dce1a57deabe7980a63542e34ead197bec9f2172",
+      "rightCommit": "f76279a90c9842b05220a92334dbd6f7e84c0d11",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dce1a57deabe7980a63542e34ead197bec9f2172",
+      "rightCommit": "0cd5a7fbca142c9f1664e2f501293f733457fea2",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dce1a57deabe7980a63542e34ead197bec9f2172",
+      "rightCommit": "bdc3c5ba0c4131db6146a0306dd7d7c26d8f6c89",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dce1a57deabe7980a63542e34ead197bec9f2172",
+      "rightCommit": "b2a2cb51d241e60e547f119bbdc4ee1483cad981",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b3f3c4eb5197d8d0dfc2e0ca053c6ed008cae7f7",
+      "rightCommit": "2122fd552843b959c539fc3a73ef866238639098",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b3f3c4eb5197d8d0dfc2e0ca053c6ed008cae7f7",
+      "rightCommit": "d1f45ef114a7e0c71de12be8ade3961f7bb56aa4",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b3f3c4eb5197d8d0dfc2e0ca053c6ed008cae7f7",
+      "rightCommit": "f76279a90c9842b05220a92334dbd6f7e84c0d11",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b3f3c4eb5197d8d0dfc2e0ca053c6ed008cae7f7",
+      "rightCommit": "0cd5a7fbca142c9f1664e2f501293f733457fea2",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b3f3c4eb5197d8d0dfc2e0ca053c6ed008cae7f7",
+      "rightCommit": "bdc3c5ba0c4131db6146a0306dd7d7c26d8f6c89",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b3f3c4eb5197d8d0dfc2e0ca053c6ed008cae7f7",
+      "rightCommit": "b2a2cb51d241e60e547f119bbdc4ee1483cad981",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2122fd552843b959c539fc3a73ef866238639098",
+      "rightCommit": "d1f45ef114a7e0c71de12be8ade3961f7bb56aa4",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2122fd552843b959c539fc3a73ef866238639098",
+      "rightCommit": "f76279a90c9842b05220a92334dbd6f7e84c0d11",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2122fd552843b959c539fc3a73ef866238639098",
+      "rightCommit": "0cd5a7fbca142c9f1664e2f501293f733457fea2",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2122fd552843b959c539fc3a73ef866238639098",
+      "rightCommit": "bdc3c5ba0c4131db6146a0306dd7d7c26d8f6c89",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2122fd552843b959c539fc3a73ef866238639098",
+      "rightCommit": "b2a2cb51d241e60e547f119bbdc4ee1483cad981",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d1f45ef114a7e0c71de12be8ade3961f7bb56aa4",
+      "rightCommit": "f76279a90c9842b05220a92334dbd6f7e84c0d11",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d1f45ef114a7e0c71de12be8ade3961f7bb56aa4",
+      "rightCommit": "0cd5a7fbca142c9f1664e2f501293f733457fea2",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d1f45ef114a7e0c71de12be8ade3961f7bb56aa4",
+      "rightCommit": "bdc3c5ba0c4131db6146a0306dd7d7c26d8f6c89",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d1f45ef114a7e0c71de12be8ade3961f7bb56aa4",
+      "rightCommit": "b2a2cb51d241e60e547f119bbdc4ee1483cad981",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f76279a90c9842b05220a92334dbd6f7e84c0d11",
+      "rightCommit": "0cd5a7fbca142c9f1664e2f501293f733457fea2",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f76279a90c9842b05220a92334dbd6f7e84c0d11",
+      "rightCommit": "bdc3c5ba0c4131db6146a0306dd7d7c26d8f6c89",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f76279a90c9842b05220a92334dbd6f7e84c0d11",
+      "rightCommit": "b2a2cb51d241e60e547f119bbdc4ee1483cad981",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0cd5a7fbca142c9f1664e2f501293f733457fea2",
+      "rightCommit": "bdc3c5ba0c4131db6146a0306dd7d7c26d8f6c89",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0cd5a7fbca142c9f1664e2f501293f733457fea2",
+      "rightCommit": "b2a2cb51d241e60e547f119bbdc4ee1483cad981",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "bdc3c5ba0c4131db6146a0306dd7d7c26d8f6c89",
+      "rightCommit": "b2a2cb51d241e60e547f119bbdc4ee1483cad981",
+      "sharedPaths": [
+        ".github/workflows/issue-triage.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "rightCommit": "3b5e994738cf58c9eed0774ce779b685c31a3a5c",
+      "sharedPaths": [
+        ".changeset/heading-ids-no-duplicates.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a39b7a876648ff3b2caeaa4d518ac3cf7f38454a",
+      "rightCommit": "5f2b16b5df3c1fe0b713220a2c250945b0c8b1e2",
+      "sharedPaths": [
+        "packages/astro/CHANGELOG.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b2a2cb51d241e60e547f119bbdc4ee1483cad981",
+      "rightCommit": "67b1eadd23a7255fc1c5e4241649ae2d7ed2f9af",
+      "sharedPaths": [
+        ".github/workflows/issue-needs-repro.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "164df87aee81c1ca5cd38514301673a40e9975c7",
+      "sharedPaths": [
+        ".changeset/eight-cases-attend.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "d785b9d6d2f014995ec8cb09ed5b50c49d9054d3",
+      "sharedPaths": [
+        ".changeset/seven-peaches-roll.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "1a613868c2dca8d8dd8cef99fd8e4b5cde0ba1e7",
+      "sharedPaths": [
+        ".changeset/thick-geese-play.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "21413208f2fba37126705e81b0c52245ad713c94",
+      "rightCommit": "5f2b16b5df3c1fe0b713220a2c250945b0c8b1e2",
+      "sharedPaths": [
+        "packages/astro/CHANGELOG.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "164df87aee81c1ca5cd38514301673a40e9975c7",
+      "rightCommit": "1a613868c2dca8d8dd8cef99fd8e4b5cde0ba1e7",
+      "sharedPaths": [
+        "packages/astro/src/cli/dev/background.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "564ab294f2a4c82832e0769b30b9044fad29fcfa",
+      "sharedPaths": [
+        ".changeset/pre.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "f95e58eaa6a6d7ac02f84193b485471f0cd14de6",
+      "sharedPaths": [
+        ".changeset/stable-route-caching.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "cbd6123f072190df9c6bd49f5baf0e248e521d20",
+      "sharedPaths": [
+        ".changeset/eleven-mice-wink.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "96398e8e81632e9c8b61cb8ee23ac359ea8120c0",
+      "sharedPaths": [
+        ".changeset/cloudflare-skip-sync-runtime.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "3cf76c035eef5954637e78015be9c20d0129599a",
+      "sharedPaths": [
+        ".changeset/sunny-rocks-sin.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "c0f33eda8adf6f8f2588688f6205b76a96a42466",
+      "sharedPaths": [
+        ".changeset/bright-insects-peel.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f55ba4caca7c587555da86e3211ae1f1b3407c5f",
+      "rightCommit": "637a1b6c6fe58fd271faf4ee7555787e4f4a0b9a",
+      "sharedPaths": [
+        ".changeset/ripe-bottles-fetch.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5f2b16b5df3c1fe0b713220a2c250945b0c8b1e2",
+      "rightCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "sharedPaths": [
+        "packages/astro/CHANGELOG.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5f2b16b5df3c1fe0b713220a2c250945b0c8b1e2",
+      "rightCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "sharedPaths": [
+        "packages/astro/CHANGELOG.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ff7b718a301b8edc7d7db6626f65e69ce35823a7",
+      "rightCommit": "4585fe57dda06226058118f90a809f9e33d4b2af",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "564ab294f2a4c82832e0769b30b9044fad29fcfa",
+      "rightCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "sharedPaths": [
+        ".changeset/pre.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "564ab294f2a4c82832e0769b30b9044fad29fcfa",
+      "rightCommit": "0da0678ab03cf225961f19eb73f594f3688e0e5b",
+      "sharedPaths": [
+        ".changeset/pre.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "823f0d8b407d2dd9e1eae28ec21351027bcdb59b",
+      "rightCommit": "4585fe57dda06226058118f90a809f9e33d4b2af",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "7e7ab8775f1c70e00e30db9d3c4796246eaf1c5f",
+      "rightCommit": "4585fe57dda06226058118f90a809f9e33d4b2af",
+      "sharedPaths": [
+        "packages/integrations/mdx/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c0f33eda8adf6f8f2588688f6205b76a96a42466",
+      "rightCommit": "6c6c9744fbbb75ccb1c6ffac312bb5cdd4d6d2db",
+      "sharedPaths": [
+        "packages/astro/src/core/fetch/fetch-state.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c0f33eda8adf6f8f2588688f6205b76a96a42466",
+      "rightCommit": "04547eca5bc6b8c1b3b95398ccc49c870a68c34c",
+      "sharedPaths": [
+        "packages/astro/src/core/fetch/fetch-state.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "4ff2a70a01c46898560a05d68dc67bcc7c003e80",
+      "rightCommit": "074534873866f3622418bcc884b10f53fc0c6081",
+      "sharedPaths": [
+        ".flue/workflows/fix-verification.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3124ec796e667893aec4db95086800b4e87f2825",
+      "rightCommit": "637a1b6c6fe58fd271faf4ee7555787e4f4a0b9a",
+      "sharedPaths": [
+        "packages/astro/src/core/pages/handler.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3124ec796e667893aec4db95086800b4e87f2825",
+      "rightCommit": "4c4a91c3ef3e3316cb9faa32e37c69d69902b956",
+      "sharedPaths": [
+        "packages/astro/src/core/pages/handler.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "637a1b6c6fe58fd271faf4ee7555787e4f4a0b9a",
+      "rightCommit": "b074a37c5ab9364529080b3283cf9be8a6350e34",
+      "sharedPaths": [
+        "packages/astro/test/units/fetch/index.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "637a1b6c6fe58fd271faf4ee7555787e4f4a0b9a",
+      "rightCommit": "5e340d7d81aae72215d56b8c598d350b79ad94a3",
+      "sharedPaths": [
+        "packages/astro/test/units/fetch/index.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "637a1b6c6fe58fd271faf4ee7555787e4f4a0b9a",
+      "rightCommit": "6c6c9744fbbb75ccb1c6ffac312bb5cdd4d6d2db",
+      "sharedPaths": [
+        "packages/astro/src/core/fetch/fetch-state.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "637a1b6c6fe58fd271faf4ee7555787e4f4a0b9a",
+      "rightCommit": "04547eca5bc6b8c1b3b95398ccc49c870a68c34c",
+      "sharedPaths": [
+        "packages/astro/src/core/fetch/fetch-state.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b074a37c5ab9364529080b3283cf9be8a6350e34",
+      "rightCommit": "5e340d7d81aae72215d56b8c598d350b79ad94a3",
+      "sharedPaths": [
+        "packages/astro/test/units/fetch/index.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b074a37c5ab9364529080b3283cf9be8a6350e34",
+      "rightCommit": "4c4a91c3ef3e3316cb9faa32e37c69d69902b956",
+      "sharedPaths": [
+        "packages/astro/test/units/fetch/index.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0a84f6d15c20f5770e66c484f0a28972d1f8353f",
+      "rightCommit": "814bf83b7e9542371635d1fd46dcedbf9118a2f2",
+      "sharedPaths": [
+        "AGENTS.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c188e855164c068b20cb47530e7ba5dad951b0b5",
+      "rightCommit": "d426b67b1239a82bf001d23ac8e418fea6861be1",
+      "sharedPaths": [
+        "packages/integrations/node/test/trailing-slash.test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    }
+  ],
+  "resolutionEvents": [
+    {
+      "id": "git-merge-parent-intersection:f5e0aaeea2fa07a99575be62ff66fb6a1ac8e30b",
+      "kind": "git-merge-parent-intersection",
+      "commitHash": "f5e0aaeea2fa07a99575be62ff66fb6a1ac8e30b",
+      "parents": [
+        "08b84d60af591206aebf0390bca81a2da6356567",
+        "360fa3f0b97f0b595c3df868dc7f2bcab210d5fe"
+      ],
+      "authorDate": "2026-06-15T10:21:01+10:00",
+      "subject": "chore: merge main into next",
+      "paths": [
+        "packages/astro/CHANGELOG.md",
+        "packages/astro/src/cli/add/index.ts",
+        "packages/astro/src/container/index.ts",
+        "packages/astro/src/core/app/base.ts",
+        "packages/astro/src/core/build/plugins/plugin-css.ts",
+        "packages/astro/src/core/fetch/fetch-state.ts",
+        "packages/astro/src/core/middleware/vite-plugin.ts",
+        "packages/integrations/netlify/CHANGELOG.md",
+        "pnpm-lock.yaml"
+      ],
+      "evidence": "Merge result differs from every parent on these paths; this is an observed integration signal, not proof of a text conflict."
+    },
+    {
+      "id": "git-merge-parent-intersection:65eb6c1d4167036a5972ae07564ee16902197080",
+      "kind": "git-merge-parent-intersection",
+      "commitHash": "65eb6c1d4167036a5972ae07564ee16902197080",
+      "parents": [
+        "f5e0aaeea2fa07a99575be62ff66fb6a1ac8e30b",
+        "910e121ad33c481dcfb4b313abd7d8ff370ee347"
+      ],
+      "authorDate": "2026-06-15T21:23:33+10:00",
+      "subject": "chore: merge main into next",
+      "paths": [
+        "packages/astro/CHANGELOG.md",
+        "pnpm-workspace.yaml"
+      ],
+      "evidence": "Merge result differs from every parent on these paths; this is an observed integration signal, not proof of a text conflict."
+    }
+  ],
+  "interventions": [
+    {
+      "id": "remove-generated-review-surfaces",
+      "title": "Keep generated outputs out of review",
+      "reason": "Generated/lock/snapshot-like files account for 4.2% of file touches.",
+      "expectedEffect": "Treat generated files as reproducible evidence instead of merge surfaces.",
+      "severity": "medium"
+    },
+    {
+      "id": "shrink-fixture-blast-radius",
+      "title": "Shrink fixture and snapshot blast radius",
+      "reason": "Fixture/snapshot paths account for 8.4% of file touches.",
+      "expectedEffect": "Replace huge snapshots with focused fixtures tied to semantic regions.",
+      "severity": "medium"
+    },
+    {
+      "id": "inspect-merge-resolution-hotspots",
+      "title": "Inspect actual merge-resolution hot spots",
+      "reason": "Merge-resolution signals appear in 2.1% of sampled commits.",
+      "expectedEffect": "Use observed resolved merge paths to tune leases, ownership regions, and task routing.",
+      "severity": "medium"
+    }
+  ],
+  "evidence": {
+    "pairWindow": 20,
+    "pairCount": 1710,
+    "conflictPairCount": 210,
+    "displayedConflictPairCount": 200,
+    "resolutionEventCount": 2,
+    "resolutionPathCount": 10,
+    "fileSnapshotCount": 50,
+    "classifierVersion": 1
+  }
+}

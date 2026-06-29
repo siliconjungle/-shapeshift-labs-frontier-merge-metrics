@@ -1,0 +1,2846 @@
+{
+  "kind": "frontier.mergeMetrics.repoShapeReport",
+  "version": 1,
+  "repository": "https://github.com/sveltejs/svelte",
+  "head": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+  "generatedAt": "2026-06-29T03:27:53.889Z",
+  "commitCount": 100,
+  "changedFileCount": 355,
+  "totalFileTouches": 546,
+  "metrics": {
+    "hotspotConcentration": 0.0061,
+    "hotspotTopShare": 0.0348,
+    "directoryConcentration": 0.2564,
+    "counterfactualCollisionRate": 0.1179,
+    "centralCollisionRate": 0,
+    "mergeResolutionEventRate": 0,
+    "mergeResolutionPathShare": 0,
+    "mergeResolutionCentralShare": 0,
+    "generatedChurnShare": 0.0147,
+    "globalCssShare": 0,
+    "fixtureChurnShare": 0.0256,
+    "ownershipDispersion": 0.7436,
+    "parallelismScore": 96
+  },
+  "hotspots": [
+    {
+      "path": "packages/svelte/package.json",
+      "touches": 19,
+      "commits": 19,
+      "additions": 26,
+      "deletions": 23,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/svelte/src/internal/client/reactivity/batch.js",
+      "touches": 19,
+      "commits": 19,
+      "additions": 367,
+      "deletions": 206,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/svelte/CHANGELOG.md",
+      "touches": 10,
+      "commits": 10,
+      "additions": 194,
+      "deletions": 0,
+      "kinds": [
+        "docs"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/svelte/src/version.js",
+      "touches": 10,
+      "commits": 10,
+      "additions": 10,
+      "deletions": 10,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "touches": 8,
+      "commits": 8,
+      "additions": 488,
+      "deletions": 935,
+      "kinds": [
+        "generated",
+        "lockfile"
+      ],
+      "riskTags": [
+        "generated"
+      ]
+    },
+    {
+      "path": "packages/svelte/src/internal/client/reactivity/async.js",
+      "touches": 7,
+      "commits": 7,
+      "additions": 73,
+      "deletions": 48,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/svelte/src/internal/client/reactivity/deriveds.js",
+      "touches": 6,
+      "commits": 6,
+      "additions": 48,
+      "deletions": 46,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/svelte/src/compiler/phases/1-parse/state/tag.js",
+      "touches": 5,
+      "commits": 5,
+      "additions": 120,
+      "deletions": 15,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "touches": 4,
+      "commits": 4,
+      "additions": 8,
+      "deletions": 6,
+      "kinds": [
+        "other"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/svelte/src/compiler/phases/3-transform/client/visitors/VariableDeclaration.js",
+      "touches": 4,
+      "commits": 4,
+      "additions": 27,
+      "deletions": 20,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/svelte/src/utils.js",
+      "touches": 4,
+      "commits": 4,
+      "additions": 130,
+      "deletions": 130,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/svelte/src/compiler/phases/2-analyze/visitors/DeclarationTag.js",
+      "touches": 3,
+      "commits": 3,
+      "additions": 73,
+      "deletions": 2,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    }
+  ],
+  "directories": [
+    {
+      "directory": ".changeset",
+      "touches": 140,
+      "share": 0.2564
+    },
+    {
+      "directory": "packages/svelte/src/internal/client/reactivity",
+      "touches": 37,
+      "share": 0.0678
+    },
+    {
+      "directory": "packages/svelte",
+      "touches": 30,
+      "share": 0.0549
+    },
+    {
+      "directory": ".",
+      "touches": 17,
+      "share": 0.0311
+    },
+    {
+      "directory": "packages/svelte/src",
+      "touches": 17,
+      "share": 0.0311
+    },
+    {
+      "directory": "packages/svelte/src/compiler/phases/3-transform/client/visitors",
+      "touches": 13,
+      "share": 0.0238
+    },
+    {
+      "directory": "packages/svelte/src/compiler/phases/2-analyze/visitors",
+      "touches": 8,
+      "share": 0.0147
+    },
+    {
+      "directory": "packages/svelte/src/internal/client/dom/blocks",
+      "touches": 8,
+      "share": 0.0147
+    },
+    {
+      "directory": "packages/svelte/src/internal/client",
+      "touches": 7,
+      "share": 0.0128
+    },
+    {
+      "directory": "packages/svelte/src/internal/client/dom/elements",
+      "touches": 7,
+      "share": 0.0128
+    },
+    {
+      "directory": "packages/svelte/src/reactivity",
+      "touches": 7,
+      "share": 0.0128
+    },
+    {
+      "directory": "packages/svelte/src/compiler/phases/1-parse/state",
+      "touches": 5,
+      "share": 0.0092
+    }
+  ],
+  "cochangeEdges": [
+    {
+      "left": "packages/svelte/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "packages/svelte/CHANGELOG.md",
+      "right": "packages/svelte/package.json",
+      "commits": 10,
+      "score": 10
+    },
+    {
+      "left": "packages/svelte/CHANGELOG.md",
+      "right": "packages/svelte/src/version.js",
+      "commits": 10,
+      "score": 10
+    },
+    {
+      "left": "packages/svelte/package.json",
+      "right": "packages/svelte/src/version.js",
+      "commits": 10,
+      "score": 10
+    },
+    {
+      "left": ".github/workflows/ci.yml",
+      "right": "pnpm-lock.yaml",
+      "commits": 3,
+      "score": 4.5
+    },
+    {
+      "left": ".github/workflows/ci.yml",
+      "right": "packages/svelte/package.json",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": "package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 2,
+      "score": 3
+    },
+    {
+      "left": "packages/svelte/scripts/process-messages/index.js",
+      "right": "pnpm-lock.yaml",
+      "commits": 1,
+      "score": 3
+    },
+    {
+      "left": ".changeset/dedupe-hoisted-templates.md",
+      "right": "packages/svelte/src/compiler/phases/3-transform/client/transform-template/index.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": ".changeset/famous-webs-flash.md",
+      "right": "packages/svelte/src/internal/server/index.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": ".changeset/fix-boundary-null.md",
+      "right": "packages/svelte/src/internal/client/index.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": ".changeset/fix-printer-svelte-body-keyframe-percent.md",
+      "right": "packages/svelte/src/compiler/print/index.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": ".changeset/four-loops-agree.md",
+      "right": "packages/svelte/src/compiler/phases/1-parse/index.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": ".changeset/four-loops-agree.md",
+      "right": "packages/svelte/src/compiler/phases/2-analyze/index.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": ".changeset/four-loops-agree.md",
+      "right": "packages/svelte/src/compiler/print/index.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": ".changeset/red-moles-talk.md",
+      "right": "packages/svelte/src/constants.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": ".changeset/six-snails-sell.md",
+      "right": "packages/svelte/src/internal/client/constants.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": ".changeset/true-dancers-tell.md",
+      "right": "packages/svelte/src/compiler/phases/2-analyze/visitors/shared/a11y/index.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": "documentation/docs/03-template-syntax/10-@const.md",
+      "right": "packages/svelte/src/compiler/phases/1-parse/index.js",
+      "commits": 1,
+      "score": 2.5
+    },
+    {
+      "left": "documentation/docs/03-template-syntax/10-@const.md",
+      "right": "packages/svelte/src/compiler/phases/2-analyze/index.js",
+      "commits": 1,
+      "score": 2.5
+    }
+  ],
+  "conflictPairs": [
+    {
+      "leftCommit": "0da9f9e2ab515da16d624c5bc48b554beb179f92",
+      "rightCommit": "b40c359d44196b7b87745259243333763ed61ec5",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/3-transform/client/visitors/VariableDeclaration.js",
+        "packages/svelte/src/compiler/utils/ast.js",
+        "packages/svelte/src/internal/client/reactivity/async.js",
+        "packages/svelte/tests/runtime-runes/samples/async-disconnected-effect-root/main.svelte",
+        "packages/svelte/tests/runtime-runes/samples/async-unset-context-after-restore/_config.js",
+        "packages/svelte/tests/runtime-runes/samples/async-unset-context-after-restore/main.svelte"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 6
+    },
+    {
+      "leftCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "rightCommit": "5300843e8683948e15eebe8b3342cdef6614a41d",
+      "sharedPaths": [
+        ".github/workflows/ci.yml",
+        "package.json",
+        "packages/svelte/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "11985c020fe1f7f7755494929c5d59f44a45e990",
+      "rightCommit": "27e74c4df7b49f6b7663e00acd065a68ddaa337f",
+      "sharedPaths": [
+        "documentation/docs/07-misc/.generated/browser-support-features.md",
+        "documentation/docs/07-misc/.generated/browser-support.md",
+        "documentation/docs/07-misc/05-browser-support.md",
+        "packages/svelte/scripts/generate-browser-support.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "5300843e8683948e15eebe8b3342cdef6614a41d",
+      "rightCommit": "27e74c4df7b49f6b7663e00acd065a68ddaa337f",
+      "sharedPaths": [
+        ".github/workflows/ci.yml",
+        "packages/svelte/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "a9f48540e236d326714a1148b9d61cf785c0f98a",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a6985bcd24faa8ec4a8de671b2013d98b0bc629f",
+      "rightCommit": "8ea3ee8c62aed631d5c4bbc0870d491059ed7d03",
+      "sharedPaths": [
+        "packages/svelte/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a6985bcd24faa8ec4a8de671b2013d98b0bc629f",
+      "rightCommit": "e4bfc5f45af2fb5f5fe3f6ee6169b34a8a9db929",
+      "sharedPaths": [
+        "packages/svelte/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a6985bcd24faa8ec4a8de671b2013d98b0bc629f",
+      "rightCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "sharedPaths": [
+        "packages/svelte/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8ea3ee8c62aed631d5c4bbc0870d491059ed7d03",
+      "rightCommit": "e4bfc5f45af2fb5f5fe3f6ee6169b34a8a9db929",
+      "sharedPaths": [
+        "packages/svelte/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8ea3ee8c62aed631d5c4bbc0870d491059ed7d03",
+      "rightCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "sharedPaths": [
+        "packages/svelte/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a9f48540e236d326714a1148b9d61cf785c0f98a",
+      "rightCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a9f48540e236d326714a1148b9d61cf785c0f98a",
+      "rightCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "rightCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "rightCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "e4bfc5f45af2fb5f5fe3f6ee6169b34a8a9db929",
+      "rightCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "sharedPaths": [
+        "packages/svelte/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "b76b937e0053b7368b9a94bf2b351b181bd2eda6",
+      "sharedPaths": [
+        ".changeset/declaration-tag-multiple-declarators.md",
+        ".changeset/declaration-tag-state-referenced-locally.md",
+        ".changeset/declaration-tag-whitespace.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c74f44fff99de06270c26098600f891835a15288",
+      "rightCommit": "980c7e2321b5e9041e868c7d32de7029631a3650",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/1-parse/state/tag.js",
+        "packages/svelte/tests/validator/samples/declaration-tag-invalid-type-2/errors.json",
+        "packages/svelte/tests/validator/samples/declaration-tag-invalid-type-2/input.svelte"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c74f44fff99de06270c26098600f891835a15288",
+      "rightCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/1-parse/state/tag.js",
+        "packages/svelte/tests/parser-modern/samples/loose-declaration-tag/input.svelte",
+        "packages/svelte/tests/parser-modern/samples/loose-declaration-tag/output.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "rightCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b65a3f3fc5e1607966e3e27f7e28fc691e622683",
+      "rightCommit": "000c594e05d27e3e56c08cf30274689615d99092",
+      "sharedPaths": [
+        ".changeset/clean-ties-start.md",
+        ".changeset/fair-otters-notice.md",
+        ".changeset/loud-phones-return.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b65a3f3fc5e1607966e3e27f7e28fc691e622683",
+      "rightCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b65a3f3fc5e1607966e3e27f7e28fc691e622683",
+      "rightCommit": "4d8f99a2709e3c02e48d8bc6c77458f4ba49d0e3",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b65a3f3fc5e1607966e3e27f7e28fc691e622683",
+      "rightCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ef319ed492869e075bfb29685a606bce4818adb7",
+      "rightCommit": "05523088173e10af0753877af6936088de924833",
+      "sharedPaths": [
+        "packages/svelte/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "rightCommit": "4d8f99a2709e3c02e48d8bc6c77458f4ba49d0e3",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "rightCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4d8f99a2709e3c02e48d8bc6c77458f4ba49d0e3",
+      "rightCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "sharedPaths": [
+        "packages/svelte/CHANGELOG.md",
+        "packages/svelte/package.json",
+        "packages/svelte/src/version.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "a6985bcd24faa8ec4a8de671b2013d98b0bc629f",
+      "sharedPaths": [
+        ".changeset/strip-optional-param-marker.md",
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "rightCommit": "e4bfc5f45af2fb5f5fe3f6ee6169b34a8a9db929",
+      "sharedPaths": [
+        ".changeset/soft-moments-exist.md",
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "b76b937e0053b7368b9a94bf2b351b181bd2eda6",
+      "rightCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/2-analyze/visitors/DeclarationTag.js",
+        "packages/svelte/src/compiler/phases/3-transform/client/visitors/DeclarationTag.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "6d26dce265de128d65a99e1735e576651d9c1a75",
+      "rightCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/1-parse/state/tag.js",
+        "packages/svelte/tests/validator/samples/declaration-tag-invalid-function/errors.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "2fae91af6de9e526346ee096cef798bd54d2f7fd",
+      "rightCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/3-transform/client/transform-client.js",
+        "packages/svelte/src/compiler/phases/3-transform/client/visitors/RegularElement.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "b40c359d44196b7b87745259243333763ed61ec5",
+      "rightCommit": "fe9ab936b6aa646ef87c636ec8803d42f8b7bb1d",
+      "sharedPaths": [
+        "packages/svelte/tests/runtime-runes/samples/async-async-disconnected-effect-root/_config.js",
+        "packages/svelte/tests/runtime-runes/samples/async-async-disconnected-effect-root/main.svelte"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "070a0c4f7708ae0caa209ff762d98c0f117e6adb",
+      "rightCommit": "e6110d31c5be64f4964cda40abe1dd0bedd49eb9",
+      "sharedPaths": [
+        ".changeset/swift-sets-lookup.md",
+        "packages/svelte/src/utils.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "d2c7fa34945272aae500f90536aa9fdffdc35e7e",
+      "rightCommit": "f023e8d7c803040e9b719fabaed88439c388e8f3",
+      "sharedPaths": [
+        "documentation/docs/98-reference/.generated/compile-warnings.md",
+        "packages/svelte/src/compiler/warnings.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "4d8f99a2709e3c02e48d8bc6c77458f4ba49d0e3",
+      "rightCommit": "05523088173e10af0753877af6936088de924833",
+      "sharedPaths": [
+        ".changeset/eight-things-join.md",
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "rightCommit": "908c9d031283955629f784a9a9cd523172c10353",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js",
+        "packages/svelte/src/internal/client/reactivity/deriveds.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "36ae0622a8da4c6e60d32cde199af3d7c3121cd3",
+      "sharedPaths": [
+        ".changeset/late-geese-fix.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "c4daa490bbbf483ebba117c1afb6f71b4b19e63c",
+      "sharedPaths": [
+        ".changeset/clean-melons-attack.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "0510174bc0c908c9d4980274717191fdf46a38c6",
+      "sharedPaths": [
+        ".changeset/quick-meals-shout.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "8ea3ee8c62aed631d5c4bbc0870d491059ed7d03",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "e4bfc5f45af2fb5f5fe3f6ee6169b34a8a9db929",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "eae50dfd1c2269e37258ef5c09527003bcf61573",
+      "rightCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "36ae0622a8da4c6e60d32cde199af3d7c3121cd3",
+      "rightCommit": "3d5c4ab620a597dfa296486e96642cff88bf90ec",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/async.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a6985bcd24faa8ec4a8de671b2013d98b0bc629f",
+      "rightCommit": "a9f48540e236d326714a1148b9d61cf785c0f98a",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a6985bcd24faa8ec4a8de671b2013d98b0bc629f",
+      "rightCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a6985bcd24faa8ec4a8de671b2013d98b0bc629f",
+      "rightCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c4daa490bbbf483ebba117c1afb6f71b4b19e63c",
+      "rightCommit": "c74f44fff99de06270c26098600f891835a15288",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/1-parse/state/tag.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "8ea3ee8c62aed631d5c4bbc0870d491059ed7d03",
+      "rightCommit": "a9f48540e236d326714a1148b9d61cf785c0f98a",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "8ea3ee8c62aed631d5c4bbc0870d491059ed7d03",
+      "rightCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "8ea3ee8c62aed631d5c4bbc0870d491059ed7d03",
+      "rightCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a9f48540e236d326714a1148b9d61cf785c0f98a",
+      "rightCommit": "71a6515bd648202b2795a80e68e7c9c7ac9ad4ee",
+      "sharedPaths": [
+        ".changeset/fix-boundary-null.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a9f48540e236d326714a1148b9d61cf785c0f98a",
+      "rightCommit": "3d83c9abe606415c2ceee215c76582ea9bcfa7b1",
+      "sharedPaths": [
+        ".changeset/some-parts-watch.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a9f48540e236d326714a1148b9d61cf785c0f98a",
+      "rightCommit": "e4bfc5f45af2fb5f5fe3f6ee6169b34a8a9db929",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a9f48540e236d326714a1148b9d61cf785c0f98a",
+      "rightCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "rightCommit": "3d5c4ab620a597dfa296486e96642cff88bf90ec",
+      "sharedPaths": [
+        ".changeset/rare-donkeys-repair.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "rightCommit": "bdb1a0f847ba4f04252e9d26a7690dbfb0683da7",
+      "sharedPaths": [
+        ".changeset/async-hydration-orphan-nodes.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "rightCommit": "1b4c43b8e59e22c1b8185421307fbab91e573866",
+      "sharedPaths": [
+        ".changeset/tangy-keys-drop.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "rightCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "51baf1c1af4f02e2a8b009a87d932437f164b612",
+      "rightCommit": "a81f96549d6768586b6bdace0a3e5467cff114ce",
+      "sharedPaths": [
+        ".changeset/warm-cougars-behave.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3d5c4ab620a597dfa296486e96642cff88bf90ec",
+      "rightCommit": "05a3bce6bbfb10f19376ae2fcd5a80e92c7384c5",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/async.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "bdb1a0f847ba4f04252e9d26a7690dbfb0683da7",
+      "rightCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "sharedPaths": [
+        "packages/svelte/tests/hydration/test.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e4bfc5f45af2fb5f5fe3f6ee6169b34a8a9db929",
+      "rightCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e4bfc5f45af2fb5f5fe3f6ee6169b34a8a9db929",
+      "rightCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "rightCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "85dcb91f7c890a4d6d6c23dcbcf1df23cc624272",
+      "rightCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "5b8db1be35555fee3b938f9d7eab93f2aee48b7e",
+      "sharedPaths": [
+        ".changeset/clever-poems-shave.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "56013a2c01454388ea5f58642377038f29cdec4a",
+      "sharedPaths": [
+        ".changeset/strong-cups-prove.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "2afb895ffabe918d69f8463e06637b060b7a4dce",
+      "sharedPaths": [
+        ".changeset/declaration-tag-division.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "b471c15e61c90f820f0e059cfe90d56c135a8e3f",
+      "sharedPaths": [
+        ".changeset/fix-find-matching-bracket-infinite-loop.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "c74f44fff99de06270c26098600f891835a15288",
+      "sharedPaths": [
+        ".changeset/fix-type-identifier-in-tag.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "378bb25097088c2277aa063408c62818cc1f6c4e",
+      "sharedPaths": [
+        ".changeset/input-type-before-value.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "2f6307af65fdecce9e7f37ce78464d9431b266ce",
+      "sharedPaths": [
+        ".changeset/search-params-duplicate-set.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3ef761b87b84a7aecd0e11aa4c21a41bb1c180e1",
+      "rightCommit": "5300843e8683948e15eebe8b3342cdef6614a41d",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5b8db1be35555fee3b938f9d7eab93f2aee48b7e",
+      "rightCommit": "b76b937e0053b7368b9a94bf2b351b181bd2eda6",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/2-analyze/visitors/DeclarationTag.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5b8db1be35555fee3b938f9d7eab93f2aee48b7e",
+      "rightCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/2-analyze/visitors/DeclarationTag.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2afb895ffabe918d69f8463e06637b060b7a4dce",
+      "rightCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/1-parse/acorn.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b471c15e61c90f820f0e059cfe90d56c135a8e3f",
+      "rightCommit": "c74f44fff99de06270c26098600f891835a15288",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/1-parse/utils/bracket.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c74f44fff99de06270c26098600f891835a15288",
+      "rightCommit": "6d26dce265de128d65a99e1735e576651d9c1a75",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/1-parse/state/tag.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "05a3bce6bbfb10f19376ae2fcd5a80e92c7384c5",
+      "rightCommit": "0da9f9e2ab515da16d624c5bc48b554beb179f92",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/async.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "rightCommit": "2fae91af6de9e526346ee096cef798bd54d2f7fd",
+      "sharedPaths": [
+        ".changeset/dedupe-hoisted-templates.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "rightCommit": "a40c745fd95e855a7c667b24ee6bb149783d1813",
+      "sharedPaths": [
+        ".changeset/hoist-rest-excludes.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "rightCommit": "5300843e8683948e15eebe8b3342cdef6614a41d",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "rightCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "sharedPaths": [
+        ".changeset/four-loops-agree.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "rightCommit": "a9916053d9bbad77143d34dd7fdd5ed8b2394413",
+      "sharedPaths": [
+        ".changeset/create-element-fast-path.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "rightCommit": "27e74c4df7b49f6b7663e00acd065a68ddaa337f",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "rightCommit": "67090e8ee8a4ac3cb2926969f75cf161ace6367d",
+      "sharedPaths": [
+        ".changeset/current-sources-set.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "70afafe18e48a9973c5f711d62d87d088234655e",
+      "rightCommit": "d4be4e297365030b5cbcb676bda133f2840816b2",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "6d26dce265de128d65a99e1735e576651d9c1a75",
+      "rightCommit": "980c7e2321b5e9041e868c7d32de7029631a3650",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/1-parse/state/tag.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "6a955758a67a3c9c80f58c45961c0db2a52d463f",
+      "rightCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "sharedPaths": [
+        "documentation/docs/03-template-syntax/11-declaration-tags.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a40c745fd95e855a7c667b24ee6bb149783d1813",
+      "rightCommit": "0da9f9e2ab515da16d624c5bc48b554beb179f92",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/3-transform/client/visitors/VariableDeclaration.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a40c745fd95e855a7c667b24ee6bb149783d1813",
+      "rightCommit": "b40c359d44196b7b87745259243333763ed61ec5",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/3-transform/client/visitors/VariableDeclaration.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "980c7e2321b5e9041e868c7d32de7029631a3650",
+      "rightCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/1-parse/state/tag.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5300843e8683948e15eebe8b3342cdef6614a41d",
+      "rightCommit": "3fad9cf8380889dfda288bcd0e10bcdbb8136f35",
+      "sharedPaths": [
+        ".github/workflows/ci.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5300843e8683948e15eebe8b3342cdef6614a41d",
+      "rightCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5300843e8683948e15eebe8b3342cdef6614a41d",
+      "rightCommit": "d4be4e297365030b5cbcb676bda133f2840816b2",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "59d3a36f825d9f2ca29dbdbec0ad27e4f5bf1105",
+      "rightCommit": "e705369dee060e74ad9456e45824f36b1ee3c6cf",
+      "sharedPaths": [
+        "packages/svelte/src/compiler/phases/nodes.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3fad9cf8380889dfda288bcd0e10bcdbb8136f35",
+      "rightCommit": "27e74c4df7b49f6b7663e00acd065a68ddaa337f",
+      "sharedPaths": [
+        ".github/workflows/ci.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a9e82dd388815bdd3c86bec88afd997ec0dfe342",
+      "rightCommit": "49538608356eabc74fc182b03449112a4fa1f12d",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a9e82dd388815bdd3c86bec88afd997ec0dfe342",
+      "rightCommit": "638ab370a561f97552229589f2f334655426fe5c",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a9e82dd388815bdd3c86bec88afd997ec0dfe342",
+      "rightCommit": "ec08dbc7ee156d34816586feb49bb8650579e41f",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a9e82dd388815bdd3c86bec88afd997ec0dfe342",
+      "rightCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27e74c4df7b49f6b7663e00acd065a68ddaa337f",
+      "rightCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27e74c4df7b49f6b7663e00acd065a68ddaa337f",
+      "rightCommit": "d4be4e297365030b5cbcb676bda133f2840816b2",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27e74c4df7b49f6b7663e00acd065a68ddaa337f",
+      "rightCommit": "070a0c4f7708ae0caa209ff762d98c0f117e6adb",
+      "sharedPaths": [
+        "packages/svelte/src/utils.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "27e74c4df7b49f6b7663e00acd065a68ddaa337f",
+      "rightCommit": "e6110d31c5be64f4964cda40abe1dd0bedd49eb9",
+      "sharedPaths": [
+        "packages/svelte/src/utils.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "d4be4e297365030b5cbcb676bda133f2840816b2",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "e705369dee060e74ad9456e45824f36b1ee3c6cf",
+      "sharedPaths": [
+        ".changeset/iife-await-const-blocker.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "ec08dbc7ee156d34816586feb49bb8650579e41f",
+      "sharedPaths": [
+        ".changeset/khaki-states-train.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "c01e598fff2a851323fb61c6325ef51b87f019fd",
+      "sharedPaths": [
+        ".changeset/swift-terms-exist.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "60eaa92b0bdd576d8ad791a8ed7ad56bcb1575db",
+      "sharedPaths": [
+        ".changeset/sad-shoes-help.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "sharedPaths": [
+        ".changeset/neat-groups-grin.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "fe9ab936b6aa646ef87c636ec8803d42f8b7bb1d",
+      "sharedPaths": [
+        ".changeset/fine-corners-lay.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "f023e8d7c803040e9b719fabaed88439c388e8f3",
+      "sharedPaths": [
+        ".changeset/true-dancers-tell.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "bb69f9c44cdd065ce69e5da7ab912e6c40fac77c",
+      "sharedPaths": [
+        ".changeset/quiet-rivers-melt.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "8b961be0b190078815219e614b739b170e1087b1",
+      "sharedPaths": [
+        ".changeset/gentle-styles-hydrate.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0bb715d3cfe51134756e79b6193dacccfa77361f",
+      "rightCommit": "04d408b29d059f131766448265768ce705801aaf",
+      "sharedPaths": [
+        ".changeset/event-walk-composed-path.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "49538608356eabc74fc182b03449112a4fa1f12d",
+      "rightCommit": "638ab370a561f97552229589f2f334655426fe5c",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "49538608356eabc74fc182b03449112a4fa1f12d",
+      "rightCommit": "ec08dbc7ee156d34816586feb49bb8650579e41f",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "49538608356eabc74fc182b03449112a4fa1f12d",
+      "rightCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "49538608356eabc74fc182b03449112a4fa1f12d",
+      "rightCommit": "078f901f611237d4c6fed16ef894f33572f9ccba",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "49538608356eabc74fc182b03449112a4fa1f12d",
+      "rightCommit": "a6002b587c9d2f40fe2dc48391c372360abbaf0f",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "638ab370a561f97552229589f2f334655426fe5c",
+      "rightCommit": "ec08dbc7ee156d34816586feb49bb8650579e41f",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "638ab370a561f97552229589f2f334655426fe5c",
+      "rightCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "638ab370a561f97552229589f2f334655426fe5c",
+      "rightCommit": "078f901f611237d4c6fed16ef894f33572f9ccba",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "638ab370a561f97552229589f2f334655426fe5c",
+      "rightCommit": "a6002b587c9d2f40fe2dc48391c372360abbaf0f",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "638ab370a561f97552229589f2f334655426fe5c",
+      "rightCommit": "4656e6895dde764e99c01d9dd86379df2c881c8a",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ec08dbc7ee156d34816586feb49bb8650579e41f",
+      "rightCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ec08dbc7ee156d34816586feb49bb8650579e41f",
+      "rightCommit": "078f901f611237d4c6fed16ef894f33572f9ccba",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ec08dbc7ee156d34816586feb49bb8650579e41f",
+      "rightCommit": "a6002b587c9d2f40fe2dc48391c372360abbaf0f",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ec08dbc7ee156d34816586feb49bb8650579e41f",
+      "rightCommit": "4656e6895dde764e99c01d9dd86379df2c881c8a",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ec08dbc7ee156d34816586feb49bb8650579e41f",
+      "rightCommit": "65283bc13a54c41ee96940b559c1a027b8770882",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c01e598fff2a851323fb61c6325ef51b87f019fd",
+      "rightCommit": "fe9ab936b6aa646ef87c636ec8803d42f8b7bb1d",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/deriveds.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "rightCommit": "078f901f611237d4c6fed16ef894f33572f9ccba",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "rightCommit": "a6002b587c9d2f40fe2dc48391c372360abbaf0f",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "rightCommit": "4656e6895dde764e99c01d9dd86379df2c881c8a",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "rightCommit": "65283bc13a54c41ee96940b559c1a027b8770882",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "871e590c594c2c4ec42ad9fa160bff7f3e445784",
+      "rightCommit": "d654db83ef3c299e0b7833e6c418ce02d6127abd",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "fe9ab936b6aa646ef87c636ec8803d42f8b7bb1d",
+      "rightCommit": "dc1f037fa67bf2fbdeb1c5f18b2b1f7d023077e3",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/deriveds.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "078f901f611237d4c6fed16ef894f33572f9ccba",
+      "rightCommit": "a6002b587c9d2f40fe2dc48391c372360abbaf0f",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "078f901f611237d4c6fed16ef894f33572f9ccba",
+      "rightCommit": "4656e6895dde764e99c01d9dd86379df2c881c8a",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "078f901f611237d4c6fed16ef894f33572f9ccba",
+      "rightCommit": "65283bc13a54c41ee96940b559c1a027b8770882",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "078f901f611237d4c6fed16ef894f33572f9ccba",
+      "rightCommit": "d654db83ef3c299e0b7833e6c418ce02d6127abd",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a6002b587c9d2f40fe2dc48391c372360abbaf0f",
+      "rightCommit": "4656e6895dde764e99c01d9dd86379df2c881c8a",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a6002b587c9d2f40fe2dc48391c372360abbaf0f",
+      "rightCommit": "65283bc13a54c41ee96940b559c1a027b8770882",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a6002b587c9d2f40fe2dc48391c372360abbaf0f",
+      "rightCommit": "d654db83ef3c299e0b7833e6c418ce02d6127abd",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "4656e6895dde764e99c01d9dd86379df2c881c8a",
+      "rightCommit": "65283bc13a54c41ee96940b559c1a027b8770882",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "4656e6895dde764e99c01d9dd86379df2c881c8a",
+      "rightCommit": "d654db83ef3c299e0b7833e6c418ce02d6127abd",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "65283bc13a54c41ee96940b559c1a027b8770882",
+      "rightCommit": "d654db83ef3c299e0b7833e6c418ce02d6127abd",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b65a3f3fc5e1607966e3e27f7e28fc691e622683",
+      "rightCommit": "ef319ed492869e075bfb29685a606bce4818adb7",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b65a3f3fc5e1607966e3e27f7e28fc691e622683",
+      "rightCommit": "d654db83ef3c299e0b7833e6c418ce02d6127abd",
+      "sharedPaths": [
+        ".changeset/slimy-frogs-share.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b65a3f3fc5e1607966e3e27f7e28fc691e622683",
+      "rightCommit": "a5df6616ea6c8ee0984ff0fc7b04e51472f1d01d",
+      "sharedPaths": [
+        ".changeset/slow-bikes-serve.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "b65a3f3fc5e1607966e3e27f7e28fc691e622683",
+      "rightCommit": "05523088173e10af0753877af6936088de924833",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ef319ed492869e075bfb29685a606bce4818adb7",
+      "rightCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ef319ed492869e075bfb29685a606bce4818adb7",
+      "rightCommit": "4d8f99a2709e3c02e48d8bc6c77458f4ba49d0e3",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "ef319ed492869e075bfb29685a606bce4818adb7",
+      "rightCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d654db83ef3c299e0b7833e6c418ce02d6127abd",
+      "rightCommit": "a10e8e47a5946623a60a1e36b9023c23926eae87",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d654db83ef3c299e0b7833e6c418ce02d6127abd",
+      "rightCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "rightCommit": "ca3f35bf7d3eeea6d0b5f477d208c3fd9c19988c",
+      "sharedPaths": [
+        ".changeset/fix-printer-svelte-body-keyframe-percent.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "rightCommit": "2bc3592eb1ba1b37bde6c893e84b28e2f630db59",
+      "sharedPaths": [
+        ".changeset/red-moles-talk.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "rightCommit": "dc1f037fa67bf2fbdeb1c5f18b2b1f7d023077e3",
+      "sharedPaths": [
+        ".changeset/slimy-olives-cross.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "rightCommit": "1e899cba354d2b25593afc1bbf04bf3555b5d26a",
+      "sharedPaths": [
+        ".changeset/hungry-ads-beam.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "rightCommit": "eb10a70cf1f003c3e93f3c4ecc9749870e7581c6",
+      "sharedPaths": [
+        ".changeset/tangy-icons-dig.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f9440dc3ed28a9f1f518b0216d0e10fce00f1618",
+      "rightCommit": "05523088173e10af0753877af6936088de924833",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dc1f037fa67bf2fbdeb1c5f18b2b1f7d023077e3",
+      "rightCommit": "1e899cba354d2b25593afc1bbf04bf3555b5d26a",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/deriveds.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dc1f037fa67bf2fbdeb1c5f18b2b1f7d023077e3",
+      "rightCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/deriveds.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dc1f037fa67bf2fbdeb1c5f18b2b1f7d023077e3",
+      "rightCommit": "908c9d031283955629f784a9a9cd523172c10353",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/deriveds.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "1e899cba354d2b25593afc1bbf04bf3555b5d26a",
+      "rightCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/deriveds.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "1e899cba354d2b25593afc1bbf04bf3555b5d26a",
+      "rightCommit": "908c9d031283955629f784a9a9cd523172c10353",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/deriveds.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "eb10a70cf1f003c3e93f3c4ecc9749870e7581c6",
+      "rightCommit": "908c9d031283955629f784a9a9cd523172c10353",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/async.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "4d8f99a2709e3c02e48d8bc6c77458f4ba49d0e3",
+      "rightCommit": "e1cbbd96441e82c9eb8a23a2903c0d06d3cda991",
+      "sharedPaths": [
+        ".changeset/six-snails-sell.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "4d8f99a2709e3c02e48d8bc6c77458f4ba49d0e3",
+      "rightCommit": "a16ebc67bbcf8f708360195687e1b2719463e1a4",
+      "sharedPaths": [
+        ".changeset/blue-lions-call.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "4d8f99a2709e3c02e48d8bc6c77458f4ba49d0e3",
+      "rightCommit": "d2375e2ebcab5c88feb5652f1a9d621b8f06b259",
+      "sharedPaths": [
+        ".changeset/proud-dogs-go.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "4d8f99a2709e3c02e48d8bc6c77458f4ba49d0e3",
+      "rightCommit": "547853e2406a2147ad7fb5ffeba95b01bd9642da",
+      "sharedPaths": [
+        ".changeset/famous-webs-flash.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "05523088173e10af0753877af6936088de924833",
+      "rightCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "sharedPaths": [
+        "packages/svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "rightCommit": "a10e8e47a5946623a60a1e36b9023c23926eae87",
+      "sharedPaths": [
+        ".changeset/breezy-laws-train.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "rightCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "sharedPaths": [
+        ".changeset/shiny-squids-whisper.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "rightCommit": "1688c84be9102dc08318c74e4c80bd0b62abcfdd",
+      "sharedPaths": [
+        ".changeset/fine-bushes-marry.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "rightCommit": "9ffc13d7c3a9360591e1ad45209b10024e3a8333",
+      "sharedPaths": [
+        ".changeset/red-crabs-ring.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "rightCommit": "e00944ffd1940110e4c1aeb8912fa26858e610bc",
+      "sharedPaths": [
+        ".changeset/quiet-teams-pick.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "55f9c85c09d625c3dd80c71ce7542f57386fafb4",
+      "rightCommit": "908c9d031283955629f784a9a9cd523172c10353",
+      "sharedPaths": [
+        ".changeset/big-webs-sing.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a10e8e47a5946623a60a1e36b9023c23926eae87",
+      "rightCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a10e8e47a5946623a60a1e36b9023c23926eae87",
+      "rightCommit": "af5b9724ab31e8570d9c69ac24c009bb0913960a",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a10e8e47a5946623a60a1e36b9023c23926eae87",
+      "rightCommit": "9ffc13d7c3a9360591e1ad45209b10024e3a8333",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a10e8e47a5946623a60a1e36b9023c23926eae87",
+      "rightCommit": "9950b22869b084052cee9e708a79d7cc3bd12be8",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a10e8e47a5946623a60a1e36b9023c23926eae87",
+      "rightCommit": "fcaa8ce7236069755912df5f7d29c7e5e5c57974",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a10e8e47a5946623a60a1e36b9023c23926eae87",
+      "rightCommit": "908c9d031283955629f784a9a9cd523172c10353",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a10e8e47a5946623a60a1e36b9023c23926eae87",
+      "rightCommit": "4d2b6c61e0259f497c14d5148fe80e16da684ef2",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "rightCommit": "af5b9724ab31e8570d9c69ac24c009bb0913960a",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "rightCommit": "9ffc13d7c3a9360591e1ad45209b10024e3a8333",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "rightCommit": "9950b22869b084052cee9e708a79d7cc3bd12be8",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "rightCommit": "fcaa8ce7236069755912df5f7d29c7e5e5c57974",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5122936edb3c14e9a602e579727479b49cbd3239",
+      "rightCommit": "4d2b6c61e0259f497c14d5148fe80e16da684ef2",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "af5b9724ab31e8570d9c69ac24c009bb0913960a",
+      "rightCommit": "9ffc13d7c3a9360591e1ad45209b10024e3a8333",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "af5b9724ab31e8570d9c69ac24c009bb0913960a",
+      "rightCommit": "9950b22869b084052cee9e708a79d7cc3bd12be8",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "af5b9724ab31e8570d9c69ac24c009bb0913960a",
+      "rightCommit": "fcaa8ce7236069755912df5f7d29c7e5e5c57974",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "af5b9724ab31e8570d9c69ac24c009bb0913960a",
+      "rightCommit": "908c9d031283955629f784a9a9cd523172c10353",
+      "sharedPaths": [
+        "packages/svelte/src/internal/client/reactivity/batch.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    }
+  ],
+  "resolutionEvents": [],
+  "interventions": [],
+  "evidence": {
+    "pairWindow": 20,
+    "pairCount": 1790,
+    "conflictPairCount": 211,
+    "displayedConflictPairCount": 200,
+    "resolutionEventCount": 0,
+    "resolutionPathCount": 0,
+    "fileSnapshotCount": 50,
+    "classifierVersion": 1
+  }
+}

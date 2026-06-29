@@ -1,0 +1,3432 @@
+{
+  "kind": "frontier.mergeMetrics.repoShapeReport",
+  "version": 1,
+  "repository": "https://github.com/prettier/prettier",
+  "head": "440b36c03cc2463acdc90b277bb90609fc366db4",
+  "generatedAt": "2026-06-29T03:27:54.647Z",
+  "commitCount": 98,
+  "changedFileCount": 353,
+  "totalFileTouches": 529,
+  "metrics": {
+    "hotspotConcentration": 0.0135,
+    "hotspotTopShare": 0.0718,
+    "directoryConcentration": 0.1758,
+    "counterfactualCollisionRate": 0.2223,
+    "centralCollisionRate": 0,
+    "mergeResolutionEventRate": 0.0102,
+    "mergeResolutionPathShare": 0.0085,
+    "mergeResolutionCentralShare": 0,
+    "generatedChurnShare": 0.1229,
+    "globalCssShare": 0.0019,
+    "fixtureChurnShare": 0.1361,
+    "ownershipDispersion": 0.8242,
+    "parallelismScore": 91
+  },
+  "hotspots": [
+    {
+      "path": "package.json",
+      "touches": 38,
+      "commits": 38,
+      "additions": 60,
+      "deletions": 60,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "yarn.lock",
+      "touches": 38,
+      "commits": 38,
+      "additions": 999,
+      "deletions": 1149,
+      "kinds": [
+        "generated",
+        "lockfile"
+      ],
+      "riskTags": [
+        "generated"
+      ]
+    },
+    {
+      "path": "eslint.config.js",
+      "touches": 10,
+      "commits": 10,
+      "additions": 64,
+      "deletions": 48,
+      "kinds": [
+        "config",
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "website/yarn.lock",
+      "touches": 10,
+      "commits": 10,
+      "additions": 935,
+      "deletions": 928,
+      "kinds": [
+        "docs",
+        "generated",
+        "lockfile"
+      ],
+      "riskTags": [
+        "generated"
+      ]
+    },
+    {
+      "path": "website/package.json",
+      "touches": 7,
+      "commits": 7,
+      "additions": 11,
+      "deletions": 11,
+      "kinds": [
+        "config",
+        "docs"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "changelog_unreleased/flow/19022.md",
+      "touches": 4,
+      "commits": 4,
+      "additions": 20,
+      "deletions": 39,
+      "kinds": [
+        "docs"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "scripts/build/packages/prettier.js",
+      "touches": 4,
+      "commits": 4,
+      "additions": 35,
+      "deletions": 25,
+      "kinds": [
+        "generated",
+        "source"
+      ],
+      "riskTags": [
+        "generated"
+      ]
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/formatting.md",
+      "touches": 3,
+      "commits": 3,
+      "additions": 3,
+      "deletions": 3,
+      "kinds": [
+        "docs"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/integration.md",
+      "touches": 3,
+      "commits": 3,
+      "additions": 3,
+      "deletions": 3,
+      "kinds": [
+        "docs"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": ".github/renovate.json5",
+      "touches": 3,
+      "commits": 3,
+      "additions": 9,
+      "deletions": 2,
+      "kinds": [
+        "other"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": ".github/workflows/prod-test.yml",
+      "touches": 3,
+      "commits": 3,
+      "additions": 7,
+      "deletions": 7,
+      "kinds": [
+        "other"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "changelog_unreleased/cli/19381.md",
+      "touches": 3,
+      "commits": 3,
+      "additions": 8,
+      "deletions": 8,
+      "kinds": [
+        "docs"
+      ],
+      "riskTags": []
+    }
+  ],
+  "directories": [
+    {
+      "directory": ".",
+      "touches": 93,
+      "share": 0.1758
+    },
+    {
+      "directory": "changelog_unreleased/javascript",
+      "touches": 34,
+      "share": 0.0643
+    },
+    {
+      "directory": "changelog_unreleased/typescript",
+      "touches": 25,
+      "share": 0.0473
+    },
+    {
+      "directory": "changelog_unreleased/flow",
+      "touches": 21,
+      "share": 0.0397
+    },
+    {
+      "directory": "website",
+      "touches": 17,
+      "share": 0.0321
+    },
+    {
+      "directory": "website/versioned_docs/version-stable",
+      "touches": 17,
+      "share": 0.0321
+    },
+    {
+      "directory": ".github/workflows",
+      "touches": 16,
+      "share": 0.0302
+    },
+    {
+      "directory": "changelog_unreleased/markdown",
+      "touches": 11,
+      "share": 0.0208
+    },
+    {
+      "directory": "src/language-js/print",
+      "touches": 10,
+      "share": 0.0189
+    },
+    {
+      "directory": "changelog_unreleased/cli",
+      "touches": 9,
+      "share": 0.017
+    },
+    {
+      "directory": "changelog_unreleased/graphql",
+      "touches": 8,
+      "share": 0.0151
+    },
+    {
+      "directory": "scripts",
+      "touches": 8,
+      "share": 0.0151
+    }
+  ],
+  "cochangeEdges": [
+    {
+      "left": "package.json",
+      "right": "yarn.lock",
+      "commits": 35,
+      "score": 52.5
+    },
+    {
+      "left": "website/package.json",
+      "right": "website/yarn.lock",
+      "commits": 7,
+      "score": 10.5
+    },
+    {
+      "left": "website/yarn.lock",
+      "right": "yarn.lock",
+      "commits": 4,
+      "score": 6
+    },
+    {
+      "left": "package.json",
+      "right": "scripts/build/packages/prettier.js",
+      "commits": 3,
+      "score": 4.5
+    },
+    {
+      "left": "scripts/build/packages/prettier.js",
+      "right": "yarn.lock",
+      "commits": 3,
+      "score": 4.5
+    },
+    {
+      "left": "src/language-css/massage-ast/index.js",
+      "right": "tests/format/scss/function/if/19355.scss",
+      "commits": 1,
+      "score": 3.5
+    },
+    {
+      "left": ".github/ISSUE_TEMPLATE/formatting.md",
+      "right": ".github/ISSUE_TEMPLATE/integration.md",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": ".github/ISSUE_TEMPLATE/formatting.md",
+      "right": "CHANGELOG.md",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": ".github/ISSUE_TEMPLATE/formatting.md",
+      "right": "package.json",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": ".github/ISSUE_TEMPLATE/formatting.md",
+      "right": "website/versioned_docs/version-stable/browser.md",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": ".github/ISSUE_TEMPLATE/integration.md",
+      "right": "CHANGELOG.md",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": ".github/ISSUE_TEMPLATE/integration.md",
+      "right": "package.json",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": ".github/ISSUE_TEMPLATE/integration.md",
+      "right": "website/versioned_docs/version-stable/browser.md",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": "changelog_unreleased/cli/19381.md",
+      "right": "scripts/build/transform/index.js",
+      "commits": 1,
+      "score": 3
+    },
+    {
+      "left": "changelog_unreleased/cli/19381.md",
+      "right": "yarn.lock",
+      "commits": 2,
+      "score": 3
+    },
+    {
+      "left": "CHANGELOG.md",
+      "right": "package.json",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": "CHANGELOG.md",
+      "right": "website/versioned_docs/version-stable/browser.md",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": "eslint.config.js",
+      "right": "yarn.lock",
+      "commits": 2,
+      "score": 3
+    },
+    {
+      "left": "package.json",
+      "right": "website/versioned_docs/version-stable/browser.md",
+      "commits": 3,
+      "score": 3
+    },
+    {
+      "left": "package.json",
+      "right": "scripts/build/transform/index.js",
+      "commits": 1,
+      "score": 3
+    }
+  ],
+  "conflictPairs": [
+    {
+      "leftCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "rightCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "sharedPaths": [
+        "package.json",
+        "scripts/build/packages/prettier.js",
+        "scripts/sync-flow-tests.cjs",
+        "src/language-js/parse/flow.js",
+        "src/language-js/traverse/visitor-keys.evaluate.js",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "scripts/build/packages/prettier.js",
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 8
+    },
+    {
+      "leftCommit": "c47654c003fe525572e10d5cc1ea64d7b9c0ee55",
+      "rightCommit": "8171cf4c119ed650f3d8c5e8b158891f65c67a2a",
+      "sharedPaths": [
+        ".github/ISSUE_TEMPLATE/formatting.md",
+        ".github/ISSUE_TEMPLATE/integration.md",
+        "CHANGELOG.md",
+        "package.json",
+        "website/versioned_docs/version-stable/browser.md",
+        "website/versioned_docs/version-stable/install.md",
+        "website/versioned_docs/version-stable/sharing-configurations.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 7
+    },
+    {
+      "leftCommit": "05cf896cfcc0890f58790c380f3da1d98872d071",
+      "rightCommit": "3613b1e5a309f5b4a74acf9436946a77e4dddf69",
+      "sharedPaths": [
+        "changelog_unreleased/blog-post-intro.md",
+        "changelog_unreleased/flow/19398-2.md",
+        "changelog_unreleased/flow/19398.md",
+        "changelog_unreleased/graphql/19297.md",
+        "changelog_unreleased/markdown/18277.md",
+        "changelog_unreleased/misc/19014.md",
+        "changelog_unreleased/yaml/18419.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 7
+    },
+    {
+      "leftCommit": "cb8d1899a0faaf26a1e4e8004fb365047cd5a569",
+      "rightCommit": "61f09e4484d84cb10e107b5c9839e0da436613a8",
+      "sharedPaths": [
+        "src/language-js/comments/handle-comments.js",
+        "tests/format/typescript/intersection/consistent-with-flow/__snapshots__/format.test.js.snap",
+        "tests/format/typescript/intersection/consistent-with-flow/single-member.ts",
+        "tests/format/typescript/union/single-type/__snapshots__/format.test.js.snap"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [
+        "tests/format/typescript/intersection/consistent-with-flow/__snapshots__/format.test.js.snap",
+        "tests/format/typescript/union/single-type/__snapshots__/format.test.js.snap"
+      ],
+      "riskScore": 6
+    },
+    {
+      "leftCommit": "8171cf4c119ed650f3d8c5e8b158891f65c67a2a",
+      "rightCommit": "1ce8c47015ab1e9dfa99f6238df60ff1e70e1498",
+      "sharedPaths": [
+        ".github/ISSUE_TEMPLATE/formatting.md",
+        ".github/ISSUE_TEMPLATE/integration.md",
+        "CHANGELOG.md",
+        "package.json",
+        "website/versioned_docs/version-stable/browser.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "rightCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "sharedPaths": [
+        "package.json",
+        "scripts/build/packages/prettier.js",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "scripts/build/packages/prettier.js",
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "rightCommit": "84346e362bca84448d5b9c2d1fdb930c934e419f",
+      "sharedPaths": [
+        "package.json",
+        "website/yarn.lock",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock",
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "rightCommit": "67e8f3fa0fd079fe23f02d62a7e6a7e121a83e50",
+      "sharedPaths": [
+        "scripts/tools/bundle-test/yarn.lock",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "scripts/tools/bundle-test/yarn.lock",
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "rightCommit": "f9a054f6716ec42b3baf54c8679f703d3849b070",
+      "sharedPaths": [
+        "eslint.config.js",
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "47ba461ef8b6d1a4d89214b1b576965a94e03519",
+      "rightCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "sharedPaths": [
+        "website/yarn.lock",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock",
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "47ba461ef8b6d1a4d89214b1b576965a94e03519",
+      "rightCommit": "84346e362bca84448d5b9c2d1fdb930c934e419f",
+      "sharedPaths": [
+        "website/yarn.lock",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock",
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "269eee3faa1f82b1de07bb7e4d15e1cee70f80d4",
+      "rightCommit": "4bc5ab40582921f5283af4ff5d6511b58d25ec00",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "269eee3faa1f82b1de07bb7e4d15e1cee70f80d4",
+      "rightCommit": "bb817b1bd04c04e0a8d89cb52c256a38e17fd0f5",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "269eee3faa1f82b1de07bb7e4d15e1cee70f80d4",
+      "rightCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "269eee3faa1f82b1de07bb7e4d15e1cee70f80d4",
+      "rightCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "269eee3faa1f82b1de07bb7e4d15e1cee70f80d4",
+      "rightCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4bc5ab40582921f5283af4ff5d6511b58d25ec00",
+      "rightCommit": "bb817b1bd04c04e0a8d89cb52c256a38e17fd0f5",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4bc5ab40582921f5283af4ff5d6511b58d25ec00",
+      "rightCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4bc5ab40582921f5283af4ff5d6511b58d25ec00",
+      "rightCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4bc5ab40582921f5283af4ff5d6511b58d25ec00",
+      "rightCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4bc5ab40582921f5283af4ff5d6511b58d25ec00",
+      "rightCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb817b1bd04c04e0a8d89cb52c256a38e17fd0f5",
+      "rightCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb817b1bd04c04e0a8d89cb52c256a38e17fd0f5",
+      "rightCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb817b1bd04c04e0a8d89cb52c256a38e17fd0f5",
+      "rightCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb817b1bd04c04e0a8d89cb52c256a38e17fd0f5",
+      "rightCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb817b1bd04c04e0a8d89cb52c256a38e17fd0f5",
+      "rightCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "rightCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "rightCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "rightCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "rightCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "rightCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "rightCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7503e0791b12e5aae3238b490599802fa883e18d",
+      "rightCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c193ea55238bb3077e86c6ea7c514bf3a744e4d6",
+      "rightCommit": "7eecbe3602182d33ae50f073c51021386fea163e",
+      "sharedPaths": [
+        "website/package.json",
+        "website/yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c193ea55238bb3077e86c6ea7c514bf3a744e4d6",
+      "rightCommit": "800afd1eb399dd9a9936271ffbaa9f413067d510",
+      "sharedPaths": [
+        "website/package.json",
+        "website/yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "rightCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "rightCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "rightCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "rightCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "rightCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "bb51b20069ec386262b9f6624ccf3746ff98d7b5",
+      "rightCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "rightCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "rightCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "rightCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "rightCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ae594b849f4431b166ec089c8c1297a2d6e8fbcc",
+      "rightCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7eecbe3602182d33ae50f073c51021386fea163e",
+      "rightCommit": "800afd1eb399dd9a9936271ffbaa9f413067d510",
+      "sharedPaths": [
+        "website/package.json",
+        "website/yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "226a1c8a1594b11aba0e7eb52541d55c72e19464",
+      "rightCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "sharedPaths": [
+        "scripts/tools/bundle-test/package.json",
+        "scripts/tools/bundle-test/yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "scripts/tools/bundle-test/yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "rightCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "rightCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "rightCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "rightCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9bcc2347ada5d47115fa2cc1f26b3e51c3c4312f",
+      "rightCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "d87f25304c2881cbaddb7bb4633407d4bc4d021a",
+      "rightCommit": "ebc995158bbde89f0f8e5ad5f1dbcca5e06eb03d",
+      "sharedPaths": [
+        "tests/format/js/comments/assignment/__snapshots__/format.test.js.snap",
+        "tests/format/js/comments/assignment/variable-declarator.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [
+        "tests/format/js/comments/assignment/__snapshots__/format.test.js.snap"
+      ],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "rightCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "rightCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "rightCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "rightCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "rightCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "rightCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7e9bed5335512b2f23fbc83cb09eaf8906271171",
+      "rightCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "rightCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "rightCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "rightCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "rightCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "rightCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "rightCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ed48ccb1431d2defa2e0e0fbadd8436cb002f34",
+      "rightCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "800afd1eb399dd9a9936271ffbaa9f413067d510",
+      "rightCommit": "dae99edbe5a2d8dc852807ebeabb2a46dfa6a33b",
+      "sharedPaths": [
+        "website/package.json",
+        "website/yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "800afd1eb399dd9a9936271ffbaa9f413067d510",
+      "rightCommit": "fabda4b78348c60aed31646a1bd3bd3069f5e283",
+      "sharedPaths": [
+        "website/package.json",
+        "website/yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "rightCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "rightCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "rightCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "rightCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "rightCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b5bb77115c4e34fb55e73d63b940993efc4148dd",
+      "rightCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "rightCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "rightCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "rightCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "rightCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "82c427eed7bf679f984a1c7c26af6c1f5030f23c",
+      "rightCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "aa10aa4b1e42ead7759d0870be8d3be71b0570ae",
+      "rightCommit": "cb8d1899a0faaf26a1e4e8004fb365047cd5a569",
+      "sharedPaths": [
+        "src/language-js/comments/handle-comments.js",
+        "tests/format/js/assignment-comments/__snapshots__/format.test.js.snap"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [
+        "tests/format/js/assignment-comments/__snapshots__/format.test.js.snap"
+      ],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "rightCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "rightCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "rightCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "rightCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "rightCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "rightCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ce34d0c39a0d04b1139268b0e588fe8786ff0cc",
+      "rightCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "rightCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "rightCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "rightCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "rightCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "rightCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "rightCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "853e02edc67b1bdff38db028beb3fdd6d46592ff",
+      "rightCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "rightCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "rightCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "rightCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "rightCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "rightCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a76383a11c0b03b9e1df958d69f3d3a08f03b8c8",
+      "rightCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "rightCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "rightCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "rightCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "rightCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "rightCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "rightCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5b351f8ddf3336f7cec29901e2a207a5a52f0727",
+      "rightCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "dae99edbe5a2d8dc852807ebeabb2a46dfa6a33b",
+      "rightCommit": "fabda4b78348c60aed31646a1bd3bd3069f5e283",
+      "sharedPaths": [
+        "website/package.json",
+        "website/yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "dae99edbe5a2d8dc852807ebeabb2a46dfa6a33b",
+      "rightCommit": "2a0d72b6d437ce4c9d269aed9128335d5675326b",
+      "sharedPaths": [
+        "website/package.json",
+        "website/yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "5355d7dbc117243e80bc6dda77820791e209422a",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "fabda4b78348c60aed31646a1bd3bd3069f5e283",
+      "rightCommit": "2a0d72b6d437ce4c9d269aed9128335d5675326b",
+      "sharedPaths": [
+        "website/package.json",
+        "website/yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "website/yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "c8df7f51f0d00ba1659278bec42b4b14d7599f44",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "6c1c2734aac1fb669ecfd6fc775b64d73e634cd7",
+      "rightCommit": "1d16dfb89d990b2d9ae53ed5be0364cbc8089b80",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "c8df7f51f0d00ba1659278bec42b4b14d7599f44",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "c184824ca4cf3b984bf2026d92ecfd47f6b0b111",
+      "rightCommit": "1d16dfb89d990b2d9ae53ed5be0364cbc8089b80",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "c8df7f51f0d00ba1659278bec42b4b14d7599f44",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7207666caf840d1887a89eb1968ce8fb029d369",
+      "rightCommit": "1d16dfb89d990b2d9ae53ed5be0364cbc8089b80",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "rightCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "rightCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "rightCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "rightCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "rightCommit": "c8df7f51f0d00ba1659278bec42b4b14d7599f44",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "rightCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9c0e48cd254d6e400a6f6afecdcac7ff472296ee",
+      "rightCommit": "1d16dfb89d990b2d9ae53ed5be0364cbc8089b80",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "rightCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "rightCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "rightCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "rightCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "rightCommit": "c8df7f51f0d00ba1659278bec42b4b14d7599f44",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "rightCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "rightCommit": "1d16dfb89d990b2d9ae53ed5be0364cbc8089b80",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3b5e6d059c0ab3e5cd057f3006c804b3b42cf94b",
+      "rightCommit": "84346e362bca84448d5b9c2d1fdb930c934e419f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "rightCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "rightCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "rightCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "rightCommit": "c8df7f51f0d00ba1659278bec42b4b14d7599f44",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "rightCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "rightCommit": "1d16dfb89d990b2d9ae53ed5be0364cbc8089b80",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "rightCommit": "84346e362bca84448d5b9c2d1fdb930c934e419f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8bff16e3d9de49ee2b3caf984695d9246ff5044f",
+      "rightCommit": "f9a054f6716ec42b3baf54c8679f703d3849b070",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "rightCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "rightCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "rightCommit": "c8df7f51f0d00ba1659278bec42b4b14d7599f44",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "rightCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "rightCommit": "1d16dfb89d990b2d9ae53ed5be0364cbc8089b80",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "rightCommit": "84346e362bca84448d5b9c2d1fdb930c934e419f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "rightCommit": "f9a054f6716ec42b3baf54c8679f703d3849b070",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2be16eca122a42e8de1afc7734702d780c752c74",
+      "rightCommit": "dd9b7e3f232c0fa10aa076252578d66e29400ac1",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "rightCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "rightCommit": "c8df7f51f0d00ba1659278bec42b4b14d7599f44",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "rightCommit": "5b04c963b4862bf55a645007ae513ebd5a838547",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "rightCommit": "1d16dfb89d990b2d9ae53ed5be0364cbc8089b80",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "rightCommit": "84346e362bca84448d5b9c2d1fdb930c934e419f",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "rightCommit": "f9a054f6716ec42b3baf54c8679f703d3849b070",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3313b12f460bfdc24986b348e08170bfb95fe107",
+      "rightCommit": "dd9b7e3f232c0fa10aa076252578d66e29400ac1",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "rightCommit": "4bb83129d32ec2491dc381e4d75c8a690a6bfb9b",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "b88e3d83a88b45826701914ad53b9f09790ee110",
+      "rightCommit": "c8df7f51f0d00ba1659278bec42b4b14d7599f44",
+      "sharedPaths": [
+        "package.json",
+        "yarn.lock"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "yarn.lock"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    }
+  ],
+  "resolutionEvents": [
+    {
+      "id": "git-merge-parent-intersection:afeb915b53f9715d051b7fc7204821b0a27ea920",
+      "kind": "git-merge-parent-intersection",
+      "commitHash": "afeb915b53f9715d051b7fc7204821b0a27ea920",
+      "parents": [
+        "ca09efd42c508cae1498f6c0caac8d51aee94c89",
+        "7e9bed5335512b2f23fbc83cb09eaf8906271171"
+      ],
+      "authorDate": "2026-06-26T21:05:21+08:00",
+      "subject": "Merge branch 'v3.8.x'",
+      "paths": [
+        "CHANGELOG.md",
+        "package.json",
+        "yarn.lock"
+      ],
+      "evidence": "Merge result differs from every parent on these paths; this is an observed integration signal, not proof of a text conflict."
+    }
+  ],
+  "interventions": [
+    {
+      "id": "remove-generated-review-surfaces",
+      "title": "Keep generated outputs out of review",
+      "reason": "Generated/lock/snapshot-like files account for 12.3% of file touches.",
+      "expectedEffect": "Treat generated files as reproducible evidence instead of merge surfaces.",
+      "severity": "high"
+    },
+    {
+      "id": "shrink-fixture-blast-radius",
+      "title": "Shrink fixture and snapshot blast radius",
+      "reason": "Fixture/snapshot paths account for 13.6% of file touches.",
+      "expectedEffect": "Replace huge snapshots with focused fixtures tied to semantic regions.",
+      "severity": "medium"
+    },
+    {
+      "id": "inspect-merge-resolution-hotspots",
+      "title": "Inspect actual merge-resolution hot spots",
+      "reason": "Merge-resolution signals appear in 1.0% of sampled commits.",
+      "expectedEffect": "Use observed resolved merge paths to tune leases, ownership regions, and task routing.",
+      "severity": "medium"
+    }
+  ],
+  "evidence": {
+    "pairWindow": 20,
+    "pairCount": 1750,
+    "conflictPairCount": 389,
+    "displayedConflictPairCount": 200,
+    "resolutionEventCount": 1,
+    "resolutionPathCount": 3,
+    "fileSnapshotCount": 50,
+    "classifierVersion": 1
+  }
+}

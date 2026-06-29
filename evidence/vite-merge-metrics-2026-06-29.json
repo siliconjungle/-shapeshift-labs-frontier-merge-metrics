@@ -1,0 +1,2554 @@
+{
+  "kind": "frontier.mergeMetrics.repoShapeReport",
+  "version": 1,
+  "repository": "https://github.com/vitejs/vite",
+  "head": "869e8ead2eab03190435855ac39aa63de3d05526",
+  "generatedAt": "2026-06-29T03:27:53.962Z",
+  "commitCount": 100,
+  "changedFileCount": 275,
+  "totalFileTouches": 524,
+  "metrics": {
+    "hotspotConcentration": 0.0077,
+    "hotspotTopShare": 0.0382,
+    "directoryConcentration": 0.063,
+    "counterfactualCollisionRate": 0.0877,
+    "centralCollisionRate": 0.0223,
+    "mergeResolutionEventRate": 0,
+    "mergeResolutionPathShare": 0,
+    "mergeResolutionCentralShare": 0,
+    "generatedChurnShare": 0.0401,
+    "globalCssShare": 0.0076,
+    "fixtureChurnShare": 0.0095,
+    "ownershipDispersion": 0.937,
+    "parallelismScore": 95
+  },
+  "hotspots": [
+    {
+      "path": "packages/vite/package.json",
+      "touches": 20,
+      "commits": 20,
+      "additions": 82,
+      "deletions": 80,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "touches": 18,
+      "commits": 18,
+      "additions": 3779,
+      "deletions": 3728,
+      "kinds": [
+        "generated",
+        "lockfile"
+      ],
+      "riskTags": [
+        "generated"
+      ]
+    },
+    {
+      "path": "packages/vite/src/node/config.ts",
+      "touches": 10,
+      "commits": 10,
+      "additions": 97,
+      "deletions": 25,
+      "kinds": [
+        "central",
+        "config",
+        "source"
+      ],
+      "riskTags": [
+        "central"
+      ]
+    },
+    {
+      "path": "package.json",
+      "touches": 8,
+      "commits": 8,
+      "additions": 26,
+      "deletions": 26,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/plugin-legacy/package.json",
+      "touches": 8,
+      "commits": 8,
+      "additions": 11,
+      "deletions": 11,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/vite/src/node/server/index.ts",
+      "touches": 7,
+      "commits": 7,
+      "additions": 76,
+      "deletions": 13,
+      "kinds": [
+        "central",
+        "source"
+      ],
+      "riskTags": [
+        "barrel",
+        "central"
+      ]
+    },
+    {
+      "path": "docs/package.json",
+      "touches": 6,
+      "commits": 6,
+      "additions": 10,
+      "deletions": 10,
+      "kinds": [
+        "config",
+        "docs"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/create-vite/package.json",
+      "touches": 6,
+      "commits": 6,
+      "additions": 7,
+      "deletions": 7,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/create-vite/template-react-ts/package.json",
+      "touches": 6,
+      "commits": 6,
+      "additions": 18,
+      "deletions": 23,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/create-vite/template-react/package.json",
+      "touches": 6,
+      "commits": 6,
+      "additions": 13,
+      "deletions": 17,
+      "kinds": [
+        "config"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "packages/vite/src/node/plugins/html.ts",
+      "touches": 6,
+      "commits": 6,
+      "additions": 73,
+      "deletions": 20,
+      "kinds": [
+        "source"
+      ],
+      "riskTags": []
+    },
+    {
+      "path": "docs/guide/features.md",
+      "touches": 5,
+      "commits": 5,
+      "additions": 56,
+      "deletions": 12,
+      "kinds": [
+        "docs"
+      ],
+      "riskTags": []
+    }
+  ],
+  "directories": [
+    {
+      "directory": ".github/workflows",
+      "touches": 33,
+      "share": 0.063
+    },
+    {
+      "directory": ".",
+      "touches": 31,
+      "share": 0.0592
+    },
+    {
+      "directory": "packages/vite",
+      "touches": 28,
+      "share": 0.0534
+    },
+    {
+      "directory": "packages/vite/src/node",
+      "touches": 27,
+      "share": 0.0515
+    },
+    {
+      "directory": "packages/vite/src/node/plugins",
+      "touches": 21,
+      "share": 0.0401
+    },
+    {
+      "directory": "docs/guide",
+      "touches": 20,
+      "share": 0.0382
+    },
+    {
+      "directory": "packages/vite/src/node/server",
+      "touches": 16,
+      "share": 0.0305
+    },
+    {
+      "directory": "packages/vite/src/node/__tests__",
+      "touches": 12,
+      "share": 0.0229
+    },
+    {
+      "directory": "playground/css",
+      "touches": 12,
+      "share": 0.0229
+    },
+    {
+      "directory": "packages/create-vite/template-react-ts",
+      "touches": 11,
+      "share": 0.021
+    },
+    {
+      "directory": "packages/plugin-legacy",
+      "touches": 10,
+      "share": 0.0191
+    },
+    {
+      "directory": "packages/vite/src/node/server/middlewares",
+      "touches": 10,
+      "share": 0.0191
+    }
+  ],
+  "cochangeEdges": [
+    {
+      "left": "packages/vite/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 15,
+      "score": 22.5
+    },
+    {
+      "left": "package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 8,
+      "score": 12
+    },
+    {
+      "left": "docs/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 6,
+      "score": 9
+    },
+    {
+      "left": "packages/plugin-legacy/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 6,
+      "score": 9
+    },
+    {
+      "left": "packages/vite/src/node/config.ts",
+      "right": "pnpm-lock.yaml",
+      "commits": 3,
+      "score": 9
+    },
+    {
+      "left": "package.json",
+      "right": "packages/vite/package.json",
+      "commits": 8,
+      "score": 8
+    },
+    {
+      "left": "docs/config/server-options.md",
+      "right": "packages/vite/src/node/server/index.ts",
+      "commits": 3,
+      "score": 7.5
+    },
+    {
+      "left": "packages/create-vite/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 5,
+      "score": 7.5
+    },
+    {
+      "left": "packages/create-vite/src/index.ts",
+      "right": "packages/create-vite/template-react-ts/package.json",
+      "commits": 3,
+      "score": 7.5
+    },
+    {
+      "left": "packages/create-vite/src/index.ts",
+      "right": "packages/create-vite/template-react/package.json",
+      "commits": 3,
+      "score": 7.5
+    },
+    {
+      "left": "packages/vite/src/node/__tests__/config.spec.ts",
+      "right": "packages/vite/src/node/server/index.ts",
+      "commits": 3,
+      "score": 7.5
+    },
+    {
+      "left": "packages/vite/src/node/config.ts",
+      "right": "packages/vite/src/node/plugins/html.ts",
+      "commits": 3,
+      "score": 7.5
+    },
+    {
+      "left": "packages/vite/src/node/config.ts",
+      "right": "packages/vite/src/node/server/middlewares/indexHtml.ts",
+      "commits": 3,
+      "score": 7.5
+    },
+    {
+      "left": "docs/package.json",
+      "right": "package.json",
+      "commits": 6,
+      "score": 6
+    },
+    {
+      "left": "docs/package.json",
+      "right": "packages/vite/package.json",
+      "commits": 6,
+      "score": 6
+    },
+    {
+      "left": "packages/create-vite/src/index.ts",
+      "right": "pnpm-lock.yaml",
+      "commits": 2,
+      "score": 6
+    },
+    {
+      "left": "packages/create-vite/template-react-ts/package.json",
+      "right": "packages/create-vite/template-react/package.json",
+      "commits": 6,
+      "score": 6
+    },
+    {
+      "left": "packages/create-vite/template-react-ts/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 4,
+      "score": 6
+    },
+    {
+      "left": "packages/create-vite/template-react/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 4,
+      "score": 6
+    },
+    {
+      "left": "packages/create-vite/template-svelte-ts/package.json",
+      "right": "pnpm-lock.yaml",
+      "commits": 4,
+      "score": 6
+    }
+  ],
+  "conflictPairs": [
+    {
+      "leftCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "rightCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "sharedPaths": [
+        "docs/package.json",
+        "package.json",
+        "packages/create-vite/template-preact-ts/package.json",
+        "packages/create-vite/template-qwik-ts/package.json",
+        "packages/create-vite/template-react-ts/package.json",
+        "packages/create-vite/template-react/package.json",
+        "packages/create-vite/template-solid-ts/package.json",
+        "packages/create-vite/template-svelte-ts/package.json",
+        "packages/create-vite/template-vue-ts/package.json",
+        "packages/create-vite/template-vue/package.json",
+        "packages/plugin-legacy/package.json",
+        "packages/vite/package.json",
+        "playground/optimize-deps/package.json",
+        "playground/ssr-webworker/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 16
+    },
+    {
+      "leftCommit": "2ce6677a151c53a019baec32859b646267f9d320",
+      "rightCommit": "e635f493faa24930ae637318d6564539bc668e89",
+      "sharedPaths": [
+        "docs/package.json",
+        "package.json",
+        "packages/create-vite/package.json",
+        "packages/plugin-legacy/package.json",
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 7
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts",
+        "packages/vite/src/node/plugins/prepareOutDir.ts",
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts",
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 7
+    },
+    {
+      "leftCommit": "689a0669ad926461f3f1b81701cb6c01f7b2bd4a",
+      "rightCommit": "fef134a37d265db82fba06599636a167a6aee59c",
+      "sharedPaths": [
+        "packages/create-vite/template-preact-ts/tsconfig.node.json",
+        "packages/create-vite/template-qwik-ts/tsconfig.node.json",
+        "packages/create-vite/template-react-ts/tsconfig.node.json",
+        "packages/create-vite/template-solid-ts/tsconfig.node.json",
+        "packages/create-vite/template-svelte-ts/tsconfig.node.json",
+        "packages/create-vite/template-vue-ts/tsconfig.node.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 6
+    },
+    {
+      "leftCommit": "2ce6677a151c53a019baec32859b646267f9d320",
+      "rightCommit": "4f008a6213014fe5e898f42561bdc621e103903e",
+      "sharedPaths": [
+        "package.json",
+        "packages/vite/package.json",
+        "playground/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "e635f493faa24930ae637318d6564539bc668e89",
+      "rightCommit": "3f39f54d020c4c86d789520646b2c8cea0d96d15",
+      "sharedPaths": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/copilot-setup-steps.yml",
+        ".github/workflows/preview-release.yml",
+        ".github/workflows/publish.yml",
+        ".github/workflows/zizmor.yml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "e635f493faa24930ae637318d6564539bc668e89",
+      "rightCommit": "64dfee12c52acc5f4856382acbab5d5835979d55",
+      "sharedPaths": [
+        "packages/create-vite/package.json",
+        "packages/create-vite/template-react-ts/package.json",
+        "packages/create-vite/template-react/package.json",
+        "packages/create-vite/template-svelte-ts/package.json",
+        "packages/create-vite/template-svelte/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "4f008a6213014fe5e898f42561bdc621e103903e",
+      "rightCommit": "9928722f7d08de27907c48b65ddc071244166e05",
+      "sharedPaths": [
+        "package.json",
+        "packages/vite/package.json",
+        "playground/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "9928722f7d08de27907c48b65ddc071244166e05",
+      "rightCommit": "8a13d6337eea3e74d6a7abaaa7e1d378f5b9bc49",
+      "sharedPaths": [
+        "package.json",
+        "packages/vite/package.json",
+        "playground/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "rightCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "rightCommit": "8a13d6337eea3e74d6a7abaaa7e1d378f5b9bc49",
+      "sharedPaths": [
+        "docs/package.json",
+        "package.json",
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "8a13d6337eea3e74d6a7abaaa7e1d378f5b9bc49",
+      "rightCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "sharedPaths": [
+        "docs/package.json",
+        "package.json",
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "1298951ebc5e5a94164c21f142fe748ca37eea68",
+      "rightCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "sharedPaths": [
+        "packages/vite/src/node/optimizer/index.ts",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/optimizer/index.ts"
+      ],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "9ce3036d31d4e56b8ef3730a39a7f0e54baa951f",
+      "rightCommit": "735f9a19a9d0e313c865c87daad677aaf358406b",
+      "sharedPaths": [
+        "docs/config/server-options.md",
+        "packages/vite/src/node/__tests__/config.spec.ts",
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "2686d7d0b722402204d3bcc687a87adea1bcf9fa",
+      "rightCommit": "3052a67d9350f4c5076ab1c222c4a21a589cbcdd",
+      "sharedPaths": [
+        "packages/create-vite/package.json",
+        "packages/plugin-legacy/package.json",
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 5
+    },
+    {
+      "leftCommit": "e635f493faa24930ae637318d6564539bc668e89",
+      "rightCommit": "4f008a6213014fe5e898f42561bdc621e103903e",
+      "sharedPaths": [
+        "package.json",
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "9928722f7d08de27907c48b65ddc071244166e05",
+      "rightCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "sharedPaths": [
+        "package.json",
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "rightCommit": "5edd1d5a5b9105682246585482c6efe003b45e06",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts",
+        "packages/vite/src/node/server/middlewares/indexHtml.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "9ce3036d31d4e56b8ef3730a39a7f0e54baa951f",
+      "rightCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "sharedPaths": [
+        "packages/vite/src/node/__tests__/config.spec.ts",
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "4417b4f305623b2850bd6ae6553834c017694672",
+      "rightCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "sharedPaths": [
+        "packages/vite/src/node/__tests__/config.spec.ts",
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "735f9a19a9d0e313c865c87daad677aaf358406b",
+      "rightCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "sharedPaths": [
+        "packages/vite/src/node/__tests__/config.spec.ts",
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "a41404b8894d4de729ed49fb51e0b6230d6cb511",
+      "rightCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts",
+        "packages/vite/src/node/plugins/html.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 4
+    },
+    {
+      "leftCommit": "2ce6677a151c53a019baec32859b646267f9d320",
+      "rightCommit": "da727337b13ac6144e523eb06852b2a52c377f22",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "e347fef1df224f93207e3ae1513b3ff7eb69ae67",
+      "rightCommit": "e635f493faa24930ae637318d6564539bc668e89",
+      "sharedPaths": [
+        "packages/create-vite/src/index.ts"
+      ],
+      "centralPaths": [
+        "packages/create-vite/src/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "e635f493faa24930ae637318d6564539bc668e89",
+      "rightCommit": "da727337b13ac6144e523eb06852b2a52c377f22",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "2531ac7ccd1d581df5febe4a3814226ba8939a20",
+      "rightCommit": "61ba8fdc6500e8aa668021833ae5e6ebd200466d",
+      "sharedPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4f008a6213014fe5e898f42561bdc621e103903e",
+      "rightCommit": "da727337b13ac6144e523eb06852b2a52c377f22",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "da727337b13ac6144e523eb06852b2a52c377f22",
+      "rightCommit": "9928722f7d08de27907c48b65ddc071244166e05",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "da727337b13ac6144e523eb06852b2a52c377f22",
+      "rightCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ed7b28352e347dc7c95d590d2e696c3e5bd1e3d7",
+      "rightCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ed7b28352e347dc7c95d590d2e696c3e5bd1e3d7",
+      "rightCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "ed7b28352e347dc7c95d590d2e696c3e5bd1e3d7",
+      "rightCommit": "5edd1d5a5b9105682246585482c6efe003b45e06",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9928722f7d08de27907c48b65ddc071244166e05",
+      "rightCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8b89729eee83492a1bd88ecb6ff1c0fd084a9178",
+      "rightCommit": "456901bb64de3f7c116e2c6cc1f9624d131b52f3",
+      "sharedPaths": [
+        "packages/create-vite/src/index.ts"
+      ],
+      "centralPaths": [
+        "packages/create-vite/src/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "rightCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "rightCommit": "5edd1d5a5b9105682246585482c6efe003b45e06",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "rightCommit": "8a13d6337eea3e74d6a7abaaa7e1d378f5b9bc49",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "rightCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "8a13d6337eea3e74d6a7abaaa7e1d378f5b9bc49",
+      "rightCommit": "00edb41c6f3235ce0d569a0a2c5e3b4f14c6f2b0",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "983b7e39cc69d4118a3ba9accc807e32baaa7629",
+      "rightCommit": "cc39e55401d559b771fa3e029d90c419a364b805",
+      "sharedPaths": [
+        "packages/vite/src/node/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "rightCommit": "00edb41c6f3235ce0d569a0a2c5e3b4f14c6f2b0",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "rightCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "rightCommit": "1298951ebc5e5a94164c21f142fe748ca37eea68",
+      "sharedPaths": [
+        "playground/js-sourcemap/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "rightCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "092320bfe115e4d9952a7d172bc40cd3ec14a4c3",
+      "rightCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "sharedPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "092320bfe115e4d9952a7d172bc40cd3ec14a4c3",
+      "rightCommit": "9ce3036d31d4e56b8ef3730a39a7f0e54baa951f",
+      "sharedPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "092320bfe115e4d9952a7d172bc40cd3ec14a4c3",
+      "rightCommit": "735f9a19a9d0e313c865c87daad677aaf358406b",
+      "sharedPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "092320bfe115e4d9952a7d172bc40cd3ec14a4c3",
+      "rightCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "sharedPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "00edb41c6f3235ce0d569a0a2c5e3b4f14c6f2b0",
+      "rightCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "00edb41c6f3235ce0d569a0a2c5e3b4f14c6f2b0",
+      "rightCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "00edb41c6f3235ce0d569a0a2c5e3b4f14c6f2b0",
+      "rightCommit": "50b951225bbf6151eb84a3ad5a454908ab4a76c9",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "rightCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "rightCommit": "50b951225bbf6151eb84a3ad5a454908ab4a76c9",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "rightCommit": "2686d7d0b722402204d3bcc687a87adea1bcf9fa",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "rightCommit": "3052a67d9350f4c5076ab1c222c4a21a589cbcdd",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "cc39e55401d559b771fa3e029d90c419a364b805",
+      "rightCommit": "9ce3036d31d4e56b8ef3730a39a7f0e54baa951f",
+      "sharedPaths": [
+        "packages/vite/src/node/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "cc39e55401d559b771fa3e029d90c419a364b805",
+      "rightCommit": "a41404b8894d4de729ed49fb51e0b6230d6cb511",
+      "sharedPaths": [
+        "packages/vite/src/node/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "1298951ebc5e5a94164c21f142fe748ca37eea68",
+      "rightCommit": "e3cfb9deecff563550fa1b8abd27656b8b292815",
+      "sharedPaths": [
+        "packages/vite/src/node/optimizer/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/optimizer/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "9ce3036d31d4e56b8ef3730a39a7f0e54baa951f",
+      "sharedPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "4417b4f305623b2850bd6ae6553834c017694672",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "735f9a19a9d0e313c865c87daad677aaf358406b",
+      "sharedPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/server/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "3fbb55add62a1b94a2b47b7da70db4ae99a7c943",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "a41404b8894d4de729ed49fb51e0b6230d6cb511",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "50b951225bbf6151eb84a3ad5a454908ab4a76c9",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "2686d7d0b722402204d3bcc687a87adea1bcf9fa",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "3052a67d9350f4c5076ab1c222c4a21a589cbcdd",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "e3cfb9deecff563550fa1b8abd27656b8b292815",
+      "sharedPaths": [
+        "packages/vite/src/node/optimizer/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/optimizer/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "6978a9ceb942c4f5e211d52b8a1e569f8a65c80c",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "9ce3036d31d4e56b8ef3730a39a7f0e54baa951f",
+      "rightCommit": "a41404b8894d4de729ed49fb51e0b6230d6cb511",
+      "sharedPaths": [
+        "packages/vite/src/node/index.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/index.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4417b4f305623b2850bd6ae6553834c017694672",
+      "rightCommit": "3fbb55add62a1b94a2b47b7da70db4ae99a7c943",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4417b4f305623b2850bd6ae6553834c017694672",
+      "rightCommit": "a41404b8894d4de729ed49fb51e0b6230d6cb511",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "4417b4f305623b2850bd6ae6553834c017694672",
+      "rightCommit": "6978a9ceb942c4f5e211d52b8a1e569f8a65c80c",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3fbb55add62a1b94a2b47b7da70db4ae99a7c943",
+      "rightCommit": "a41404b8894d4de729ed49fb51e0b6230d6cb511",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3fbb55add62a1b94a2b47b7da70db4ae99a7c943",
+      "rightCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "3fbb55add62a1b94a2b47b7da70db4ae99a7c943",
+      "rightCommit": "6978a9ceb942c4f5e211d52b8a1e569f8a65c80c",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "a41404b8894d4de729ed49fb51e0b6230d6cb511",
+      "rightCommit": "6978a9ceb942c4f5e211d52b8a1e569f8a65c80c",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "rightCommit": "6978a9ceb942c4f5e211d52b8a1e569f8a65c80c",
+      "sharedPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "centralPaths": [
+        "packages/vite/src/node/config.ts"
+      ],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "50b951225bbf6151eb84a3ad5a454908ab4a76c9",
+      "rightCommit": "2686d7d0b722402204d3bcc687a87adea1bcf9fa",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "50b951225bbf6151eb84a3ad5a454908ab4a76c9",
+      "rightCommit": "3052a67d9350f4c5076ab1c222c4a21a589cbcdd",
+      "sharedPaths": [
+        "packages/vite/package.json",
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 3
+    },
+    {
+      "leftCommit": "da727337b13ac6144e523eb06852b2a52c377f22",
+      "rightCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "da727337b13ac6144e523eb06852b2a52c377f22",
+      "rightCommit": "2a226937ee1acbeb2ed1828fbadf1543d8a9a314",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "9928722f7d08de27907c48b65ddc071244166e05",
+      "rightCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "9928722f7d08de27907c48b65ddc071244166e05",
+      "rightCommit": "2a226937ee1acbeb2ed1828fbadf1543d8a9a314",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "456901bb64de3f7c116e2c6cc1f9624d131b52f3",
+      "rightCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "sharedPaths": [
+        "packages/create-vite/template-react-ts/package.json",
+        "packages/create-vite/template-react/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "456901bb64de3f7c116e2c6cc1f9624d131b52f3",
+      "rightCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "sharedPaths": [
+        "packages/create-vite/template-react-ts/package.json",
+        "packages/create-vite/template-react/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "rightCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "rightCommit": "2a226937ee1acbeb2ed1828fbadf1543d8a9a314",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "rightCommit": "8a13d6337eea3e74d6a7abaaa7e1d378f5b9bc49",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "rightCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "rightCommit": "2a226937ee1acbeb2ed1828fbadf1543d8a9a314",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "2a226937ee1acbeb2ed1828fbadf1543d8a9a314",
+      "rightCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "2a226937ee1acbeb2ed1828fbadf1543d8a9a314",
+      "rightCommit": "8a13d6337eea3e74d6a7abaaa7e1d378f5b9bc49",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "2a226937ee1acbeb2ed1828fbadf1543d8a9a314",
+      "rightCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "00edb41c6f3235ce0d569a0a2c5e3b4f14c6f2b0",
+      "rightCommit": "1298951ebc5e5a94164c21f142fe748ca37eea68",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "rightCommit": "1298951ebc5e5a94164c21f142fe748ca37eea68",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "1298951ebc5e5a94164c21f142fe748ca37eea68",
+      "rightCommit": "50b951225bbf6151eb84a3ad5a454908ab4a76c9",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "1298951ebc5e5a94164c21f142fe748ca37eea68",
+      "rightCommit": "2686d7d0b722402204d3bcc687a87adea1bcf9fa",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "1298951ebc5e5a94164c21f142fe748ca37eea68",
+      "rightCommit": "3052a67d9350f4c5076ab1c222c4a21a589cbcdd",
+      "sharedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [
+        "pnpm-lock.yaml"
+      ],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "rightCommit": "dc245c71e5007ea4d891a025e2d69ac96c736546",
+      "sharedPaths": [
+        "playground/fs-serve/root/vite.config-base.js",
+        "playground/fs-serve/root/vite.config.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "f94df87ff03b40b65e29bacdc04cc18c7bccaa4a",
+      "rightCommit": "8d1b0195fd186d0b3297d7cd17acff6c96797420",
+      "sharedPaths": [
+        "packages/vite/CHANGELOG.md",
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 2
+    },
+    {
+      "leftCommit": "5876b2cc2e1a01df9363e1e3d1d19f474ba68285",
+      "rightCommit": "9a0dd481ac2160078b8173879e0fa86e5e6af05d",
+      "sharedPaths": [
+        "packages/vite/src/node/server/bundledDev.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5876b2cc2e1a01df9363e1e3d1d19f474ba68285",
+      "rightCommit": "4f008a6213014fe5e898f42561bdc621e103903e",
+      "sharedPaths": [
+        "packages/vite/src/node/server/bundledDev.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2ce6677a151c53a019baec32859b646267f9d320",
+      "rightCommit": "64dfee12c52acc5f4856382acbab5d5835979d55",
+      "sharedPaths": [
+        "packages/create-vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2ce6677a151c53a019baec32859b646267f9d320",
+      "rightCommit": "1239e945def39f725c71e252becff6fdcb8a36bd",
+      "sharedPaths": [
+        "packages/plugin-legacy/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2ce6677a151c53a019baec32859b646267f9d320",
+      "rightCommit": "63b14898598fc242ac2d3dd37dafeb39c864befa",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e635f493faa24930ae637318d6564539bc668e89",
+      "rightCommit": "1239e945def39f725c71e252becff6fdcb8a36bd",
+      "sharedPaths": [
+        "packages/plugin-legacy/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e635f493faa24930ae637318d6564539bc668e89",
+      "rightCommit": "63b14898598fc242ac2d3dd37dafeb39c864befa",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a0c93f15366e2806113b0a93b6722347e566715d",
+      "rightCommit": "74b90bb9d1aa69651305c925a6e91a488701d3c1",
+      "sharedPaths": [
+        "docs/guide/api-plugin.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a0c93f15366e2806113b0a93b6722347e566715d",
+      "rightCommit": "61ba8fdc6500e8aa668021833ae5e6ebd200466d",
+      "sharedPaths": [
+        "docs/config/server-options.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "92b63f219f6c1872f35461aa75e9e9aec79bb01c",
+      "rightCommit": "403cc608e4e8633b0335f5e8221c83dfca4994f8",
+      "sharedPaths": [
+        "packages/vite/src/node/utils.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "63b14898598fc242ac2d3dd37dafeb39c864befa",
+      "rightCommit": "4f008a6213014fe5e898f42561bdc621e103903e",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "63b14898598fc242ac2d3dd37dafeb39c864befa",
+      "rightCommit": "da727337b13ac6144e523eb06852b2a52c377f22",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "63b14898598fc242ac2d3dd37dafeb39c864befa",
+      "rightCommit": "9928722f7d08de27907c48b65ddc071244166e05",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "9a0dd481ac2160078b8173879e0fa86e5e6af05d",
+      "rightCommit": "4f008a6213014fe5e898f42561bdc621e103903e",
+      "sharedPaths": [
+        "packages/vite/src/node/server/bundledDev.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "9a0dd481ac2160078b8173879e0fa86e5e6af05d",
+      "rightCommit": "d18e98544d8a9daf39bf5da557d6307212e9ccd7",
+      "sharedPaths": [
+        "pnpm-workspace.yaml"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "4f008a6213014fe5e898f42561bdc621e103903e",
+      "rightCommit": "5deed202929159c20740897009c56d7ab5d32e28",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "74b90bb9d1aa69651305c925a6e91a488701d3c1",
+      "rightCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "sharedPaths": [
+        "docs/guide/api-plugin.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "da727337b13ac6144e523eb06852b2a52c377f22",
+      "rightCommit": "5deed202929159c20740897009c56d7ab5d32e28",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "8340bb51cab703427a13d5df40b0005352c1b676",
+      "rightCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "sharedPaths": [
+        "packages/vite/src/node/plugins/html.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3527191cad6c935a3d129506cc9a893c84009037",
+      "rightCommit": "8e8816ca9fa249d210150c5590bac06af3560aa7",
+      "sharedPaths": [
+        "packages/vite/src/node/build.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "3527191cad6c935a3d129506cc9a893c84009037",
+      "rightCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "sharedPaths": [
+        "packages/vite/src/node/build.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "9928722f7d08de27907c48b65ddc071244166e05",
+      "rightCommit": "5deed202929159c20740897009c56d7ab5d32e28",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "8e8816ca9fa249d210150c5590bac06af3560aa7",
+      "rightCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "sharedPaths": [
+        "packages/vite/src/node/build.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "dc39110874f77224a58eb67bb90253bc857e82d1",
+      "rightCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "sharedPaths": [
+        "packages/plugin-legacy/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5deed202929159c20740897009c56d7ab5d32e28",
+      "rightCommit": "f4f063382dde0d67b2158374c56443d0bf5c9501",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5deed202929159c20740897009c56d7ab5d32e28",
+      "rightCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5deed202929159c20740897009c56d7ab5d32e28",
+      "rightCommit": "8a13d6337eea3e74d6a7abaaa7e1d378f5b9bc49",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "5deed202929159c20740897009c56d7ab5d32e28",
+      "rightCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "rightCommit": "c23d85b9654685d7217cfc33817d2953b77744f8",
+      "sharedPaths": [
+        "docs/guide/features.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "rightCommit": "2ad6737a838cc23ebb9b2766682d28b11078dab5",
+      "sharedPaths": [
+        "docs/guide/features.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "e1803128e5698202e22c6e5e17dc9ebd83d4f3f5",
+      "rightCommit": "e399c89a7decff73ff42a4a01679ecc235ce6845",
+      "sharedPaths": [
+        "packages/vite/src/node/plugins/html.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "a7e2da8cdb306cfdf1660aa4b1fe24873a8dd873",
+      "rightCommit": "d2c2bc090bab9bb9508e5060accb5179b6310257",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c23d85b9654685d7217cfc33817d2953b77744f8",
+      "rightCommit": "2ad6737a838cc23ebb9b2766682d28b11078dab5",
+      "sharedPaths": [
+        "docs/guide/features.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "c23d85b9654685d7217cfc33817d2953b77744f8",
+      "rightCommit": "b5ff8364f7830165d909a36d476e581ce7c17fe3",
+      "sharedPaths": [
+        "docs/guide/features.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "2ad6737a838cc23ebb9b2766682d28b11078dab5",
+      "rightCommit": "b5ff8364f7830165d909a36d476e581ce7c17fe3",
+      "sharedPaths": [
+        "docs/guide/features.md"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "8a13d6337eea3e74d6a7abaaa7e1d378f5b9bc49",
+      "rightCommit": "d2c2bc090bab9bb9508e5060accb5179b6310257",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "44bb9d95a246011a2fba9a19cadeac4181bef1b4",
+      "rightCommit": "d2c2bc090bab9bb9508e5060accb5179b6310257",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d2c2bc090bab9bb9508e5060accb5179b6310257",
+      "rightCommit": "00edb41c6f3235ce0d569a0a2c5e3b4f14c6f2b0",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d2c2bc090bab9bb9508e5060accb5179b6310257",
+      "rightCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d2c2bc090bab9bb9508e5060accb5179b6310257",
+      "rightCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "00edb41c6f3235ce0d569a0a2c5e3b4f14c6f2b0",
+      "rightCommit": "f94df87ff03b40b65e29bacdc04cc18c7bccaa4a",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "00edb41c6f3235ce0d569a0a2c5e3b4f14c6f2b0",
+      "rightCommit": "8d1b0195fd186d0b3297d7cd17acff6c96797420",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "rightCommit": "f94df87ff03b40b65e29bacdc04cc18c7bccaa4a",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "d1e8a78dcf5db2e983a82d30f5ee25e268a20013",
+      "rightCommit": "8d1b0195fd186d0b3297d7cd17acff6c96797420",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "1298951ebc5e5a94164c21f142fe748ca37eea68",
+      "rightCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "sharedPaths": [
+        "playground/js-sourcemap/vite.config.js"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "28d8e12c2620cc6a8c4426604d49606f351d6283",
+      "rightCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "sharedPaths": [
+        "packages/vite/src/node/env.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "f94df87ff03b40b65e29bacdc04cc18c7bccaa4a",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f8d75f7723aeb635126c8dc0e0c33266c72d24c0",
+      "rightCommit": "8d1b0195fd186d0b3297d7cd17acff6c96797420",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "9ce3036d31d4e56b8ef3730a39a7f0e54baa951f",
+      "rightCommit": "4417b4f305623b2850bd6ae6553834c017694672",
+      "sharedPaths": [
+        "packages/vite/src/node/__tests__/config.spec.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "4417b4f305623b2850bd6ae6553834c017694672",
+      "rightCommit": "735f9a19a9d0e313c865c87daad677aaf358406b",
+      "sharedPaths": [
+        "packages/vite/src/node/__tests__/config.spec.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "0b7aaedc98cacb00e6db33f5f79a70192da38304",
+      "rightCommit": "7ca7c1bedf0a9754e7631cbe615e41231b0aeb80",
+      "sharedPaths": [
+        "packages/vite/src/node/plugins/css.ts"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f94df87ff03b40b65e29bacdc04cc18c7bccaa4a",
+      "rightCommit": "50b951225bbf6151eb84a3ad5a454908ab4a76c9",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f94df87ff03b40b65e29bacdc04cc18c7bccaa4a",
+      "rightCommit": "2686d7d0b722402204d3bcc687a87adea1bcf9fa",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "f94df87ff03b40b65e29bacdc04cc18c7bccaa4a",
+      "rightCommit": "3052a67d9350f4c5076ab1c222c4a21a589cbcdd",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "50b951225bbf6151eb84a3ad5a454908ab4a76c9",
+      "rightCommit": "8d1b0195fd186d0b3297d7cd17acff6c96797420",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "8d1b0195fd186d0b3297d7cd17acff6c96797420",
+      "rightCommit": "2686d7d0b722402204d3bcc687a87adea1bcf9fa",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    },
+    {
+      "leftCommit": "8d1b0195fd186d0b3297d7cd17acff6c96797420",
+      "rightCommit": "3052a67d9350f4c5076ab1c222c4a21a589cbcdd",
+      "sharedPaths": [
+        "packages/vite/package.json"
+      ],
+      "centralPaths": [],
+      "generatedPaths": [],
+      "globalStylePaths": [],
+      "fixturePaths": [],
+      "riskScore": 1
+    }
+  ],
+  "resolutionEvents": [],
+  "interventions": [
+    {
+      "id": "generate-central-indexes",
+      "title": "Generate central indexes and registries",
+      "reason": "Central route/config/index files appear in hot spots or counterfactual collisions.",
+      "expectedEffect": "Move repeated edits out of hand-merged files and into feature-owned declarations.",
+      "severity": "medium"
+    },
+    {
+      "id": "remove-generated-review-surfaces",
+      "title": "Keep generated outputs out of review",
+      "reason": "Generated/lock/snapshot-like files account for 4.0% of file touches.",
+      "expectedEffect": "Treat generated files as reproducible evidence instead of merge surfaces.",
+      "severity": "medium"
+    }
+  ],
+  "evidence": {
+    "pairWindow": 20,
+    "pairCount": 1790,
+    "conflictPairCount": 157,
+    "displayedConflictPairCount": 157,
+    "resolutionEventCount": 0,
+    "resolutionPathCount": 0,
+    "fileSnapshotCount": 50,
+    "classifierVersion": 1
+  }
+}

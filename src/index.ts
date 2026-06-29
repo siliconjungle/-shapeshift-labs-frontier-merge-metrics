@@ -124,6 +124,154 @@ export interface FrontierMergeMetricIntervention {
   readonly severity: 'low' | 'medium' | 'high';
 }
 
+export type FrontierMergeMetricWorkRegionKind =
+  | 'file'
+  | 'symbol'
+  | 'export'
+  | 'function'
+  | 'class'
+  | 'method'
+  | 'type'
+  | 'interface'
+  | 'css-selector'
+  | 'css-custom-property'
+  | 'html-element'
+  | 'route'
+  | 'fixture-family'
+  | 'test'
+  | 'package'
+  | 'public-api'
+  | 'semantic-region'
+  | 'other';
+
+export type FrontierMergeMetricWorkOutcome =
+  | 'applied'
+  | 'auto-merged'
+  | 'clean-apply'
+  | 'stale'
+  | 'conflict'
+  | 'gate-failed'
+  | 'human-needed'
+  | 'rejected'
+  | 'rerun'
+  | 'no-change'
+  | 'research-complete'
+  | 'unknown';
+
+export interface FrontierMergeMetricWorkRegion {
+  readonly key?: string;
+  readonly kind: FrontierMergeMetricWorkRegionKind;
+  readonly file?: string;
+  readonly path?: string;
+  readonly symbol?: string;
+  readonly exportName?: string;
+  readonly selector?: string;
+  readonly packageName?: string;
+  readonly language?: string;
+  readonly leaseKey?: string;
+  readonly metadata?: Record<string, unknown>;
+}
+
+export interface FrontierMergeMetricWorkEvent {
+  readonly kind?: 'frontier.mergeMetrics.correlatedWorkEvent';
+  readonly version?: 1;
+  readonly id?: string;
+  readonly runId?: string;
+  readonly taskId?: string;
+  readonly jobId?: string;
+  readonly agentId?: string;
+  readonly lane?: string;
+  readonly baseRef?: string;
+  readonly headRef?: string;
+  readonly startedAt?: string | number;
+  readonly completedAt?: string | number;
+  readonly changedPaths?: readonly string[];
+  readonly changedRegions?: readonly FrontierMergeMetricWorkRegion[];
+  readonly outcome?: FrontierMergeMetricWorkOutcome;
+  readonly evidenceRefs?: readonly string[];
+  readonly metadata?: Record<string, unknown>;
+}
+
+export interface FrontierMergeMetricCorrelatedWorkOptions {
+  readonly generatedAt?: string;
+  readonly minTouches?: number;
+  readonly minTasks?: number;
+  readonly topRegions?: number;
+  readonly topPairs?: number;
+}
+
+export interface FrontierMergeMetricCorrelatedRegion {
+  readonly key: string;
+  readonly kind: FrontierMergeMetricWorkRegionKind;
+  readonly file?: string;
+  readonly symbol?: string;
+  readonly label: string;
+  readonly touches: number;
+  readonly taskCount: number;
+  readonly agentCount: number;
+  readonly runCount: number;
+  readonly lanes: readonly string[];
+  readonly paths: readonly string[];
+  readonly outcomeCounts: Record<FrontierMergeMetricWorkOutcome, number>;
+  readonly pressureScore: number;
+  readonly failureRate: number;
+  readonly conflictRate: number;
+  readonly staleRate: number;
+  readonly gateFailureRate: number;
+  readonly humanNeededRate: number;
+}
+
+export interface FrontierMergeMetricCorrelatedPair {
+  readonly leftKey: string;
+  readonly rightKey: string;
+  readonly leftLabel: string;
+  readonly rightLabel: string;
+  readonly taskCount: number;
+  readonly runCount: number;
+  readonly touches: number;
+  readonly outcomeCounts: Record<FrontierMergeMetricWorkOutcome, number>;
+  readonly pressureScore: number;
+}
+
+export interface FrontierMergeMetricWorkSuggestion {
+  readonly id: string;
+  readonly title: string;
+  readonly reason: string;
+  readonly action: 'route' | 'lease' | 'split-task' | 'refactor' | 'gate' | 'observe';
+  readonly severity: 'low' | 'medium' | 'high';
+  readonly regionKeys: readonly string[];
+  readonly taskHint?: string;
+  readonly leaseKeys?: readonly string[];
+}
+
+export interface FrontierMergeMetricCorrelatedWorkReport {
+  readonly kind: 'frontier.mergeMetrics.correlatedWorkReport';
+  readonly version: 1;
+  readonly generatedAt: string;
+  readonly events: readonly FrontierMergeMetricWorkEvent[];
+  readonly regions: readonly FrontierMergeMetricCorrelatedRegion[];
+  readonly pairs: readonly FrontierMergeMetricCorrelatedPair[];
+  readonly suggestions: readonly FrontierMergeMetricWorkSuggestion[];
+  readonly feedback: {
+    readonly avoidConcurrentRegionKeys: readonly string[];
+    readonly preferredLeaseKeys: readonly string[];
+    readonly splitTaskRegionKeys: readonly string[];
+    readonly refactorCandidateRegionKeys: readonly string[];
+  };
+  readonly summary: {
+    readonly eventCount: number;
+    readonly runCount: number;
+    readonly taskCount: number;
+    readonly agentCount: number;
+    readonly regionTouchCount: number;
+    readonly correlatedRegionCount: number;
+    readonly correlatedPairCount: number;
+    readonly suggestionCount: number;
+    readonly highSeveritySuggestionCount: number;
+    readonly outcomeCounts: Record<FrontierMergeMetricWorkOutcome, number>;
+  };
+}
+
 export interface FrontierMergeMetricReport {
   readonly kind: 'frontier.mergeMetrics.repoShapeReport';
   readonly version: 1;
@@ -276,10 +424,527 @@ export function classifyPath(path: string): readonly FrontierMergeMetricPathKind
   return [...kinds].sort();
 }
 
+export function analyzeCorrelatedWork(
+  input: readonly FrontierMergeMetricWorkEvent[] | { readonly events: readonly FrontierMergeMetricWorkEvent[] },
+  options: FrontierMergeMetricCorrelatedWorkOptions = {}
+): FrontierMergeMetricCorrelatedWorkReport {
+  const rawEvents = Array.isArray(input)
+    ? input
+    : (input as { readonly events: readonly FrontierMergeMetricWorkEvent[] }).events;
+  const events = normalizeWorkEvents(rawEvents);
+  const minTouches = positiveInteger(options.minTouches, 2);
+  const minTasks = positiveInteger(options.minTasks, 2);
+  const regionStats = createCorrelatedRegionStats(events);
+  const regions = [...regionStats.values()]
+    .map(freezeCorrelatedRegion)
+    .filter((region) => region.touches >= minTouches || region.taskCount >= minTasks || region.failureRate > 0)
+    .sort((left, right) => right.pressureScore - left.pressureScore || left.key.localeCompare(right.key))
+    .slice(0, positiveInteger(options.topRegions, 30));
+  const pairs = createCorrelatedPairs(events, positiveInteger(options.topPairs, 30));
+  const suggestions = createCorrelatedWorkSuggestions(regions, pairs);
+  return {
+    kind: 'frontier.mergeMetrics.correlatedWorkReport',
+    version: 1,
+    generatedAt: options.generatedAt ?? new Date().toISOString(),
+    events,
+    regions,
+    pairs,
+    suggestions,
+    feedback: createCorrelatedWorkFeedback(suggestions),
+    summary: {
+      eventCount: events.length,
+      runCount: new Set(events.map((event) => event.runId).filter(Boolean)).size,
+      taskCount: new Set(events.map((event) => event.taskId ?? event.jobId ?? event.id).filter(Boolean)).size,
+      agentCount: new Set(events.map((event) => event.agentId).filter(Boolean)).size,
+      regionTouchCount: events.reduce((total, event) => total + normalizedWorkRegions(event).length, 0),
+      correlatedRegionCount: regions.length,
+      correlatedPairCount: pairs.length,
+      suggestionCount: suggestions.length,
+      highSeveritySuggestionCount: suggestions.filter((suggestion) => suggestion.severity === 'high').length,
+      outcomeCounts: countWorkOutcomes(events)
+    }
+  };
+}
+
 export function renderRepoShapeMarkdown(report: FrontierMergeMetricReport | FrontierMergeMetricCorpusReport): string {
   return report.kind === 'frontier.mergeMetrics.corpusReport'
     ? renderCorpusMarkdown(report)
     : renderSingleMarkdown(report);
+}
+
+export function renderCorrelatedWorkMarkdown(report: FrontierMergeMetricCorrelatedWorkReport): string {
+  return [
+    '# Correlated Work Report',
+    '',
+    `- events: ${report.summary.eventCount}`,
+    `- tasks: ${report.summary.taskCount}`,
+    `- regions: ${report.summary.correlatedRegionCount}`,
+    `- suggestions: ${report.summary.suggestionCount}`,
+    '',
+    '## Hot Regions',
+    '',
+    '| Region | Kind | Touches | Tasks | Failure | Pressure |',
+    '| --- | --- | ---: | ---: | ---: | ---: |',
+    ...report.regions.slice(0, 15).map((region) => `| \`${region.label}\` | ${region.kind} | ${region.touches} | ${region.taskCount} | ${(region.failureRate * 100).toFixed(1)}% | ${region.pressureScore.toFixed(2)} |`),
+    '',
+    '## Correlated Pairs',
+    '',
+    '| Left | Right | Tasks | Pressure |',
+    '| --- | --- | ---: | ---: |',
+    ...report.pairs.slice(0, 12).map((pair) => `| \`${pair.leftLabel}\` | \`${pair.rightLabel}\` | ${pair.taskCount} | ${pair.pressureScore.toFixed(2)} |`),
+    '',
+    '## Suggestions',
+    '',
+    ...(report.suggestions.length
+      ? report.suggestions.map((suggestion) => `- **${suggestion.title}** (${suggestion.severity}, ${suggestion.action}): ${suggestion.reason}`)
+      : ['- No correlated-work suggestion was triggered by this sample.'])
+  ].join('\n');
+}
+
+const workOutcomeValues = [
+  'applied',
+  'auto-merged',
+  'clean-apply',
+  'stale',
+  'conflict',
+  'gate-failed',
+  'human-needed',
+  'rejected',
+  'rerun',
+  'no-change',
+  'research-complete',
+  'unknown'
+] as const satisfies readonly FrontierMergeMetricWorkOutcome[];
+
+interface MutableCorrelatedRegion {
+  key: string;
+  kind: FrontierMergeMetricWorkRegionKind;
+  file?: string;
+  symbol?: string;
+  label: string;
+  touches: number;
+  tasks: Set<string>;
+  agents: Set<string>;
+  runs: Set<string>;
+  lanes: Set<string>;
+  paths: Set<string>;
+  outcomeCounts: Record<FrontierMergeMetricWorkOutcome, number>;
+}
+
+interface MutableCorrelatedPair {
+  leftKey: string;
+  rightKey: string;
+  leftLabel: string;
+  rightLabel: string;
+  touches: number;
+  tasks: Set<string>;
+  runs: Set<string>;
+  outcomeCounts: Record<FrontierMergeMetricWorkOutcome, number>;
+}
+
+function normalizeWorkEvents(events: readonly FrontierMergeMetricWorkEvent[]): FrontierMergeMetricWorkEvent[] {
+  return events.map((event, index) => {
+    const changedPaths = uniqueSorted((event.changedPaths ?? []).map(normalizePath).filter(Boolean));
+    const regionMap = new Map<string, FrontierMergeMetricWorkRegion>();
+    for (const path of changedPaths) {
+      const region = normalizeWorkRegion({ kind: 'file', file: path });
+      regionMap.set(region.key!, region);
+    }
+    for (const rawRegion of event.changedRegions ?? []) {
+      const region = normalizeWorkRegion(rawRegion);
+      regionMap.set(region.key!, region);
+    }
+    return {
+      ...event,
+      kind: 'frontier.mergeMetrics.correlatedWorkEvent',
+      version: 1,
+      id: event.id ?? `event-${index + 1}`,
+      changedPaths,
+      changedRegions: [...regionMap.values()].sort((left, right) => left.key!.localeCompare(right.key!)),
+      outcome: normalizeWorkOutcome(event.outcome)
+    };
+  });
+}
+
+function normalizeWorkRegion(region: FrontierMergeMetricWorkRegion): FrontierMergeMetricWorkRegion & { readonly key: string } {
+  const file = normalizeOptionalPath(region.file ?? region.path);
+  const symbol = normalizeOptionalToken(region.symbol ?? region.exportName ?? region.selector ?? region.packageName);
+  const key = normalizeOptionalToken(region.key) ?? createWorkRegionKey({ ...region, file, symbol });
+  return {
+    ...region,
+    key,
+    file: file ?? region.file,
+    symbol: region.symbol ?? region.exportName ?? region.selector,
+    leaseKey: normalizeOptionalToken(region.leaseKey) ?? key
+  };
+}
+
+function createWorkRegionKey(region: FrontierMergeMetricWorkRegion & { readonly file?: string; readonly symbol?: string }): string {
+  const parts: string[] = [region.kind];
+  if (region.packageName) parts.push(`package=${normalizeOptionalToken(region.packageName)}`);
+  if (region.file) parts.push(`file=${region.file}`);
+  if (region.symbol) parts.push(`symbol=${region.symbol}`);
+  if (!region.file && !region.symbol && region.path) parts.push(`path=${normalizePath(region.path)}`);
+  return parts.filter(Boolean).join('|');
+}
+
+function normalizedWorkRegions(event: FrontierMergeMetricWorkEvent): FrontierMergeMetricWorkRegion[] {
+  if (event.changedRegions?.length) return event.changedRegions.map(normalizeWorkRegion);
+  return (event.changedPaths ?? []).map((path) => normalizeWorkRegion({ kind: 'file', file: path }));
+}
+
+function createCorrelatedRegionStats(events: readonly FrontierMergeMetricWorkEvent[]): Map<string, MutableCorrelatedRegion> {
+  const stats = new Map<string, MutableCorrelatedRegion>();
+  events.forEach((event, index) => {
+    const outcome = normalizeWorkOutcome(event.outcome);
+    const taskId = event.taskId ?? event.jobId ?? event.id ?? `event-${index + 1}`;
+    const regions = uniqueRegions(normalizedWorkRegions(event));
+    for (const region of regions) {
+      const key = region.key!;
+      const stat = stats.get(key) ?? createMutableCorrelatedRegion(region);
+      stat.touches += 1;
+      stat.tasks.add(taskId);
+      if (event.agentId) stat.agents.add(event.agentId);
+      if (event.runId) stat.runs.add(event.runId);
+      if (event.lane) stat.lanes.add(event.lane);
+      for (const path of event.changedPaths ?? []) stat.paths.add(normalizePath(path));
+      if (region.file) stat.paths.add(region.file);
+      stat.outcomeCounts[outcome] += 1;
+      stats.set(key, stat);
+    }
+  });
+  return stats;
+}
+
+function createMutableCorrelatedRegion(region: FrontierMergeMetricWorkRegion & { readonly key: string }): MutableCorrelatedRegion {
+  const symbol = region.symbol ?? region.exportName ?? region.selector;
+  return {
+    key: region.key,
+    kind: region.kind,
+    file: region.file,
+    symbol,
+    label: labelForWorkRegion(region),
+    touches: 0,
+    tasks: new Set<string>(),
+    agents: new Set<string>(),
+    runs: new Set<string>(),
+    lanes: new Set<string>(),
+    paths: new Set<string>(),
+    outcomeCounts: emptyWorkOutcomeCounts()
+  };
+}
+
+function freezeCorrelatedRegion(stat: MutableCorrelatedRegion): FrontierMergeMetricCorrelatedRegion {
+  const conflictRate = ratio(stat.outcomeCounts.conflict, stat.touches);
+  const staleRate = ratio(stat.outcomeCounts.stale, stat.touches);
+  const gateFailureRate = ratio(stat.outcomeCounts['gate-failed'], stat.touches);
+  const humanNeededRate = ratio(stat.outcomeCounts['human-needed'], stat.touches);
+  const failureRate = ratio(
+    stat.outcomeCounts.conflict +
+      stat.outcomeCounts.stale +
+      stat.outcomeCounts['gate-failed'] +
+      stat.outcomeCounts['human-needed'] +
+      stat.outcomeCounts.rejected,
+    stat.touches
+  );
+  return {
+    key: stat.key,
+    kind: stat.kind,
+    file: stat.file,
+    symbol: stat.symbol,
+    label: stat.label,
+    touches: stat.touches,
+    taskCount: stat.tasks.size,
+    agentCount: stat.agents.size,
+    runCount: stat.runs.size,
+    lanes: uniqueSorted([...stat.lanes]),
+    paths: uniqueSorted([...stat.paths]),
+    outcomeCounts: stat.outcomeCounts,
+    pressureScore: correlatedPressureScore({
+      touches: stat.touches,
+      taskCount: stat.tasks.size,
+      agentCount: stat.agents.size,
+      runCount: stat.runs.size,
+      conflictRate,
+      staleRate,
+      gateFailureRate,
+      humanNeededRate,
+      failureRate,
+      path: stat.file,
+      kind: stat.kind
+    }),
+    failureRate,
+    conflictRate,
+    staleRate,
+    gateFailureRate,
+    humanNeededRate
+  };
+}
+
+function createCorrelatedPairs(events: readonly FrontierMergeMetricWorkEvent[], limit: number): FrontierMergeMetricCorrelatedPair[] {
+  const pairs = new Map<string, MutableCorrelatedPair>();
+  events.forEach((event, index) => {
+    const regions = uniqueRegions(normalizedWorkRegions(event))
+      .sort((left, right) => left.key!.localeCompare(right.key!))
+      .slice(0, 80);
+    const outcome = normalizeWorkOutcome(event.outcome);
+    const taskId = event.taskId ?? event.jobId ?? event.id ?? `event-${index + 1}`;
+    for (let leftIndex = 0; leftIndex < regions.length; leftIndex += 1) {
+      for (let rightIndex = leftIndex + 1; rightIndex < regions.length; rightIndex += 1) {
+        const left = regions[leftIndex]!;
+        const right = regions[rightIndex]!;
+        const key = `${left.key}\0${right.key}`;
+        const pair = pairs.get(key) ?? {
+          leftKey: left.key!,
+          rightKey: right.key!,
+          leftLabel: labelForWorkRegion(left),
+          rightLabel: labelForWorkRegion(right),
+          touches: 0,
+          tasks: new Set<string>(),
+          runs: new Set<string>(),
+          outcomeCounts: emptyWorkOutcomeCounts()
+        };
+        pair.touches += 1;
+        pair.tasks.add(taskId);
+        if (event.runId) pair.runs.add(event.runId);
+        pair.outcomeCounts[outcome] += 1;
+        pairs.set(key, pair);
+      }
+    }
+  });
+  return [...pairs.values()]
+    .map((pair) => freezeCorrelatedPair(pair))
+    .filter((pair) => pair.taskCount >= 2 || pair.pressureScore >= 6)
+    .sort((left, right) => right.pressureScore - left.pressureScore || left.leftKey.localeCompare(right.leftKey))
+    .slice(0, limit);
+}
+
+function freezeCorrelatedPair(pair: MutableCorrelatedPair): FrontierMergeMetricCorrelatedPair {
+  const failureTouches = pair.outcomeCounts.conflict +
+    pair.outcomeCounts.stale +
+    pair.outcomeCounts['gate-failed'] +
+    pair.outcomeCounts['human-needed'] +
+    pair.outcomeCounts.rejected;
+  const failureRate = ratio(failureTouches, pair.touches);
+  return {
+    leftKey: pair.leftKey,
+    rightKey: pair.rightKey,
+    leftLabel: pair.leftLabel,
+    rightLabel: pair.rightLabel,
+    taskCount: pair.tasks.size,
+    runCount: pair.runs.size,
+    touches: pair.touches,
+    outcomeCounts: pair.outcomeCounts,
+    pressureScore: Number((pair.touches + pair.tasks.size * 1.5 + pair.runs.size + failureRate * 8).toFixed(2))
+  };
+}
+
+function createCorrelatedWorkSuggestions(
+  regions: readonly FrontierMergeMetricCorrelatedRegion[],
+  pairs: readonly FrontierMergeMetricCorrelatedPair[]
+): FrontierMergeMetricWorkSuggestion[] {
+  const suggestions: FrontierMergeMetricWorkSuggestion[] = [];
+  for (const region of regions) {
+    const coordinationRate = Math.max(region.conflictRate, region.staleRate, region.humanNeededRate);
+    if (region.taskCount >= 2 && coordinationRate >= 0.2) {
+      suggestions.push({
+        id: `lease:${region.key}`,
+        title: 'Lease correlated semantic region',
+        reason: `${region.label} has repeated conflict, stale, or human-needed outcomes across ${region.taskCount} tasks.`,
+        action: 'lease',
+        severity: coordinationRate >= 0.35 || region.taskCount >= 4 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        leaseKeys: [region.key],
+        taskHint: 'Route one writer at a time through this semantic region until the pressure drops.'
+      });
+    }
+    if (region.gateFailureRate >= 0.25 && region.taskCount >= 2) {
+      suggestions.push({
+        id: `gate:${region.key}`,
+        title: 'Attach focused gate to hot region',
+        reason: `${region.label} is repeatedly reaching admission with failing proof.`,
+        action: 'gate',
+        severity: region.gateFailureRate >= 0.5 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        taskHint: 'Require a focused gate before patch admission for tasks touching this region.'
+      });
+    }
+    if (region.touches >= 4 && region.agentCount >= 2) {
+      suggestions.push({
+        id: `split:${region.key}`,
+        title: 'Split hot task surface',
+        reason: `${region.label} was touched ${region.touches} times by ${region.agentCount} agents.`,
+        action: 'split-task',
+        severity: region.failureRate >= 0.25 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        taskHint: 'Break future prompts into narrower symbol, selector, or fixture-owned tasks.'
+      });
+    }
+    if (region.file && classifyPath(region.file).includes('central') && region.touches >= 3) {
+      suggestions.push({
+        id: `refactor:central:${region.key}`,
+        title: 'Generate or shard central registry',
+        reason: `${region.label} is a central file receiving repeated semantic edits.`,
+        action: 'refactor',
+        severity: region.failureRate >= 0.2 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        taskHint: 'Move feature additions into owned declarations and generate the central output.'
+      });
+    }
+    if ((region.kind === 'css-selector' || region.file && classifyPath(region.file).includes('global-css')) && region.touches >= 2) {
+      suggestions.push({
+        id: `refactor:style:${region.key}`,
+        title: 'Scope style ownership',
+        reason: `${region.label} is a style surface with correlated edits.`,
+        action: 'refactor',
+        severity: region.failureRate >= 0.25 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        taskHint: 'Prefer component, module, token, or layer-scoped ownership for future style tasks.'
+      });
+    }
+    if (region.kind === 'fixture-family' && region.touches >= 2) {
+      suggestions.push({
+        id: `refactor:fixture:${region.key}`,
+        title: 'Split fixture family',
+        reason: `${region.label} is a fixture surface shared by multiple tasks.`,
+        action: 'refactor',
+        severity: region.failureRate >= 0.25 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        taskHint: 'Split broad fixtures into focused fixtures tied to semantic regions.'
+      });
+    }
+  }
+  for (const pair of pairs) {
+    if (pair.taskCount < 2 || pair.pressureScore < 5) continue;
+    suggestions.push({
+      id: `route:${pair.leftKey}:${pair.rightKey}`,
+      title: 'Route correlated regions together',
+      reason: `${pair.leftLabel} and ${pair.rightLabel} repeatedly appear in the same tasks or failed admissions.`,
+      action: 'route',
+      severity: pair.pressureScore >= 9 ? 'high' : 'medium',
+      regionKeys: [pair.leftKey, pair.rightKey],
+      leaseKeys: [pair.leftKey, pair.rightKey],
+      taskHint: 'Co-schedule these regions in one lane or split work so they no longer travel together implicitly.'
+    });
+  }
+  return dedupeSuggestions(suggestions)
+    .sort((left, right) => severityRank(right.severity) - severityRank(left.severity) || left.id.localeCompare(right.id))
+    .slice(0, 24);
+}
+
+function createCorrelatedWorkFeedback(suggestions: readonly FrontierMergeMetricWorkSuggestion[]): FrontierMergeMetricCorrelatedWorkReport['feedback'] {
+  return {
+    avoidConcurrentRegionKeys: uniqueSorted(suggestions
+      .filter((suggestion) => suggestion.action === 'lease' || suggestion.action === 'route')
+      .flatMap((suggestion) => suggestion.regionKeys)),
+    preferredLeaseKeys: uniqueSorted(suggestions.flatMap((suggestion) => suggestion.leaseKeys ?? [])),
+    splitTaskRegionKeys: uniqueSorted(suggestions
+      .filter((suggestion) => suggestion.action === 'split-task')
+      .flatMap((suggestion) => suggestion.regionKeys)),
+    refactorCandidateRegionKeys: uniqueSorted(suggestions
+      .filter((suggestion) => suggestion.action === 'refactor')
+      .flatMap((suggestion) => suggestion.regionKeys))
+  };
+}
+
+function countWorkOutcomes(events: readonly FrontierMergeMetricWorkEvent[]): Record<FrontierMergeMetricWorkOutcome, number> {
+  const counts = emptyWorkOutcomeCounts();
+  for (const event of events) counts[normalizeWorkOutcome(event.outcome)] += 1;
+  return counts;
+}
+
+function uniqueRegions(regions: readonly FrontierMergeMetricWorkRegion[]): (FrontierMergeMetricWorkRegion & { readonly key: string })[] {
+  const byKey = new Map<string, FrontierMergeMetricWorkRegion & { readonly key: string }>();
+  for (const region of regions) {
+    const normalized = normalizeWorkRegion(region);
+    byKey.set(normalized.key, normalized);
+  }
+  return [...byKey.values()];
+}
+
+function labelForWorkRegion(region: FrontierMergeMetricWorkRegion): string {
+  const file = region.file ? normalizePath(region.file) : undefined;
+  const name = region.symbol ?? region.exportName ?? region.selector ?? region.packageName;
+  if (file && name) return `${file}#${name}`;
+  if (file) return file;
+  if (name) return `${region.kind}:${name}`;
+  return region.key ?? region.kind;
+}
+
+function normalizeWorkOutcome(outcome: FrontierMergeMetricWorkOutcome | undefined): FrontierMergeMetricWorkOutcome {
+  return outcome && workOutcomeValues.includes(outcome) ? outcome : 'unknown';
+}
+
+function normalizeOptionalPath(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const normalized = normalizePath(value.trim());
+  return normalized || undefined;
+}
+
+function normalizeOptionalToken(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const normalized = value.trim();
+  return normalized || undefined;
+}
+
+function emptyWorkOutcomeCounts(): Record<FrontierMergeMetricWorkOutcome, number> {
+  return {
+    applied: 0,
+    'auto-merged': 0,
+    'clean-apply': 0,
+    stale: 0,
+    conflict: 0,
+    'gate-failed': 0,
+    'human-needed': 0,
+    rejected: 0,
+    rerun: 0,
+    'no-change': 0,
+    'research-complete': 0,
+    unknown: 0
+  };
+}
+
+function correlatedPressureScore(input: {
+  touches: number;
+  taskCount: number;
+  agentCount: number;
+  runCount: number;
+  conflictRate: number;
+  staleRate: number;
+  gateFailureRate: number;
+  humanNeededRate: number;
+  failureRate: number;
+  path?: string;
+  kind: FrontierMergeMetricWorkRegionKind;
+}): number {
+  const centralBonus = input.path && classifyPath(input.path).includes('central') ? 1.5 : 0;
+  const globalStyleBonus = input.path && classifyPath(input.path).includes('global-css') ? 1 : 0;
+  const fixtureBonus = input.kind === 'fixture-family' || input.path && classifyPath(input.path).includes('fixture') ? 0.75 : 0;
+  const score = input.touches +
+    input.taskCount * 1.4 +
+    input.agentCount * 0.8 +
+    input.runCount * 0.5 +
+    input.failureRate * 7 +
+    input.conflictRate * 4 +
+    input.staleRate * 2 +
+    input.gateFailureRate * 2 +
+    input.humanNeededRate * 3 +
+    centralBonus +
+    globalStyleBonus +
+    fixtureBonus;
+  return Number(score.toFixed(2));
+}
+
+function dedupeSuggestions(suggestions: readonly FrontierMergeMetricWorkSuggestion[]): FrontierMergeMetricWorkSuggestion[] {
+  const byId = new Map<string, FrontierMergeMetricWorkSuggestion>();
+  for (const suggestion of suggestions) byId.set(suggestion.id, suggestion);
+  return [...byId.values()];
+}
+
+function severityRank(severity: FrontierMergeMetricWorkSuggestion['severity']): number {
+  if (severity === 'high') return 3;
+  if (severity === 'medium') return 2;
+  return 1;
 }
 
 interface FileStat {

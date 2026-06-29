@@ -2,14 +2,19 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import {
+  analyzeCorrelatedWork,
   analyzeRepoShape,
   analyzeRepoShapeCorpus,
+  renderCorrelatedWorkMarkdown,
   renderRepoShapeMarkdown,
   type FrontierMergeMetricCommit,
+  type FrontierMergeMetricCorrelatedWorkOptions,
+  type FrontierMergeMetricCorrelatedWorkReport,
   type FrontierMergeMetricCorpusReport,
   type FrontierMergeMetricFileSnapshot,
   type FrontierMergeMetricInput,
   type FrontierMergeMetricOptions,
+  type FrontierMergeMetricWorkEvent,
   type FrontierMergeMetricResolutionEvent,
   type FrontierMergeMetricReport
 } from './index.js';
@@ -30,6 +35,11 @@ export interface FrontierMergeMetricWriteOptions {
   readonly jsonPath?: string;
   readonly markdownPath?: string;
 }
+
+export type FrontierMergeMetricWritableReport =
+  | FrontierMergeMetricReport
+  | FrontierMergeMetricCorpusReport
+  | FrontierMergeMetricCorrelatedWorkReport;
 
 const defaultMaxCommits = 200;
 const defaultMaxFileSnapshots = 2_000;
@@ -69,11 +79,44 @@ export function analyzeGitRepositoryCorpus(
 }
 
 export function writeMergeMetricReport(
-  report: FrontierMergeMetricReport | FrontierMergeMetricCorpusReport,
+  report: FrontierMergeMetricWritableReport,
   options: FrontierMergeMetricWriteOptions
 ): void {
   if (options.jsonPath) writeText(options.jsonPath, `${JSON.stringify(report, null, 2)}\n`);
-  if (options.markdownPath) writeText(options.markdownPath, `${renderRepoShapeMarkdown(report)}\n`);
+  if (options.markdownPath) writeText(options.markdownPath, `${renderMergeMetricMarkdown(report)}\n`);
+}
+
+export function readCorrelatedWorkEvents(path: string): FrontierMergeMetricWorkEvent[] {
+  const text = readFileSync(resolve(path), 'utf8');
+  if (!text.trim()) return [];
+  if (path.endsWith('.jsonl') || path.endsWith('.ndjson')) {
+    return text
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => JSON.parse(line) as FrontierMergeMetricWorkEvent);
+  }
+  const parsed = JSON.parse(text) as unknown;
+  if (Array.isArray(parsed)) return parsed as FrontierMergeMetricWorkEvent[];
+  if (isObjectWithEvents(parsed)) return parsed.events as FrontierMergeMetricWorkEvent[];
+  throw new Error(`Expected ${path} to contain an event array, JSONL records, or an object with an events array`);
+}
+
+export function analyzeCorrelatedWorkEventsFile(
+  path: string,
+  options: FrontierMergeMetricCorrelatedWorkOptions = {}
+): FrontierMergeMetricCorrelatedWorkReport {
+  return analyzeCorrelatedWork(readCorrelatedWorkEvents(path), options);
+}
+
+function renderMergeMetricMarkdown(report: FrontierMergeMetricWritableReport): string {
+  return report.kind === 'frontier.mergeMetrics.correlatedWorkReport'
+    ? renderCorrelatedWorkMarkdown(report)
+    : renderRepoShapeMarkdown(report);
+}
+
+function isObjectWithEvents(value: unknown): value is { readonly events: readonly unknown[] } {
+  return typeof value === 'object' && value !== null && Array.isArray((value as { events?: unknown }).events);
 }
 
 function collectGitCommits(

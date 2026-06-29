@@ -23,6 +23,24 @@ The package turns Git history into a source-free evidence object:
 
 The goal is not to replace semantic merge. The goal is to reduce how often semantic merge is needed by making project architecture friendlier to parallel work.
 
+## Semantic Work Feedback
+
+Repo history is only one input. During a Loom or swarm run, agents can also emit semantic work events as they attempt, rebase, gate, and apply patches. `frontier-merge-metrics` turns those events into a feedback object the coordinator can use on the next refill:
+
+- regions that should not be edited concurrently
+- preferred semantic lease keys
+- task surfaces that should be split narrower
+- refactor candidates such as central registries, broad fixtures, and global style regions
+- correlated region pairs that should be routed together or deliberately separated
+
+This is the loop:
+
+```text
+agent attempt -> changed semantic regions -> admission outcome
+      -> correlated-work report -> routing / lease / refactor hints
+      -> next task refill
+```
+
 ## CLI
 
 ```sh
@@ -46,6 +64,15 @@ frontier-merge-metrics \
   --report reports/corpus.md
 ```
 
+Analyze semantic work events from a live run:
+
+```sh
+frontier-merge-metrics \
+  --events agent-runs/current/semantic-work.jsonl \
+  --out reports/correlated-work.json \
+  --report reports/correlated-work.md
+```
+
 ## Library API
 
 ```ts
@@ -66,16 +93,54 @@ const report = analyzeRepoShape({
 });
 ```
 
+Analyze semantic merge work directly:
+
+```ts
+import { analyzeCorrelatedWork } from '@shapeshift-labs/frontier-merge-metrics';
+
+const report = analyzeCorrelatedWork([
+  {
+    runId: 'run-42',
+    taskId: 'parser-recovery-a',
+    agentId: 'agent-a',
+    lane: 'parser',
+    changedPaths: ['src/parser.ts'],
+    changedRegions: [
+      { kind: 'function', file: 'src/parser.ts', symbol: 'parseNode' }
+    ],
+    outcome: 'conflict'
+  },
+  {
+    runId: 'run-42',
+    taskId: 'parser-recovery-b',
+    agentId: 'agent-b',
+    lane: 'parser',
+    changedPaths: ['src/parser.ts'],
+    changedRegions: [
+      { kind: 'function', file: 'src/parser.ts', symbol: 'parseNode' }
+    ],
+    outcome: 'stale'
+  }
+]);
+
+console.log(report.feedback.avoidConcurrentRegionKeys);
+```
+
 Node Git collector:
 
 ```ts
-import { analyzeGitRepository } from '@shapeshift-labs/frontier-merge-metrics/node';
+import {
+  analyzeCorrelatedWorkEventsFile,
+  analyzeGitRepository
+} from '@shapeshift-labs/frontier-merge-metrics/node';
 
 const report = analyzeGitRepository('/path/to/repo', {
   maxCommits: 300,
   maxFileSnapshots: 500,
   pairWindow: 25
 });
+
+const liveReport = analyzeCorrelatedWorkEventsFile('agent-runs/current/semantic-work.jsonl');
 ```
 
 For queue-time scans, keep `maxCommits` and `maxFileSnapshots` small. For scheduled repo-shape reports, increase them and keep the generated JSON evidence.
@@ -95,7 +160,8 @@ For queue-time scans, keep `maxCommits` and `maxFileSnapshots` small. For schedu
 Loom and Frontier Swarm can feed this package directly from run logs, queue manifests, changed-path indexes, semantic regions, or Git workspaces:
 
 - before a swarm run, use repo-shape metrics to find hot ownership lanes
-- during a run, compare actual collisions against predicted hot spots
+- during a run, append semantic work events with `runId`, `taskId`, `agentId`, `lane`, `changedPaths`, `changedRegions`, and an admission `outcome`
+- on every refill, analyze the event stream and feed `feedback.avoidConcurrentRegionKeys`, `feedback.preferredLeaseKeys`, `feedback.splitTaskRegionKeys`, and `feedback.refactorCandidateRegionKeys` into routing
 - after a run, use interventions to split central files, scope CSS, shrink fixtures, or move generated outputs out of review
 - attach run, job, lane, and region metadata in your own input records when correlating reports with swarm outcomes
 

@@ -4,13 +4,17 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
+  analyzeCorrelatedWorkEventsFile,
   analyzeGitRepository,
   analyzeGitRepositoryCorpus,
+  readCorrelatedWorkEvents,
   writeMergeMetricReport
 } from '../dist/node.js';
 import {
+  analyzeCorrelatedWork,
   analyzeRepoShape,
   classifyPath,
+  renderCorrelatedWorkMarkdown,
   renderRepoShapeMarkdown
 } from '../dist/index.js';
 
@@ -117,6 +121,80 @@ try {
   assert.match(readFileSync(markdownPath, 'utf8'), /Merge Metrics:/);
   assert.match(renderRepoShapeMarkdown(corpus), /Corpus Report/);
 
+  const workEvents = [
+    {
+      id: 'parser-a',
+      runId: 'run-1',
+      taskId: 'task-parser-a',
+      agentId: 'agent-a',
+      lane: 'parser',
+      changedPaths: ['src/parser.ts', 'test/fixtures/parser/recovery.json'],
+      changedRegions: [
+        { kind: 'function', file: 'src/parser.ts', symbol: 'parseNode' },
+        { kind: 'fixture-family', file: 'test/fixtures/parser/recovery.json', symbol: 'parser-recovery' }
+      ],
+      outcome: 'conflict'
+    },
+    {
+      id: 'parser-b',
+      runId: 'run-1',
+      taskId: 'task-parser-b',
+      agentId: 'agent-b',
+      lane: 'parser',
+      changedPaths: ['src/parser.ts'],
+      changedRegions: [{ kind: 'function', file: 'src/parser.ts', symbol: 'parseNode' }],
+      outcome: 'stale'
+    },
+    {
+      id: 'parser-c',
+      runId: 'run-2',
+      taskId: 'task-parser-c',
+      agentId: 'agent-c',
+      lane: 'parser',
+      changedPaths: ['src/parser.ts'],
+      changedRegions: [{ kind: 'function', file: 'src/parser.ts', symbol: 'parseNode' }],
+      outcome: 'gate-failed'
+    },
+    {
+      id: 'style-a',
+      runId: 'run-2',
+      taskId: 'task-style-a',
+      agentId: 'agent-d',
+      lane: 'ui',
+      changedPaths: ['src/styles.css'],
+      changedRegions: [{ kind: 'css-selector', file: 'src/styles.css', selector: '.toolbar' }],
+      outcome: 'gate-failed'
+    },
+    {
+      id: 'style-b',
+      runId: 'run-2',
+      taskId: 'task-style-b',
+      agentId: 'agent-e',
+      lane: 'ui',
+      changedPaths: ['src/styles.css'],
+      changedRegions: [{ kind: 'css-selector', file: 'src/styles.css', selector: '.toolbar' }],
+      outcome: 'applied'
+    }
+  ];
+  const correlated = analyzeCorrelatedWork(workEvents, { generatedAt: '2026-06-29T00:00:00.000Z' });
+  assert.equal(correlated.kind, 'frontier.mergeMetrics.correlatedWorkReport');
+  assert.equal(correlated.summary.eventCount, workEvents.length);
+  assert.equal(correlated.summary.agentCount, 5);
+  assert.equal(correlated.regions.some((region) => region.label === 'src/parser.ts#parseNode'), true, 'parser semantic region');
+  assert.equal(correlated.suggestions.some((suggestion) => suggestion.action === 'lease'), true, 'lease suggestion');
+  assert.equal(correlated.suggestions.some((suggestion) => suggestion.action === 'gate'), true, 'gate suggestion');
+  assert.equal(correlated.feedback.avoidConcurrentRegionKeys.length > 0, true, 'coordinator avoid-concurrent feedback');
+  assert.match(renderCorrelatedWorkMarkdown(correlated), /Correlated Work Report/);
+
+  const eventsPath = join(tempRoot, 'events.jsonl');
+  writeFileSync(eventsPath, workEvents.map((event) => JSON.stringify(event)).join('\n'));
+  assert.equal(readCorrelatedWorkEvents(eventsPath).length, workEvents.length, 'jsonl event reader');
+  const fileReport = analyzeCorrelatedWorkEventsFile(eventsPath, { minTouches: 1 });
+  assert.equal(fileReport.kind, 'frontier.mergeMetrics.correlatedWorkReport', 'file correlated work report');
+  const correlatedMarkdownPath = join(tempRoot, 'correlated.md');
+  writeMergeMetricReport(fileReport, { markdownPath: correlatedMarkdownPath });
+  assert.match(readFileSync(correlatedMarkdownPath, 'utf8'), /Hot Regions/);
+
   const cli = spawnSync(process.execPath, [
     join(process.cwd(), 'dist/cli.js'),
     '--repo',
@@ -137,6 +215,20 @@ try {
   assert.equal(cli.status, 0, cli.stderr || cli.stdout);
 	  const cliReport = JSON.parse(readFileSync(join(tempRoot, 'cli.json'), 'utf8'));
 	  assert.equal(cliReport.kind, 'frontier.mergeMetrics.repoShapeReport', 'cli json report');
+
+  const eventsCli = spawnSync(process.execPath, [
+    join(process.cwd(), 'dist/cli.js'),
+    '--events',
+    eventsPath,
+    '--out',
+    join(tempRoot, 'events-cli.json'),
+    '--report',
+    join(tempRoot, 'events-cli.md')
+  ], { cwd: process.cwd(), encoding: 'utf8' });
+  assert.equal(eventsCli.status, 0, eventsCli.stderr || eventsCli.stdout);
+  const eventsCliReport = JSON.parse(readFileSync(join(tempRoot, 'events-cli.json'), 'utf8'));
+  assert.equal(eventsCliReport.kind, 'frontier.mergeMetrics.correlatedWorkReport', 'events cli json report');
+  assert.match(readFileSync(join(tempRoot, 'events-cli.md'), 'utf8'), /Correlated Work Report/);
 
 	  const consumer = join(tempRoot, 'consumer');
 	  const scope = join(consumer, 'node_modules', '@shapeshift-labs');

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {
+  analyzeCorrelatedWorkEventsFile,
   analyzeGitRepository,
   analyzeGitRepositoryCorpus,
   writeMergeMetricReport
@@ -7,6 +8,7 @@ import {
 
 interface CliOptions {
   repos: string[];
+  events?: string;
   out?: string;
   report?: string;
   help?: boolean;
@@ -16,6 +18,10 @@ interface CliOptions {
   maxMergeResolutionEvents?: number;
   pairWindow?: number;
   topFiles?: number;
+  topRegions?: number;
+  topPairs?: number;
+  minTouches?: number;
+  minTasks?: number;
   paths?: string[];
 }
 
@@ -27,9 +33,11 @@ if (options.help) {
 }
 
 const repos = options.repos.length ? options.repos : [process.cwd()];
-const result = repos.length === 1
-  ? analyzeGitRepository(repos[0]!, options)
-  : analyzeGitRepositoryCorpus(repos, options);
+const result = options.events
+  ? analyzeCorrelatedWorkEventsFile(options.events, options)
+  : repos.length === 1
+    ? analyzeGitRepository(repos[0]!, options)
+    : analyzeGitRepositoryCorpus(repos, options);
 
 writeMergeMetricReport(result, {
   jsonPath: options.out,
@@ -41,7 +49,9 @@ if (!options.out && !options.report) {
 } else {
   const summary = result.kind === 'frontier.mergeMetrics.corpusReport'
     ? `analyzed ${result.summary.repositoryCount} repositories`
-    : `analyzed ${result.repository}`;
+    : result.kind === 'frontier.mergeMetrics.correlatedWorkReport'
+      ? `analyzed ${result.summary.eventCount} work events`
+      : `analyzed ${result.repository}`;
   process.stderr.write(`frontier-merge-metrics: ${summary}\n`);
 }
 
@@ -51,6 +61,7 @@ function parseArgs(args: string[]): CliOptions {
     const arg = args[index]!;
     if (arg === '--help' || arg === '-h') options.help = true;
     else if (arg === '--repo') options.repos.push(requiredValue(args, ++index, arg));
+    else if (arg === '--events') options.events = requiredValue(args, ++index, arg);
     else if (arg === '--out') options.out = requiredValue(args, ++index, arg);
     else if (arg === '--report') options.report = requiredValue(args, ++index, arg);
     else if (arg === '--max-commits') options.maxCommits = parsePositiveInt(requiredValue(args, ++index, arg), arg);
@@ -59,8 +70,13 @@ function parseArgs(args: string[]): CliOptions {
     else if (arg === '--max-merge-resolution-events') options.maxMergeResolutionEvents = parsePositiveInt(requiredValue(args, ++index, arg), arg);
     else if (arg === '--pair-window') options.pairWindow = parsePositiveInt(requiredValue(args, ++index, arg), arg);
     else if (arg === '--top-files') options.topFiles = parsePositiveInt(requiredValue(args, ++index, arg), arg);
+    else if (arg === '--top-regions') options.topRegions = parsePositiveInt(requiredValue(args, ++index, arg), arg);
+    else if (arg === '--top-pairs') options.topPairs = parsePositiveInt(requiredValue(args, ++index, arg), arg);
+    else if (arg === '--min-touches') options.minTouches = parsePositiveInt(requiredValue(args, ++index, arg), arg);
+    else if (arg === '--min-tasks') options.minTasks = parsePositiveInt(requiredValue(args, ++index, arg), arg);
     else if (arg === '--path') options.paths = [...(options.paths ?? []), requiredValue(args, ++index, arg)];
     else if (arg.startsWith('--repo=')) options.repos.push(arg.slice('--repo='.length));
+    else if (arg.startsWith('--events=')) options.events = arg.slice('--events='.length);
     else if (arg.startsWith('--out=')) options.out = arg.slice('--out='.length);
     else if (arg.startsWith('--report=')) options.report = arg.slice('--report='.length);
     else throw new Error(`Unknown option: ${arg}`);
@@ -85,9 +101,11 @@ function printHelp(): void {
 
 Usage:
   frontier-merge-metrics [--repo <path>] [--repo <path>] [options]
+  frontier-merge-metrics --events <events.jsonl> [options]
 
 Options:
   --repo <path>        Git repository to analyze. Repeat for a corpus.
+  --events <path>      JSON or JSONL semantic work events to analyze.
   --out <path>         Write JSON report.
   --report <path>      Write Markdown report.
   --max-commits <n>    Commit sample size. Default: 200.
@@ -98,6 +116,10 @@ Options:
                        Merge-commit resolution signal cap. Default: 100.
   --pair-window <n>    Nearby commit window for counterfactual pair checks. Default: 20.
   --top-files <n>      Hot file rows to keep. Default: 20.
+  --top-regions <n>    Correlated work region rows to keep. Default: 30.
+  --top-pairs <n>      Correlated work pair rows to keep. Default: 30.
+  --min-touches <n>    Minimum region touches for correlated work reports. Default: 2.
+  --min-tasks <n>      Minimum task count for correlated work reports. Default: 2.
   --path <pathspec>    Restrict git log collection to pathspec. Repeatable.
   --help               Show this help.
 `);

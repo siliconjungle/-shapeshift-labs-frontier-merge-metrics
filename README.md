@@ -26,7 +26,7 @@ The goal is not to replace semantic merge. The goal is to reduce how often seman
 ## CLI
 
 ```sh
-npx @shapeshift-labs/frontier-merge-metrics \
+npm exec --package @shapeshift-labs/frontier-merge-metrics -- frontier-merge-metrics \
   --repo . \
   --max-commits 200 \
   --max-file-snapshots 500 \

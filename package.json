@@ -1,6 +1,6 @@
 {
   "name": "@shapeshift-labs/frontier-merge-metrics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Repo-shape and merge-conflict risk metrics for Git, Loom, and Frontier swarm workflows.",
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "url": "git+ssh://git@github.com/siliconjungle/-shapeshift-labs-frontier-merge-metrics.git"
   },
   "bin": {
-    "frontier-merge-metrics": "./dist/cli.js"
+    "frontier-merge-metrics": "dist/cli.js"
   },
   "exports": {
     ".": {

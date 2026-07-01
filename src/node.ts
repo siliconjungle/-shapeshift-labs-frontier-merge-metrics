@@ -5,8 +5,12 @@ import {
   analyzeCorrelatedWork,
   analyzeRepoShape,
   analyzeRepoShapeCorpus,
+  queryCorrelatedWorkHotspots,
+  queryMergeHotspots,
   renderCorrelatedWorkMarkdown,
+  renderHotspotQueryMarkdown,
   renderRepoShapeMarkdown,
+  resolveMergeMetricTimeRange,
   type FrontierMergeMetricCommit,
   type FrontierMergeMetricCorrelatedWorkOptions,
   type FrontierMergeMetricCorrelatedWorkReport,
@@ -14,6 +18,9 @@ import {
   type FrontierMergeMetricFileSnapshot,
   type FrontierMergeMetricInput,
   type FrontierMergeMetricOptions,
+  type FrontierMergeMetricHotspotQueryOptions,
+  type FrontierMergeMetricHotspotQueryReport,
+  type FrontierMergeMetricTimeRange,
   type FrontierMergeMetricWorkEvent,
   type FrontierMergeMetricResolutionEvent,
   type FrontierMergeMetricReport
@@ -25,6 +32,9 @@ export interface FrontierMergeMetricGitCollectOptions extends FrontierMergeMetri
   readonly maxFileBytes?: number;
   readonly maxMergeResolutionEvents?: number;
   readonly paths?: readonly string[];
+  readonly since?: string;
+  readonly until?: string;
+  readonly timeRange?: FrontierMergeMetricTimeRange;
 }
 
 export interface FrontierMergeMetricGitAnalyzeOptions extends FrontierMergeMetricGitCollectOptions {
@@ -39,7 +49,8 @@ export interface FrontierMergeMetricWriteOptions {
 export type FrontierMergeMetricWritableReport =
   | FrontierMergeMetricReport
   | FrontierMergeMetricCorpusReport
-  | FrontierMergeMetricCorrelatedWorkReport;
+  | FrontierMergeMetricCorrelatedWorkReport
+  | FrontierMergeMetricHotspotQueryReport;
 
 const defaultMaxCommits = 200;
 const defaultMaxFileSnapshots = 2_000;
@@ -109,10 +120,36 @@ export function analyzeCorrelatedWorkEventsFile(
   return analyzeCorrelatedWork(readCorrelatedWorkEvents(path), options);
 }
 
+export function queryGitRepositoryHotspots(
+  repoPath: string,
+  options: FrontierMergeMetricGitAnalyzeOptions & FrontierMergeMetricHotspotQueryOptions = {}
+): FrontierMergeMetricHotspotQueryReport {
+  const input = collectGitRepoShapeInput(repoPath, {
+    ...options,
+    since: undefined,
+    until: undefined,
+    timeRange: collectionRangeForHotspotQuery(options)
+  });
+  return queryMergeHotspots({
+    ...input,
+    repository: options.repository ?? input.repository
+  }, {
+    ...options,
+    timeRange: options.timeRange ?? rangeFromGitCollectOptions(options)
+  });
+}
+
+export function queryCorrelatedWorkEventsFileHotspots(
+  path: string,
+  options: FrontierMergeMetricHotspotQueryOptions = {}
+): FrontierMergeMetricHotspotQueryReport {
+  return queryCorrelatedWorkHotspots(readCorrelatedWorkEvents(path), options);
+}
+
 function renderMergeMetricMarkdown(report: FrontierMergeMetricWritableReport): string {
-  return report.kind === 'frontier.mergeMetrics.correlatedWorkReport'
-    ? renderCorrelatedWorkMarkdown(report)
-    : renderRepoShapeMarkdown(report);
+  if (report.kind === 'frontier.mergeMetrics.correlatedWorkReport') return renderCorrelatedWorkMarkdown(report);
+  if (report.kind === 'frontier.mergeMetrics.hotspotQueryReport') return renderHotspotQueryMarkdown(report);
+  return renderRepoShapeMarkdown(report);
 }
 
 function isObjectWithEvents(value: unknown): value is { readonly events: readonly unknown[] } {
@@ -127,10 +164,13 @@ function collectGitCommits(
     'log',
     `--max-count=${positiveInteger(options.maxCommits, defaultMaxCommits)}`,
     '--date=iso-strict',
-    '--format=\u001e%H\u001f%P\u001f%aI\u001f%s',
+    '--format=\u001e%H\u001f%P\u001f%aI\u001f%cI\u001f%s',
     '--numstat',
     '--no-renames'
   ];
+  const timeRange = rangeFromGitCollectOptions(options);
+  if (timeRange.since) args.push(`--since=${timeRange.since}`);
+  if (timeRange.until) args.push(`--until=${timeRange.until}`);
   if (options.paths?.length) args.push('--', ...options.paths);
   const output = git(cwd, args);
   const commits: FrontierMergeMetricCommit[] = [];
@@ -140,8 +180,8 @@ function collectGitCommits(
     if (!line) continue;
     if (line.startsWith('\u001e')) {
       if (current) commits.push(freezeCommit(current));
-      const [hash = '', parentsText = '', authorDate = '', subject = ''] = line.slice(1).split('\u001f');
-      current = { hash, parents: parentsText ? parentsText.split(/\s+/).filter(Boolean) : [], authorDate, subject, files: [] };
+      const [hash = '', parentsText = '', authorDate = '', commitDate = '', subject = ''] = line.slice(1).split('\u001f');
+      current = { hash, parents: parentsText ? parentsText.split(/\s+/).filter(Boolean) : [], authorDate, commitDate, subject, files: [] };
       continue;
     }
     if (!current) continue;
@@ -155,6 +195,55 @@ function collectGitCommits(
   }
   if (current) commits.push(freezeCommit(current));
   return commits;
+}
+
+function rangeFromGitCollectOptions(options: FrontierMergeMetricGitCollectOptions): FrontierMergeMetricTimeRange {
+  const resolved = resolveMergeMetricTimeRange({
+    ...(options.timeRange ?? {}),
+    ...(options.since ? { since: options.since } : {}),
+    ...(options.until ? { until: options.until } : {}),
+    basis: options.timeRange?.basis ?? 'commit-date'
+  }, {
+    generatedAt: options.generatedAt,
+    defaultBasis: 'commit-date'
+  });
+  return {
+    since: resolved.since,
+    until: resolved.until,
+    label: resolved.label,
+    basis: resolved.basis
+  };
+}
+
+function collectionRangeForHotspotQuery(
+  options: FrontierMergeMetricGitAnalyzeOptions & FrontierMergeMetricHotspotQueryOptions
+): FrontierMergeMetricTimeRange {
+  const current = resolveMergeMetricTimeRange(options.timeRange ?? rangeFromGitCollectOptions(options), {
+    generatedAt: options.generatedAt,
+    defaultBasis: options.timeBasis ?? 'commit-date'
+  });
+  const compare = options.compareTo
+    ? resolveMergeMetricTimeRange(options.compareTo, {
+        generatedAt: options.generatedAt,
+        defaultBasis: options.compareTo.basis ?? options.timeBasis ?? 'commit-date'
+      })
+    : undefined;
+  return {
+    since: minIso([current.since, compare?.since]),
+    until: maxIso([current.until, compare?.until]),
+    basis: 'commit-date',
+    label: compare ? `collection ${current.label} + ${compare.label}` : current.label
+  };
+}
+
+function minIso(values: readonly (string | undefined)[]): string | undefined {
+  const times = values.filter(Boolean).map((value) => Date.parse(value!)).filter(Number.isFinite);
+  return times.length ? new Date(Math.min(...times)).toISOString() : undefined;
+}
+
+function maxIso(values: readonly (string | undefined)[]): string | undefined {
+  const times = values.filter(Boolean).map((value) => Date.parse(value!)).filter(Number.isFinite);
+  return times.length ? new Date(Math.max(...times)).toISOString() : undefined;
 }
 
 function collectGitFileSnapshots(
@@ -250,6 +339,7 @@ interface MutableCommit {
   hash: string;
   parents: string[];
   authorDate: string;
+  commitDate: string;
   subject: string;
   files: { path: string; additions: number; deletions: number }[];
 }
@@ -259,6 +349,7 @@ function freezeCommit(commit: MutableCommit): FrontierMergeMetricCommit {
     hash: commit.hash,
     parents: commit.parents,
     authorDate: commit.authorDate,
+    commitDate: commit.commitDate,
     subject: commit.subject,
     files: commit.files
   };

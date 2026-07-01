@@ -1,0 +1,68 @@
+{
+  "kind": "frontier.swarm.manifest",
+  "version": 1,
+  "id": "advanced-hotspot-queries-20260701",
+  "title": "Advanced merge hotspot query review",
+  "description": "Review the frontier-merge-metrics package while the coordinator adds time-ranged hotspot queries and semantic-merge feedback outputs.",
+  "defaultWorkspace": "copy",
+  "compute": [
+    {
+      "id": "codex.review",
+      "kind": "codex",
+      "model": "config-default",
+      "reasoningEffort": "high"
+    }
+  ],
+  "policy": {
+    "defaultCompute": "codex.review",
+    "defaultConcurrency": 4,
+    "requireCleanWorktree": false
+  },
+  "lanes": [
+    {
+      "id": "query-model",
+      "title": "Query Model",
+      "maxConcurrency": 1,
+      "allowedWrites": [
+        "agent-runs/advanced-hotspot-queries-20260701/*.md"
+      ]
+    },
+    {
+      "id": "git-time",
+      "title": "Git Time Collection",
+      "maxConcurrency": 1,
+      "allowedWrites": [
+        "agent-runs/advanced-hotspot-queries-20260701/*.md"
+      ]
+    },
+    {
+      "id": "feedback-loop",
+      "title": "Feedback Loop",
+      "maxConcurrency": 1,
+      "allowedWrites": [
+        "agent-runs/advanced-hotspot-queries-20260701/*.md"
+      ]
+    },
+    {
+      "id": "tests-docs",
+      "title": "Tests And Docs",
+      "maxConcurrency": 1,
+      "allowedWrites": [
+        "agent-runs/advanced-hotspot-queries-20260701/*.md"
+      ]
+    }
+  ],
+  "defaults": {
+    "allowedPaths": [
+      "src",
+      "test",
+      "README.md",
+      "package.json",
+      "tsconfig.json",
+      "agent-runs/advanced-hotspot-queries-20260701"
+    ],
+    "expectedEvidence": [
+      "last-message.md"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@shapeshift-labs/frontier-merge-metrics",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Repo-shape and merge-conflict risk metrics for Git, Loom, and Frontier swarm workflows.",
   "type": "module",
   "license": "MIT",

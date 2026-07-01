@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { analyzeRepoShape } from '../dist/index.js';
+import { analyzeRepoShape, queryMergeHotspots } from '../dist/index.js';
 
 const casesArg = process.argv.findIndex((arg) => arg === '--cases');
 const cases = casesArg >= 0 ? Number.parseInt(process.argv[casesArg + 1] ?? '250', 10) : 250;
@@ -35,4 +35,8 @@ for (let caseIndex = 0; caseIndex < cases; caseIndex += 1) {
   assert.equal(report.metrics.parallelismScore >= 0 && report.metrics.parallelismScore <= 100, true, 'score bounds');
   assert.equal(report.metrics.counterfactualCollisionRate >= 0 && report.metrics.counterfactualCollisionRate <= 1, true, 'collision bounds');
   assert.equal(report.hotspots.length > 0, true, 'hotspots');
+  const hotspots = queryMergeHotspots({ repository: `fuzz-${caseIndex}`, commits }, { topHotspots: 5, topEdges: 5 });
+  assert.equal(hotspots.kind, 'frontier.mergeMetrics.hotspotQueryReport');
+  assert.equal(hotspots.summary.regionCount <= 5, true, 'query hotspot cap');
+  assert.equal(hotspots.regions.every((region) => Number.isFinite(region.riskScore)), true, 'finite risk scores');
 }

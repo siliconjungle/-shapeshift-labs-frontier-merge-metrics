@@ -13,6 +13,7 @@ Repo-shape and merge-conflict risk metrics for Git, Loom, and Frontier swarm wor
 The package turns Git history into a source-free evidence object:
 
 - hot files and hot directories
+- time-ranged hotspot queries with current-versus-baseline trend labels
 - same-file counterfactual collision risk between nearby commits
 - observed merge-resolution signals from merge commits
 - central file collisions for route tables, registries, config, barrels, and schemas
@@ -40,6 +41,20 @@ agent attempt -> changed semantic regions -> admission outcome
       -> correlated-work report -> routing / lease / refactor hints
       -> next task refill
 ```
+
+## Advanced Hotspot Queries
+
+The base reports answer "what is the shape of this repo or run?" Hotspot queries answer "what should the coordinator do next for this time window?"
+
+A hotspot query can run over Git commits or semantic work events and returns the same report kind:
+
+- `frontier.mergeMetrics.hotspotQueryReport`
+- current and comparison time windows
+- hot regions with current metrics, previous metrics, trend, risk score, and reasons
+- hot edges for co-changing files or correlated semantic regions
+- compact feedback for routing, leases, split-task prompts, refactor candidates, gate candidates, and rising hotspots
+
+Use this report for refill decisions and dashboards. The markdown renderer is a human summary; the JSON feedback fields are the automation contract.
 
 ## CLI
 
@@ -73,6 +88,31 @@ frontier-merge-metrics \
   --report reports/correlated-work.md
 ```
 
+Query the current Git hotspot window against a previous window:
+
+```sh
+frontier-merge-metrics \
+  --repo . \
+  --query-hotspots \
+  --since 2026-06-15T00:00:00.000Z \
+  --until 2026-07-01T00:00:00.000Z \
+  --compare-since 2026-06-01T00:00:00.000Z \
+  --compare-until 2026-06-15T00:00:00.000Z \
+  --out reports/hotspots.json \
+  --report reports/hotspots.md
+```
+
+Query semantic work events from a swarm run:
+
+```sh
+frontier-merge-metrics \
+  --events agent-runs/current/semantic-work.jsonl \
+  --query-hotspots \
+  --last-days 7 \
+  --top-hotspots 25 \
+  --out reports/work-hotspots.json
+```
+
 ## Library API
 
 ```ts
@@ -93,10 +133,35 @@ const report = analyzeRepoShape({
 });
 ```
 
+Query Git-like commit records in memory:
+
+```ts
+import { queryMergeHotspots } from '@shapeshift-labs/frontier-merge-metrics';
+
+const report = queryMergeHotspots(input, {
+  timeRange: {
+    since: '2026-06-15T00:00:00.000Z',
+    until: '2026-07-01T00:00:00.000Z',
+    basis: 'commit-date'
+  },
+  compareTo: {
+    since: '2026-06-01T00:00:00.000Z',
+    until: '2026-06-15T00:00:00.000Z'
+  },
+  includeInactive: true,
+  topHotspots: 50
+});
+
+console.log(report.feedback.risingHotspotKeys);
+```
+
 Analyze semantic merge work directly:
 
 ```ts
-import { analyzeCorrelatedWork } from '@shapeshift-labs/frontier-merge-metrics';
+import {
+  analyzeCorrelatedWork,
+  queryCorrelatedWorkHotspots
+} from '@shapeshift-labs/frontier-merge-metrics';
 
 const report = analyzeCorrelatedWork([
   {
@@ -124,6 +189,13 @@ const report = analyzeCorrelatedWork([
 ]);
 
 console.log(report.feedback.avoidConcurrentRegionKeys);
+
+const hotspots = queryCorrelatedWorkHotspots(report.events, {
+  timeRange: { lastDays: 7, basis: 'completed-at' },
+  topHotspots: 25
+});
+
+console.log(hotspots.feedback.gateCandidateRegionKeys);
 ```
 
 Node Git collector:
@@ -131,16 +203,31 @@ Node Git collector:
 ```ts
 import {
   analyzeCorrelatedWorkEventsFile,
-  analyzeGitRepository
+  analyzeGitRepository,
+  queryGitRepositoryHotspots
 } from '@shapeshift-labs/frontier-merge-metrics/node';
 
 const report = analyzeGitRepository('/path/to/repo', {
   maxCommits: 300,
   maxFileSnapshots: 500,
-  pairWindow: 25
+  pairWindow: 25,
+  since: '2026-06-01T00:00:00.000Z',
+  until: '2026-07-01T00:00:00.000Z'
 });
 
 const liveReport = analyzeCorrelatedWorkEventsFile('agent-runs/current/semantic-work.jsonl');
+
+const gitHotspots = queryGitRepositoryHotspots('/path/to/repo', {
+  timeRange: {
+    since: '2026-06-15T00:00:00.000Z',
+    until: '2026-07-01T00:00:00.000Z'
+  },
+  compareTo: {
+    since: '2026-06-01T00:00:00.000Z',
+    until: '2026-06-15T00:00:00.000Z'
+  },
+  includeInactive: true
+});
 ```
 
 For queue-time scans, keep `maxCommits` and `maxFileSnapshots` small. For scheduled repo-shape reports, increase them and keep the generated JSON evidence.
@@ -155,13 +242,21 @@ For queue-time scans, keep `maxCommits` and `maxFileSnapshots` small. For schedu
 
 `parallelismScore` is a heuristic 0-100 score. Higher means the observed history is more likely to support independent work. It is intentionally conservative: it highlights risks to investigate, not proof that a repo will or will not merge automatically.
 
+## Time Windows
+
+Hotspot query windows are half-open: `since <= event time < until`. That makes adjacent windows safe to compare without double-counting boundary events.
+
+For Git collection, `--since` and `--until` are passed to `git log` before pathspec filters. The collector records both author date and commit date; hotspot queries default to `commit-date` because Git's date filtering is commit-time based. The base repo-shape report still says "sampled commits" because `maxCommits` can truncate a period.
+
+For semantic work events, queries default to `completed-at`, falling back to `startedAt`. Events without timestamps are included only in unbounded queries.
+
 ## Loom And Swarm Integration
 
 Loom and Frontier Swarm can feed this package directly from run logs, queue manifests, changed-path indexes, semantic regions, or Git workspaces:
 
 - before a swarm run, use repo-shape metrics to find hot ownership lanes
 - during a run, append semantic work events with `runId`, `taskId`, `agentId`, `lane`, `changedPaths`, `changedRegions`, and an admission `outcome`
-- on every refill, analyze the event stream and feed `feedback.avoidConcurrentRegionKeys`, `feedback.preferredLeaseKeys`, `feedback.splitTaskRegionKeys`, and `feedback.refactorCandidateRegionKeys` into routing
+- on every refill, query the event stream and feed `feedback.avoidConcurrentRegionKeys`, `feedback.preferredLeaseKeys`, `feedback.splitTaskRegionKeys`, `feedback.refactorCandidateRegionKeys`, `feedback.gateCandidateRegionKeys`, and `feedback.risingHotspotKeys` into routing
 - after a run, use interventions to split central files, scope CSS, shrink fixtures, or move generated outputs out of review
 - attach run, job, lane, and region metadata in your own input records when correlating reports with swarm outcomes
 

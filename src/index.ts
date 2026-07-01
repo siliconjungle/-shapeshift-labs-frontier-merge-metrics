@@ -24,6 +24,7 @@ export interface FrontierMergeMetricCommit {
   readonly hash: string;
   readonly parents?: readonly string[];
   readonly authorDate?: string;
+  readonly commitDate?: string;
   readonly subject?: string;
   readonly files: readonly FrontierMergeMetricFileChange[];
 }
@@ -272,6 +273,142 @@ export interface FrontierMergeMetricCorrelatedWorkReport {
   };
 }
 
+export type FrontierMergeMetricTimeBasis =
+  | 'author-date'
+  | 'commit-date'
+  | 'started-at'
+  | 'completed-at'
+  | 'event-time'
+  | 'observed-at'
+  | 'integration-at';
+
+export type FrontierMergeMetricTimeInput = string | number | Date;
+
+export interface FrontierMergeMetricTimeRange {
+  readonly since?: FrontierMergeMetricTimeInput;
+  readonly until?: FrontierMergeMetricTimeInput;
+  readonly lastMs?: number;
+  readonly lastDays?: number;
+  readonly label?: string;
+  readonly basis?: FrontierMergeMetricTimeBasis;
+}
+
+export interface FrontierMergeMetricResolvedTimeRange {
+  readonly since?: string;
+  readonly until?: string;
+  readonly label: string;
+  readonly basis: FrontierMergeMetricTimeBasis;
+}
+
+export type FrontierMergeMetricHotspotSource = 'git' | 'semantic-work';
+
+export type FrontierMergeMetricTrendDirection =
+  | 'new'
+  | 'spiking'
+  | 'heating'
+  | 'stable'
+  | 'cooling'
+  | 'inactive';
+
+export interface FrontierMergeMetricHotspotQueryOptions
+  extends FrontierMergeMetricOptions,
+    FrontierMergeMetricCorrelatedWorkOptions {
+  readonly timeRange?: FrontierMergeMetricTimeRange;
+  readonly compareTo?: FrontierMergeMetricTimeRange;
+  readonly timeBasis?: FrontierMergeMetricTimeBasis;
+  readonly topHotspots?: number;
+  readonly topEdges?: number;
+  readonly includeInactive?: boolean;
+  readonly minRiskScore?: number;
+  readonly pathPrefix?: string | readonly string[];
+  readonly kinds?: readonly FrontierMergeMetricPathKind[];
+  readonly regionKind?: FrontierMergeMetricWorkRegionKind | readonly FrontierMergeMetricWorkRegionKind[];
+}
+
+export interface FrontierMergeMetricHotspotQueryMetrics {
+  readonly touches: number;
+  readonly commits: number;
+  readonly tasks: number;
+  readonly agents: number;
+  readonly runs: number;
+  readonly additions: number;
+  readonly deletions: number;
+  readonly failures: number;
+  readonly conflictRate: number;
+  readonly staleRate: number;
+  readonly gateFailureRate: number;
+  readonly humanNeededRate: number;
+  readonly failureRate: number;
+  readonly resolutionTouches: number;
+  readonly cochangeDegree: number;
+  readonly pressureScore: number;
+}
+
+export interface FrontierMergeMetricHotspotTrend {
+  readonly direction: FrontierMergeMetricTrendDirection;
+  readonly deltaTouches: number;
+  readonly ratio: number;
+}
+
+export interface FrontierMergeMetricHotspotQueryRegion {
+  readonly key: string;
+  readonly source: FrontierMergeMetricHotspotSource;
+  readonly label: string;
+  readonly kind: 'file' | FrontierMergeMetricWorkRegionKind;
+  readonly file?: string;
+  readonly path?: string;
+  readonly symbol?: string;
+  readonly kinds: readonly FrontierMergeMetricPathKind[];
+  readonly riskTags: readonly string[];
+  readonly current: FrontierMergeMetricHotspotQueryMetrics;
+  readonly previous?: FrontierMergeMetricHotspotQueryMetrics;
+  readonly trend: FrontierMergeMetricHotspotTrend;
+  readonly riskScore: number;
+  readonly reasons: readonly string[];
+}
+
+export interface FrontierMergeMetricHotspotQueryEdge {
+  readonly leftKey: string;
+  readonly rightKey: string;
+  readonly leftLabel: string;
+  readonly rightLabel: string;
+  readonly source: FrontierMergeMetricHotspotSource;
+  readonly currentTouches: number;
+  readonly previousTouches: number;
+  readonly trend: FrontierMergeMetricHotspotTrend;
+  readonly riskScore: number;
+}
+
+export interface FrontierMergeMetricHotspotQueryReport {
+  readonly kind: 'frontier.mergeMetrics.hotspotQueryReport';
+  readonly version: 1;
+  readonly generatedAt: string;
+  readonly source: FrontierMergeMetricHotspotSource;
+  readonly repository?: string;
+  readonly head?: string;
+  readonly timeRange: FrontierMergeMetricResolvedTimeRange;
+  readonly compareTo?: FrontierMergeMetricResolvedTimeRange;
+  readonly regions: readonly FrontierMergeMetricHotspotQueryRegion[];
+  readonly edges: readonly FrontierMergeMetricHotspotQueryEdge[];
+  readonly suggestions: readonly FrontierMergeMetricWorkSuggestion[];
+  readonly feedback: {
+    readonly avoidConcurrentRegionKeys: readonly string[];
+    readonly preferredLeaseKeys: readonly string[];
+    readonly splitTaskRegionKeys: readonly string[];
+    readonly refactorCandidateRegionKeys: readonly string[];
+    readonly gateCandidateRegionKeys: readonly string[];
+    readonly risingHotspotKeys: readonly string[];
+  };
+  readonly summary: {
+    readonly currentEventCount: number;
+    readonly previousEventCount: number;
+    readonly regionCount: number;
+    readonly edgeCount: number;
+    readonly risingRegionCount: number;
+    readonly highRiskRegionCount: number;
+  };
+}
+
 export interface FrontierMergeMetricReport {
   readonly kind: 'frontier.mergeMetrics.repoShapeReport';
   readonly version: 1;
@@ -466,6 +603,185 @@ export function analyzeCorrelatedWork(
   };
 }
 
+export function resolveMergeMetricTimeRange(
+  range: FrontierMergeMetricTimeRange | undefined,
+  options: {
+    readonly generatedAt?: string;
+    readonly defaultBasis?: FrontierMergeMetricTimeBasis;
+  } = {}
+): FrontierMergeMetricResolvedTimeRange {
+  const basis = range?.basis ?? options.defaultBasis ?? 'event-time';
+  const generatedAtMs = options.generatedAt ? parseTimeInput(options.generatedAt, 'generatedAt') : Date.now();
+  let sinceMs = range?.since === undefined ? undefined : parseTimeInput(range.since, 'timeRange.since');
+  let untilMs = range?.until === undefined ? undefined : parseTimeInput(range.until, 'timeRange.until');
+  if (range?.lastDays !== undefined) {
+    if (range.lastDays <= 0) throw new Error('timeRange.lastDays must be positive');
+    const lastMs = range.lastDays * 24 * 60 * 60 * 1000;
+    untilMs ??= generatedAtMs;
+    sinceMs = untilMs - lastMs;
+  } else if (range?.lastMs !== undefined) {
+    if (range.lastMs <= 0) throw new Error('timeRange.lastMs must be positive');
+    untilMs ??= generatedAtMs;
+    sinceMs = untilMs - range.lastMs;
+  }
+  if (sinceMs !== undefined && untilMs !== undefined && sinceMs >= untilMs) {
+    throw new Error('timeRange.since must be before timeRange.until');
+  }
+  return {
+    ...(sinceMs !== undefined ? { since: new Date(sinceMs).toISOString() } : {}),
+    ...(untilMs !== undefined ? { until: new Date(untilMs).toISOString() } : {}),
+    label: range?.label ?? labelForTimeRange(sinceMs, untilMs),
+    basis
+  };
+}
+
+export function filterMergeMetricCommitsByTimeRange(
+  commits: readonly FrontierMergeMetricCommit[],
+  range: FrontierMergeMetricTimeRange | FrontierMergeMetricResolvedTimeRange | undefined
+): FrontierMergeMetricCommit[] {
+  const resolved = isResolvedTimeRange(range)
+    ? range
+    : resolveMergeMetricTimeRange(range, { defaultBasis: 'commit-date' });
+  return commits.filter((commit) => isTimeWithinRange(timeForCommit(commit, resolved.basis), resolved));
+}
+
+export function filterMergeMetricWorkEventsByTimeRange(
+  events: readonly FrontierMergeMetricWorkEvent[],
+  range: FrontierMergeMetricTimeRange | FrontierMergeMetricResolvedTimeRange | undefined
+): FrontierMergeMetricWorkEvent[] {
+  const resolved = isResolvedTimeRange(range)
+    ? range
+    : resolveMergeMetricTimeRange(range, { defaultBasis: 'completed-at' });
+  return events.filter((event) => isTimeWithinRange(timeForWorkEvent(event, resolved.basis), resolved));
+}
+
+export function queryMergeHotspots(
+  input: FrontierMergeMetricInput,
+  options: FrontierMergeMetricHotspotQueryOptions = {}
+): FrontierMergeMetricHotspotQueryReport {
+  const generatedAt = options.generatedAt ?? new Date().toISOString();
+  const timeRange = resolveMergeMetricTimeRange(options.timeRange, {
+    generatedAt,
+    defaultBasis: options.timeBasis ?? 'commit-date'
+  });
+  const compareTo = options.compareTo
+    ? resolveMergeMetricTimeRange(options.compareTo, {
+        generatedAt,
+        defaultBasis: options.compareTo.basis ?? options.timeBasis ?? 'commit-date'
+      })
+    : undefined;
+  const currentInput = filterRepoInputByTimeRange(input, timeRange);
+  const previousInput = compareTo ? filterRepoInputByTimeRange(input, compareTo) : undefined;
+  const currentReport = analyzeRepoShape(currentInput, {
+    ...options,
+    generatedAt,
+    topFiles: options.topHotspots ?? options.topFiles ?? 50,
+    topCochanges: options.topEdges ?? options.topCochanges ?? 50
+  });
+  const previousReport = previousInput
+    ? analyzeRepoShape(previousInput, {
+        ...options,
+        generatedAt,
+        topFiles: options.topHotspots ?? options.topFiles ?? 50,
+        topCochanges: options.topEdges ?? options.topCochanges ?? 50
+      })
+    : undefined;
+  const previousByKey = new Map((previousReport?.hotspots ?? []).map((hotspot) => [`file:${hotspot.path}`, gitMetricsForHotspot(hotspot, previousReport!)]));
+  const currentKeys = new Set<string>();
+  const regions = currentReport.hotspots.map((hotspot) => {
+    const key = `file:${hotspot.path}`;
+    currentKeys.add(key);
+    return createGitHotspotRegion(hotspot, currentReport, previousByKey.get(key));
+  });
+  if (options.includeInactive && previousReport) {
+    for (const hotspot of previousReport.hotspots) {
+      const key = `file:${hotspot.path}`;
+      if (currentKeys.has(key)) continue;
+      regions.push(createGitHotspotRegion(createEmptyHotspot(hotspot.path), currentReport, previousByKey.get(key)));
+    }
+  }
+  const filteredRegions = filterHotspotRegions(regions, options)
+    .sort((left, right) => right.riskScore - left.riskScore || left.key.localeCompare(right.key))
+    .slice(0, positiveInteger(options.topHotspots, positiveInteger(options.topFiles, 50)));
+  const edges = createGitHotspotEdges(currentReport, previousReport, options);
+  return createHotspotQueryReport({
+    source: 'git',
+    repository: currentReport.repository,
+    head: currentReport.head,
+    generatedAt,
+    timeRange,
+    compareTo,
+    regions: filteredRegions,
+    edges,
+    suggestions: gitSuggestionsForHotspotRegions(filteredRegions),
+    currentEventCount: currentInput.commits.length,
+    previousEventCount: previousInput?.commits.length ?? 0
+  });
+}
+
+export function queryCorrelatedWorkHotspots(
+  input: readonly FrontierMergeMetricWorkEvent[] | { readonly events: readonly FrontierMergeMetricWorkEvent[] },
+  options: FrontierMergeMetricHotspotQueryOptions = {}
+): FrontierMergeMetricHotspotQueryReport {
+  const rawEvents = Array.isArray(input)
+    ? input
+    : (input as { readonly events: readonly FrontierMergeMetricWorkEvent[] }).events;
+  const generatedAt = options.generatedAt ?? new Date().toISOString();
+  const timeRange = resolveMergeMetricTimeRange(options.timeRange, {
+    generatedAt,
+    defaultBasis: options.timeBasis ?? 'completed-at'
+  });
+  const compareTo = options.compareTo
+    ? resolveMergeMetricTimeRange(options.compareTo, {
+        generatedAt,
+        defaultBasis: options.compareTo.basis ?? options.timeBasis ?? 'completed-at'
+      })
+    : undefined;
+  const currentEvents = filterMergeMetricWorkEventsByTimeRange(rawEvents, timeRange);
+  const previousEvents = compareTo ? filterMergeMetricWorkEventsByTimeRange(rawEvents, compareTo) : undefined;
+  const currentReport = analyzeCorrelatedWork(currentEvents, {
+    ...options,
+    generatedAt,
+    topRegions: options.topHotspots ?? options.topRegions ?? 50,
+    topPairs: options.topEdges ?? options.topPairs ?? 50
+  });
+  const previousReport = previousEvents
+    ? analyzeCorrelatedWork(previousEvents, {
+        ...options,
+        generatedAt,
+        topRegions: options.topHotspots ?? options.topRegions ?? 50,
+        topPairs: options.topEdges ?? options.topPairs ?? 50
+      })
+    : undefined;
+  const previousByKey = new Map((previousReport?.regions ?? []).map((region) => [region.key, semanticMetricsForRegion(region, previousReport!)]));
+  const currentKeys = new Set<string>();
+  const regions = currentReport.regions.map((region) => {
+    currentKeys.add(region.key);
+    return createSemanticHotspotRegion(region, currentReport, previousByKey.get(region.key));
+  });
+  if (options.includeInactive && previousReport) {
+    for (const region of previousReport.regions) {
+      if (currentKeys.has(region.key)) continue;
+      regions.push(createSemanticHotspotRegion(createInactiveCorrelatedRegion(region), currentReport, previousByKey.get(region.key)));
+    }
+  }
+  const filteredRegions = filterHotspotRegions(regions, options)
+    .sort((left, right) => right.riskScore - left.riskScore || left.key.localeCompare(right.key))
+    .slice(0, positiveInteger(options.topHotspots, positiveInteger(options.topRegions, 50)));
+  const edges = createSemanticHotspotEdges(currentReport, previousReport, options);
+  return createHotspotQueryReport({
+    source: 'semantic-work',
+    generatedAt,
+    timeRange,
+    compareTo,
+    regions: filteredRegions,
+    edges,
+    suggestions: currentReport.suggestions,
+    currentEventCount: currentEvents.length,
+    previousEventCount: previousEvents?.length ?? 0
+  });
+}
+
 export function renderRepoShapeMarkdown(report: FrontierMergeMetricReport | FrontierMergeMetricCorpusReport): string {
   return report.kind === 'frontier.mergeMetrics.corpusReport'
     ? renderCorpusMarkdown(report)
@@ -498,6 +814,49 @@ export function renderCorrelatedWorkMarkdown(report: FrontierMergeMetricCorrelat
     ...(report.suggestions.length
       ? report.suggestions.map((suggestion) => `- **${suggestion.title}** (${suggestion.severity}, ${suggestion.action}): ${suggestion.reason}`)
       : ['- No correlated-work suggestion was triggered by this sample.'])
+  ].join('\n');
+}
+
+export function renderHotspotQueryMarkdown(report: FrontierMergeMetricHotspotQueryReport): string {
+  return [
+    '# Merge Hotspot Query',
+    '',
+    `- source: ${report.source}`,
+    ...(report.repository ? [`- repository: ${report.repository}`] : []),
+    `- current window: ${report.timeRange.label}`,
+    ...(report.compareTo ? [`- compare window: ${report.compareTo.label}`] : []),
+    `- basis: ${report.timeRange.basis}`,
+    `- regions: ${report.summary.regionCount}`,
+    `- rising regions: ${report.summary.risingRegionCount}`,
+    `- high-risk regions: ${report.summary.highRiskRegionCount}`,
+    '',
+    '## Hot Regions',
+    '',
+    '| Region | Source | Touches | Trend | Risk | Reasons |',
+    '| --- | --- | ---: | --- | ---: | --- |',
+    ...report.regions.slice(0, 20).map((region) => `| \`${region.label}\` | ${region.source} | ${region.current.touches} | ${region.trend.direction} | ${region.riskScore.toFixed(2)} | ${region.reasons.join(', ') || 'observed activity'} |`),
+    '',
+    '## Hot Edges',
+    '',
+    '| Left | Right | Touches | Trend | Risk |',
+    '| --- | --- | ---: | --- | ---: |',
+    ...(report.edges.length
+      ? report.edges.slice(0, 15).map((edge) => `| \`${edge.leftLabel}\` | \`${edge.rightLabel}\` | ${edge.currentTouches} | ${edge.trend.direction} | ${edge.riskScore.toFixed(2)} |`)
+      : ['| No correlated edge passed the query filters. |  | 0 | stable | 0.00 |']),
+    '',
+    '## Feedback',
+    '',
+    `- avoid concurrent regions: ${report.feedback.avoidConcurrentRegionKeys.length}`,
+    `- preferred leases: ${report.feedback.preferredLeaseKeys.length}`,
+    `- split-task candidates: ${report.feedback.splitTaskRegionKeys.length}`,
+    `- refactor candidates: ${report.feedback.refactorCandidateRegionKeys.length}`,
+    `- gate candidates: ${report.feedback.gateCandidateRegionKeys.length}`,
+    '',
+    '## Suggestions',
+    '',
+    ...(report.suggestions.length
+      ? report.suggestions.map((suggestion) => `- **${suggestion.title}** (${suggestion.severity}, ${suggestion.action}): ${suggestion.reason}`)
+      : ['- No query suggestion was triggered by this sample.'])
   ].join('\n');
 }
 
@@ -945,6 +1304,528 @@ function severityRank(severity: FrontierMergeMetricWorkSuggestion['severity']): 
   if (severity === 'high') return 3;
   if (severity === 'medium') return 2;
   return 1;
+}
+
+function parseTimeInput(value: FrontierMergeMetricTimeInput, field: string): number {
+  const time = value instanceof Date ? value.getTime() : typeof value === 'number' ? value : Date.parse(value);
+  if (!Number.isFinite(time)) throw new Error(`${field} must be a valid date/time`);
+  return time;
+}
+
+function isResolvedTimeRange(
+  range: FrontierMergeMetricTimeRange | FrontierMergeMetricResolvedTimeRange | undefined
+): range is FrontierMergeMetricResolvedTimeRange {
+  return Boolean(range && typeof (range as FrontierMergeMetricResolvedTimeRange).basis === 'string' && typeof (range as FrontierMergeMetricResolvedTimeRange).label === 'string');
+}
+
+function labelForTimeRange(sinceMs: number | undefined, untilMs: number | undefined): string {
+  if (sinceMs !== undefined && untilMs !== undefined) return `${new Date(sinceMs).toISOString()}..${new Date(untilMs).toISOString()}`;
+  if (sinceMs !== undefined) return `since ${new Date(sinceMs).toISOString()}`;
+  if (untilMs !== undefined) return `until ${new Date(untilMs).toISOString()}`;
+  return 'all time';
+}
+
+function isTimeWithinRange(value: FrontierMergeMetricTimeInput | undefined, range: FrontierMergeMetricResolvedTimeRange): boolean {
+  if (!range.since && !range.until) return true;
+  if (value === undefined) return false;
+  const time = parseTimeInput(value, 'event time');
+  if (range.since && time < Date.parse(range.since)) return false;
+  if (range.until && time >= Date.parse(range.until)) return false;
+  return true;
+}
+
+function timeForCommit(
+  commit: FrontierMergeMetricCommit,
+  basis: FrontierMergeMetricTimeBasis
+): FrontierMergeMetricTimeInput | undefined {
+  if (basis === 'author-date') return commit.authorDate ?? commit.commitDate;
+  return commit.commitDate ?? commit.authorDate;
+}
+
+function timeForWorkEvent(
+  event: FrontierMergeMetricWorkEvent,
+  basis: FrontierMergeMetricTimeBasis
+): FrontierMergeMetricTimeInput | undefined {
+  if (basis === 'started-at') return event.startedAt;
+  if (basis === 'completed-at' || basis === 'event-time' || basis === 'observed-at' || basis === 'integration-at') {
+    return event.completedAt ?? event.startedAt;
+  }
+  return event.completedAt ?? event.startedAt;
+}
+
+function filterRepoInputByTimeRange(
+  input: FrontierMergeMetricInput,
+  range: FrontierMergeMetricResolvedTimeRange
+): FrontierMergeMetricInput {
+  return {
+    ...input,
+    commits: filterMergeMetricCommitsByTimeRange(input.commits, range),
+    resolutionEvents: (input.resolutionEvents ?? []).filter((event) => isTimeWithinRange(event.authorDate, range))
+  };
+}
+
+function createHotspotQueryReport(input: {
+  source: FrontierMergeMetricHotspotSource;
+  repository?: string;
+  head?: string;
+  generatedAt: string;
+  timeRange: FrontierMergeMetricResolvedTimeRange;
+  compareTo?: FrontierMergeMetricResolvedTimeRange;
+  regions: readonly FrontierMergeMetricHotspotQueryRegion[];
+  edges: readonly FrontierMergeMetricHotspotQueryEdge[];
+  suggestions: readonly FrontierMergeMetricWorkSuggestion[];
+  currentEventCount: number;
+  previousEventCount: number;
+}): FrontierMergeMetricHotspotQueryReport {
+  const suggestions = dedupeSuggestions(input.suggestions);
+  const risingHotspotKeys = uniqueSorted(input.regions
+    .filter((region) => region.trend.direction === 'new' || region.trend.direction === 'spiking' || region.trend.direction === 'heating')
+    .map((region) => region.key));
+  const feedback = {
+    avoidConcurrentRegionKeys: uniqueSorted([
+      ...suggestions
+        .filter((suggestion) => suggestion.action === 'lease' || suggestion.action === 'route')
+        .flatMap((suggestion) => suggestion.regionKeys),
+      ...input.regions
+        .filter((region) => region.riskScore >= 12 || region.current.conflictRate >= 0.2 || region.current.humanNeededRate >= 0.2)
+        .map((region) => region.key)
+    ]),
+    preferredLeaseKeys: uniqueSorted([
+      ...suggestions.flatMap((suggestion) => suggestion.leaseKeys ?? []),
+      ...input.regions
+        .filter((region) => region.riskScore >= 12 || region.trend.direction === 'spiking')
+        .map((region) => region.key)
+    ]),
+    splitTaskRegionKeys: uniqueSorted([
+      ...suggestions
+        .filter((suggestion) => suggestion.action === 'split-task')
+        .flatMap((suggestion) => suggestion.regionKeys),
+      ...input.regions
+        .filter((region) => region.current.agents >= 2 && region.current.touches >= 3)
+        .map((region) => region.key)
+    ]),
+    refactorCandidateRegionKeys: uniqueSorted(suggestions
+      .filter((suggestion) => suggestion.action === 'refactor')
+      .flatMap((suggestion) => suggestion.regionKeys)),
+    gateCandidateRegionKeys: uniqueSorted([
+      ...suggestions
+        .filter((suggestion) => suggestion.action === 'gate')
+        .flatMap((suggestion) => suggestion.regionKeys),
+      ...input.regions
+        .filter((region) => region.current.gateFailureRate >= 0.2 || region.current.resolutionTouches > 0)
+        .map((region) => region.key)
+    ]),
+    risingHotspotKeys
+  };
+  return {
+    kind: 'frontier.mergeMetrics.hotspotQueryReport',
+    version: 1,
+    generatedAt: input.generatedAt,
+    source: input.source,
+    repository: input.repository,
+    head: input.head,
+    timeRange: input.timeRange,
+    compareTo: input.compareTo,
+    regions: input.regions,
+    edges: input.edges,
+    suggestions,
+    feedback,
+    summary: {
+      currentEventCount: input.currentEventCount,
+      previousEventCount: input.previousEventCount,
+      regionCount: input.regions.length,
+      edgeCount: input.edges.length,
+      risingRegionCount: risingHotspotKeys.length,
+      highRiskRegionCount: input.regions.filter((region) => region.riskScore >= 12).length
+    }
+  };
+}
+
+function createGitHotspotRegion(
+  hotspot: FrontierMergeMetricHotspot,
+  report: FrontierMergeMetricReport,
+  previous: FrontierMergeMetricHotspotQueryMetrics | undefined
+): FrontierMergeMetricHotspotQueryRegion {
+  const current = gitMetricsForHotspot(hotspot, report);
+  const trend = trendForMetrics(current, previous);
+  const riskScore = hotspotRiskScore(current, previous, hotspot.riskTags, trend);
+  return {
+    key: `file:${hotspot.path}`,
+    source: 'git',
+    label: hotspot.path,
+    kind: 'file',
+    file: hotspot.path,
+    path: hotspot.path,
+    kinds: hotspot.kinds,
+    riskTags: hotspot.riskTags,
+    current,
+    previous,
+    trend,
+    riskScore,
+    reasons: hotspotReasons(current, previous, hotspot.riskTags, trend)
+  };
+}
+
+function gitMetricsForHotspot(
+  hotspot: FrontierMergeMetricHotspot,
+  report: FrontierMergeMetricReport
+): FrontierMergeMetricHotspotQueryMetrics {
+  const conflictTouches = report.conflictPairs.filter((pair) => pair.sharedPaths.includes(hotspot.path)).length;
+  const resolutionTouches = report.resolutionEvents.filter((event) => event.paths.includes(hotspot.path)).length;
+  const cochangeDegree = report.cochangeEdges.filter((edge) => edge.left === hotspot.path || edge.right === hotspot.path).length;
+  const failures = conflictTouches + resolutionTouches;
+  const pressureScore = Number((
+    hotspot.touches +
+    hotspot.commits * 1.2 +
+    hotspot.riskTags.length * 1.5 +
+    conflictTouches * 2 +
+    resolutionTouches * 2.5 +
+    cochangeDegree * 0.75
+  ).toFixed(2));
+  return {
+    touches: hotspot.touches,
+    commits: hotspot.commits,
+    tasks: 0,
+    agents: 0,
+    runs: 0,
+    additions: hotspot.additions,
+    deletions: hotspot.deletions,
+    failures,
+    conflictRate: ratio(conflictTouches, report.evidence.conflictPairCount),
+    staleRate: 0,
+    gateFailureRate: 0,
+    humanNeededRate: 0,
+    failureRate: ratio(failures, Math.max(1, hotspot.touches)),
+    resolutionTouches,
+    cochangeDegree,
+    pressureScore
+  };
+}
+
+function createEmptyHotspot(path: string): FrontierMergeMetricHotspot {
+  const kinds = classifyPath(path);
+  return {
+    path,
+    touches: 0,
+    commits: 0,
+    additions: 0,
+    deletions: 0,
+    kinds,
+    riskTags: riskTagsForPath(path, kinds)
+  };
+}
+
+function createSemanticHotspotRegion(
+  region: FrontierMergeMetricCorrelatedRegion,
+  report: FrontierMergeMetricCorrelatedWorkReport,
+  previous: FrontierMergeMetricHotspotQueryMetrics | undefined
+): FrontierMergeMetricHotspotQueryRegion {
+  const current = semanticMetricsForRegion(region, report);
+  const trend = trendForMetrics(current, previous);
+  const pathKinds = region.file ? classifyPath(region.file) : [];
+  const riskTags = region.file ? riskTagsForPath(region.file, pathKinds) : [];
+  const riskScore = hotspotRiskScore(current, previous, riskTags, trend);
+  return {
+    key: region.key,
+    source: 'semantic-work',
+    label: region.label,
+    kind: region.kind,
+    file: region.file,
+    path: region.file,
+    symbol: region.symbol,
+    kinds: pathKinds,
+    riskTags,
+    current,
+    previous,
+    trend,
+    riskScore,
+    reasons: hotspotReasons(current, previous, riskTags, trend)
+  };
+}
+
+function semanticMetricsForRegion(
+  region: FrontierMergeMetricCorrelatedRegion,
+  report: FrontierMergeMetricCorrelatedWorkReport
+): FrontierMergeMetricHotspotQueryMetrics {
+  const cochangeDegree = report.pairs.filter((pair) => pair.leftKey === region.key || pair.rightKey === region.key).length;
+  const failures = region.outcomeCounts.conflict +
+    region.outcomeCounts.stale +
+    region.outcomeCounts['gate-failed'] +
+    region.outcomeCounts['human-needed'] +
+    region.outcomeCounts.rejected;
+  return {
+    touches: region.touches,
+    commits: 0,
+    tasks: region.taskCount,
+    agents: region.agentCount,
+    runs: region.runCount,
+    additions: 0,
+    deletions: 0,
+    failures,
+    conflictRate: region.conflictRate,
+    staleRate: region.staleRate,
+    gateFailureRate: region.gateFailureRate,
+    humanNeededRate: region.humanNeededRate,
+    failureRate: region.failureRate,
+    resolutionTouches: 0,
+    cochangeDegree,
+    pressureScore: region.pressureScore
+  };
+}
+
+function createInactiveCorrelatedRegion(region: FrontierMergeMetricCorrelatedRegion): FrontierMergeMetricCorrelatedRegion {
+  return {
+    ...region,
+    touches: 0,
+    taskCount: 0,
+    agentCount: 0,
+    runCount: 0,
+    outcomeCounts: emptyWorkOutcomeCounts(),
+    pressureScore: 0,
+    failureRate: 0,
+    conflictRate: 0,
+    staleRate: 0,
+    gateFailureRate: 0,
+    humanNeededRate: 0
+  };
+}
+
+function trendForMetrics(
+  current: FrontierMergeMetricHotspotQueryMetrics,
+  previous: FrontierMergeMetricHotspotQueryMetrics | undefined
+): FrontierMergeMetricHotspotTrend {
+  const currentTouches = current.touches;
+  const previousTouches = previous?.touches ?? 0;
+  if (currentTouches === 0 && previousTouches > 0) {
+    return { direction: 'inactive', deltaTouches: -previousTouches, ratio: 0 };
+  }
+  if (currentTouches > 0 && previousTouches === 0) {
+    return { direction: 'new', deltaTouches: currentTouches, ratio: 0 };
+  }
+  const deltaTouches = currentTouches - previousTouches;
+  const touchRatio = previousTouches > 0 ? currentTouches / previousTouches : 0;
+  const ratioValue = Number(touchRatio.toFixed(4));
+  if (touchRatio >= 2 && deltaTouches >= 2) return { direction: 'spiking', deltaTouches, ratio: ratioValue };
+  if (touchRatio > 1.15 || current.pressureScore > (previous?.pressureScore ?? 0) + 2) {
+    return { direction: 'heating', deltaTouches, ratio: ratioValue };
+  }
+  if (touchRatio < 0.75 && deltaTouches < 0) return { direction: 'cooling', deltaTouches, ratio: ratioValue };
+  return { direction: 'stable', deltaTouches, ratio: ratioValue };
+}
+
+function hotspotRiskScore(
+  current: FrontierMergeMetricHotspotQueryMetrics,
+  previous: FrontierMergeMetricHotspotQueryMetrics | undefined,
+  riskTags: readonly string[],
+  trend: FrontierMergeMetricHotspotTrend
+): number {
+  const trendBonus = trend.direction === 'spiking' ? 4 : trend.direction === 'new' || trend.direction === 'heating' ? 2 : 0;
+  const tagBonus = riskTags.reduce((total, tag) => total + (tag === 'central' || tag === 'global-css' ? 2 : 1), 0);
+  const previousPressure = previous?.pressureScore ?? 0;
+  const pressureDelta = Math.max(0, current.pressureScore - previousPressure);
+  const score = current.pressureScore +
+    current.failureRate * 8 +
+    current.conflictRate * 4 +
+    current.gateFailureRate * 3 +
+    current.humanNeededRate * 3 +
+    current.cochangeDegree * 0.5 +
+    tagBonus +
+    trendBonus +
+    pressureDelta * 0.25;
+  return Number(score.toFixed(2));
+}
+
+function hotspotReasons(
+  current: FrontierMergeMetricHotspotQueryMetrics,
+  previous: FrontierMergeMetricHotspotQueryMetrics | undefined,
+  riskTags: readonly string[],
+  trend: FrontierMergeMetricHotspotTrend
+): string[] {
+  const reasons: string[] = [];
+  if (trend.direction === 'new') reasons.push('new in window');
+  if (trend.direction === 'spiking' || trend.direction === 'heating') reasons.push(`trend ${trend.direction}`);
+  if (current.failureRate >= 0.25) reasons.push(`failure ${(current.failureRate * 100).toFixed(1)}%`);
+  if (current.conflictRate >= 0.1) reasons.push('conflict pressure');
+  if (current.gateFailureRate >= 0.2) reasons.push('gate pressure');
+  if (current.resolutionTouches > 0) reasons.push('observed merge resolution');
+  if (current.cochangeDegree >= 2) reasons.push('high co-change degree');
+  for (const tag of riskTags) reasons.push(tag);
+  if (previous && current.touches > previous.touches) reasons.push(`+${current.touches - previous.touches} touches`);
+  return uniqueSorted(reasons);
+}
+
+function filterHotspotRegions(
+  regions: readonly FrontierMergeMetricHotspotQueryRegion[],
+  options: FrontierMergeMetricHotspotQueryOptions
+): FrontierMergeMetricHotspotQueryRegion[] {
+  const prefixes = options.pathPrefix === undefined
+    ? undefined
+    : typeof options.pathPrefix === 'string'
+      ? [normalizePath(options.pathPrefix)]
+      : options.pathPrefix.map(normalizePath);
+  const regionKinds = options.regionKind === undefined
+    ? undefined
+    : Array.isArray(options.regionKind)
+      ? new Set(options.regionKind)
+      : new Set([options.regionKind]);
+  return regions.filter((region) => {
+    if (options.minRiskScore !== undefined && region.riskScore < options.minRiskScore) return false;
+    if (prefixes?.length && !prefixes.some((prefix) => (region.path ?? region.file ?? '').startsWith(prefix))) return false;
+    if (options.kinds?.length && !options.kinds.some((kind) => region.kinds.includes(kind))) return false;
+    if (regionKinds && !regionKinds.has(region.kind as FrontierMergeMetricWorkRegionKind)) return false;
+    return true;
+  });
+}
+
+function createGitHotspotEdges(
+  current: FrontierMergeMetricReport,
+  previous: FrontierMergeMetricReport | undefined,
+  options: FrontierMergeMetricHotspotQueryOptions
+): FrontierMergeMetricHotspotQueryEdge[] {
+  const previousByKey = new Map((previous?.cochangeEdges ?? []).map((edge) => [`${edge.left}\0${edge.right}`, edge]));
+  return current.cochangeEdges
+    .map((edge) => {
+      const previousEdge = previousByKey.get(`${edge.left}\0${edge.right}`);
+      const trend = edgeTrend(edge.commits, previousEdge?.commits ?? 0);
+      return {
+        leftKey: `file:${edge.left}`,
+        rightKey: `file:${edge.right}`,
+        leftLabel: edge.left,
+        rightLabel: edge.right,
+        source: 'git' as const,
+        currentTouches: edge.commits,
+        previousTouches: previousEdge?.commits ?? 0,
+        trend,
+        riskScore: Number((edge.score + (trend.direction === 'spiking' ? 3 : trend.direction === 'heating' ? 1.5 : 0)).toFixed(2))
+      };
+    })
+    .sort((left, right) => right.riskScore - left.riskScore || left.leftKey.localeCompare(right.leftKey))
+    .slice(0, positiveInteger(options.topEdges, positiveInteger(options.topCochanges, 50)));
+}
+
+function createSemanticHotspotEdges(
+  current: FrontierMergeMetricCorrelatedWorkReport,
+  previous: FrontierMergeMetricCorrelatedWorkReport | undefined,
+  options: FrontierMergeMetricHotspotQueryOptions
+): FrontierMergeMetricHotspotQueryEdge[] {
+  const previousByKey = new Map((previous?.pairs ?? []).map((pair) => [pairKey(pair.leftKey, pair.rightKey), pair]));
+  return current.pairs
+    .map((pair) => {
+      const previousPair = previousByKey.get(pairKey(pair.leftKey, pair.rightKey));
+      const trend = edgeTrend(pair.touches, previousPair?.touches ?? 0);
+      return {
+        leftKey: pair.leftKey,
+        rightKey: pair.rightKey,
+        leftLabel: pair.leftLabel,
+        rightLabel: pair.rightLabel,
+        source: 'semantic-work' as const,
+        currentTouches: pair.touches,
+        previousTouches: previousPair?.touches ?? 0,
+        trend,
+        riskScore: Number((pair.pressureScore + (trend.direction === 'spiking' ? 3 : trend.direction === 'heating' ? 1.5 : 0)).toFixed(2))
+      };
+    })
+    .sort((left, right) => right.riskScore - left.riskScore || left.leftKey.localeCompare(right.leftKey))
+    .slice(0, positiveInteger(options.topEdges, positiveInteger(options.topPairs, 50)));
+}
+
+function edgeTrend(currentTouches: number, previousTouches: number): FrontierMergeMetricHotspotTrend {
+  return trendForMetrics(
+    emptyHotspotMetrics(currentTouches),
+    previousTouches > 0 ? emptyHotspotMetrics(previousTouches) : undefined
+  );
+}
+
+function emptyHotspotMetrics(touches: number): FrontierMergeMetricHotspotQueryMetrics {
+  return {
+    touches,
+    commits: 0,
+    tasks: 0,
+    agents: 0,
+    runs: 0,
+    additions: 0,
+    deletions: 0,
+    failures: 0,
+    conflictRate: 0,
+    staleRate: 0,
+    gateFailureRate: 0,
+    humanNeededRate: 0,
+    failureRate: 0,
+    resolutionTouches: 0,
+    cochangeDegree: 0,
+    pressureScore: touches
+  };
+}
+
+function pairKey(left: string, right: string): string {
+  return left < right ? `${left}\0${right}` : `${right}\0${left}`;
+}
+
+function gitSuggestionsForHotspotRegions(
+  regions: readonly FrontierMergeMetricHotspotQueryRegion[]
+): FrontierMergeMetricWorkSuggestion[] {
+  const suggestions: FrontierMergeMetricWorkSuggestion[] = [];
+  for (const region of regions) {
+    if (region.current.touches >= 3 || region.trend.direction === 'spiking') {
+      suggestions.push({
+        id: `split:${region.key}`,
+        title: 'Split hot file surface',
+        reason: `${region.label} is receiving repeated changes in the selected window.`,
+        action: 'split-task',
+        severity: region.riskScore >= 14 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        taskHint: 'Create narrower ownership regions or task prompts before assigning parallel work.'
+      });
+    }
+    if (region.riskTags.includes('central')) {
+      suggestions.push({
+        id: `refactor:central:${region.key}`,
+        title: 'Generate or shard central file',
+        reason: `${region.label} is a central file under merge pressure.`,
+        action: 'refactor',
+        severity: region.riskScore >= 14 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        taskHint: 'Move declarations into owned files and generate the central registry or route table.'
+      });
+    }
+    if (region.riskTags.includes('global-css')) {
+      suggestions.push({
+        id: `refactor:style:${region.key}`,
+        title: 'Scope global style surface',
+        reason: `${region.label} is a global style surface with collision risk.`,
+        action: 'refactor',
+        severity: region.riskScore >= 14 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        taskHint: 'Prefer module, component, token, or layer-scoped style ownership.'
+      });
+    }
+    if (region.current.resolutionTouches > 0 || region.current.conflictRate >= 0.1) {
+      suggestions.push({
+        id: `lease:${region.key}`,
+        title: 'Lease observed merge hotspot',
+        reason: `${region.label} appears in conflict or merge-resolution evidence.`,
+        action: 'lease',
+        severity: region.riskScore >= 14 ? 'high' : 'medium',
+        regionKeys: [region.key],
+        leaseKeys: [region.key],
+        taskHint: 'Route one writer through this file or semantic region until the pressure drops.'
+      });
+    }
+    if (region.current.resolutionTouches > 0) {
+      suggestions.push({
+        id: `gate:${region.key}`,
+        title: 'Attach focused admission gate',
+        reason: `${region.label} has observed merge-resolution evidence.`,
+        action: 'gate',
+        severity: 'medium',
+        regionKeys: [region.key],
+        taskHint: 'Require a focused proof for future changes touching this region.'
+      });
+    }
+  }
+  return dedupeSuggestions(suggestions)
+    .sort((left, right) => severityRank(right.severity) - severityRank(left.severity) || left.id.localeCompare(right.id))
+    .slice(0, 24);
 }
 
 interface FileStat {

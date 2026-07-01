@@ -1,0 +1,119 @@
+[
+  {
+    "id": "query-model-review",
+    "title": "Review advanced hotspot query model",
+    "lane": "query-model",
+    "compute": "codex.review",
+    "workKind": "review",
+    "objective": "Review the current package API and propose concrete risks/requirements for an additive advanced hotspot query report that supports time ranges, period comparison, Git repo-shape data, and semantic work-event data.",
+    "sourceRefs": [
+      "src/index.ts",
+      "src/node.ts",
+      "src/cli.ts",
+      "test/smoke.mjs",
+      "test/types.ts",
+      "README.md"
+    ],
+    "targetRefs": [
+      "agent-runs/advanced-hotspot-queries-20260701/query-model-review.md"
+    ],
+    "allowedWrites": [
+      "agent-runs/advanced-hotspot-queries-20260701/query-model-review.md"
+    ],
+    "acceptance": [
+      "Write concrete API edge cases and invariants.",
+      "Call out any backward compatibility hazards.",
+      "Do not edit implementation files."
+    ],
+    "metadata": {
+      "prompt": "Read the listed files. Write agent-runs/advanced-hotspot-queries-20260701/query-model-review.md with concise findings for an advanced hotspot query API. Cover time range semantics, compare-to semantics, trend labels, and how Git/file hotspots and semantic regions can share one query report. Do not edit implementation files."
+    }
+  },
+  {
+    "id": "git-time-review",
+    "title": "Review Git time filtering and collector behavior",
+    "lane": "git-time",
+    "compute": "codex.review",
+    "workKind": "review",
+    "objective": "Review how the Node Git collector should support since/until/last-days filters and compare periods without making misleading claims about commit time versus observed conflict time.",
+    "sourceRefs": [
+      "src/node.ts",
+      "src/index.ts",
+      "src/cli.ts",
+      "test/smoke.mjs",
+      "README.md"
+    ],
+    "targetRefs": [
+      "agent-runs/advanced-hotspot-queries-20260701/git-time-review.md"
+    ],
+    "allowedWrites": [
+      "agent-runs/advanced-hotspot-queries-20260701/git-time-review.md"
+    ],
+    "acceptance": [
+      "Identify Git log flag pitfalls and report-time caveats.",
+      "Suggest focused tests for since/until and last-days.",
+      "Do not edit implementation files."
+    ],
+    "metadata": {
+      "prompt": "Read the listed files. Write agent-runs/advanced-hotspot-queries-20260701/git-time-review.md with concrete collector and CLI recommendations for since/until/last-days and compare windows. Explain event-time caveats. Do not edit implementation files."
+    }
+  },
+  {
+    "id": "feedback-loop-review",
+    "title": "Review semantic-merge feedback loop outputs",
+    "lane": "feedback-loop",
+    "compute": "codex.review",
+    "workKind": "review",
+    "objective": "Review how correlated work events should feed Loom/Swarm routing, semantic leases, split-task decisions, gate attachment, and refactor suggestions.",
+    "sourceRefs": [
+      "src/index.ts",
+      "README.md",
+      "package.json"
+    ],
+    "targetRefs": [
+      "agent-runs/advanced-hotspot-queries-20260701/feedback-loop-review.md"
+    ],
+    "allowedWrites": [
+      "agent-runs/advanced-hotspot-queries-20260701/feedback-loop-review.md"
+    ],
+    "acceptance": [
+      "Identify which fields coordinators need directly.",
+      "Identify false-positive risks for automated routing.",
+      "Do not edit implementation files."
+    ],
+    "metadata": {
+      "prompt": "Read the listed files. Write agent-runs/advanced-hotspot-queries-20260701/feedback-loop-review.md with actionable feedback-loop recommendations for semantic merge. Focus on coordinator-readable output fields, routing/lease/refactor hints, and false-positive controls. Do not edit implementation files."
+    }
+  },
+  {
+    "id": "tests-docs-review",
+    "title": "Review tests and documentation gaps",
+    "lane": "tests-docs",
+    "compute": "codex.review",
+    "workKind": "review",
+    "objective": "Review the current tests/docs and suggest concrete coverage required for advanced hotspot queries, CLI flags, and report rendering.",
+    "sourceRefs": [
+      "src/index.ts",
+      "src/node.ts",
+      "src/cli.ts",
+      "test/smoke.mjs",
+      "test/fuzz.mjs",
+      "test/types.ts",
+      "README.md"
+    ],
+    "targetRefs": [
+      "agent-runs/advanced-hotspot-queries-20260701/tests-docs-review.md"
+    ],
+    "allowedWrites": [
+      "agent-runs/advanced-hotspot-queries-20260701/tests-docs-review.md"
+    ],
+    "acceptance": [
+      "List focused test cases and docs sections.",
+      "Flag any type-export coverage needed.",
+      "Do not edit implementation files."
+    ],
+    "metadata": {
+      "prompt": "Read the listed files. Write agent-runs/advanced-hotspot-queries-20260701/tests-docs-review.md with test and README coverage recommendations for advanced hotspot queries. Do not edit implementation files."
+    }
+  }
+]
